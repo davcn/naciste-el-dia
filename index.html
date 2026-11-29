@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Día Que Naciste — Canvas Personalizado</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -254,6 +255,19 @@
             font-size: 0.9rem;
         }
 
+
+        .poster-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem; color: #666; letter-spacing: 0.42em;
+            text-transform: uppercase; margin-bottom: 8px;
+        }
+        .poster-name:empty { display: none; }
+        .music-box.hidden { display: none !important; }
+        .older-than.hidden { display: none !important; }
+        .btn-download { background: #2d5a27 !important; }
+        .btn-download:hover { background: #3d7a37 !important; }
+        .date-input-wrapper input[type="text"] { min-width: 140px; }
+
         @media (max-width: 550px) {
             .poster { width: 100%; height: auto; min-height: 600px; padding: 25px; }
             .day-big { font-size: 4rem; }
@@ -271,10 +285,13 @@
 
         <div class="controls-section">
             <div class="date-input-wrapper">
+                <label>Nombre:</label>
+                <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name">
                 <label>Fecha:</label>
-                <input type="date" id="birthdate" min="1920-01-01" max="2020-12-31" value="1985-03-15">
+                <input type="date" id="birthdate" min="1920-01-01" max="2024-12-31" value="1985-03-15">
                 <button onclick="generatePoster()">Generar</button>
                 <button class="btn-share" onclick="shareStory()">📱 Stories</button>
+                <button class="btn-download" onclick="downloadPDF()">Descargar PDF</button>
                 <button class="btn-buy" onclick="buyPDF()">🛒 Comprar 9,99€</button>
             </div>
         </div>
@@ -282,6 +299,7 @@
         <div class="poster-container">
             <div class="poster" id="poster">
                 <div class="poster-header">
+                    <div class="poster-name" id="personNameDisplay"></div>
                     <div class="weekday-label" id="weekday">Viernes</div>
                     <div class="day-big" id="day">15</div>
                     <div class="month-year" id="monthYear">Marzo 1985</div>
@@ -369,7 +387,7 @@
                         🎂 Eres más viejo que <span id="olderThan">Internet</span>
                     </div>
                     <div class="tagline">El día que todo empezó</div>
-                    <div class="watermark">eldiaqueaciste.es</div>
+                    <div class="watermark">eldiaquenaciste.es</div>
                 </div>
             </div>
         </div>
@@ -519,10 +537,10 @@
         }
 
         function findByDate(arr, dateStr) {
-            const date = new Date(dateStr);
+            const date = parseLocalDate(dateStr);
             return arr.find(item => {
-                const start = new Date(item.start);
-                const end = item.end ? new Date(item.end) : new Date();
+                const start = parseLocalDate(item.start);
+                const end = item.end ? parseLocalDate(item.end) : new Date();
                 return date >= start && date <= end;
             });
         }
@@ -536,9 +554,15 @@
             return found;
         }
 
+        function parseLocalDate(dateStr) {
+            if (!dateStr) return new Date(NaN);
+            const [y, m, d] = dateStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
         function isWarPeriod(dateStr) {
-            const date = new Date(dateStr);
-            return date >= new Date('1936-07-18') && date <= new Date('1939-04-01');
+            const date = parseLocalDate(dateStr);
+            return date >= parseLocalDate('1936-07-18') && date <= parseLocalDate('1939-04-01');
         }
 
         function getPresident(dateStr) {
@@ -619,12 +643,17 @@
         function getMusic(year, month) {
             const los40 = DATA.los40 || [];
             let found = los40.find(s => s.year === year && s.month === month);
-            if (!found) found = los40.filter(s => s.year === year)[0];
+            if (!found) {
+                const sameYear = los40.filter(s => s.year === year && s.month <= month);
+                found = sameYear.length ? sameYear[sameYear.length - 1] : los40.find(s => s.year === year);
+            }
             if (found) return { artist: found.artist, song: `"${found.song}"`, label: '🎵 Sonaba en todas partes' };
-            
+
             const historic = DATA.music_historic || [];
-            const histFound = historic.find(s => year >= s.start && year <= s.end);
-            if (histFound) return { artist: histFound.artist, song: `"${histFound.song}"`, label: '🎵 Sonaba en todas partes' };
+            const histFound = historic.find(s => s.year === year)
+                || historic.filter(s => s.year && s.year <= year).pop()
+                || historic.find(s => s.start != null && year >= s.start && year <= s.end);
+            if (histFound) return { artist: histFound.artist, song: `"${histFound.song}"`, label: '🎵 Sonaba en la radio' };
             return null;
         }
 
@@ -661,7 +690,7 @@
         }
 
         function getOlderThan(birthDate) {
-            const birth = new Date(birthDate);
+            const birth = parseLocalDate(birthDate);
             const birthYear = birth.getFullYear();
             // Return the milestone from the year after birth
             const nextYear = birthYear + 1;
@@ -697,10 +726,13 @@
             await loadData();
             
             const dateInput = document.getElementById('birthdate').value;
-            const date = new Date(dateInput);
+            const date = parseLocalDate(dateInput);
             const day = date.getDate();
             const month = date.getMonth();
             const year = date.getFullYear();
+
+            const rawName = (document.getElementById('personName').value || '').trim();
+            document.getElementById('personNameDisplay').textContent = rawName;
 
             document.getElementById('day').textContent = day;
             document.getElementById('monthYear').textContent = `${months[month]} ${year}`;
@@ -709,7 +741,12 @@
             const isWar = isWarPeriod(dateInput);
             document.getElementById('warNotice').classList.toggle('visible', isWar);
             document.getElementById('factsContainer').style.display = isWar ? 'none' : 'block';
-            if (isWar) return;
+            if (isWar) {
+                document.getElementById('olderThan').textContent = '';
+                document.getElementById('factOlderThan').classList.add('hidden');
+                return;
+            }
+            document.getElementById('factOlderThan').classList.remove('hidden');
 
             const kingData = getKing(dateInput);
             const govSection = document.querySelector('.government-section');
@@ -729,6 +766,8 @@
                 document.getElementById('songLabel').textContent = musicData.label;
                 document.getElementById('factSong').classList.remove('hidden');
             } else {
+                document.getElementById('songArtist').textContent = '';
+                document.getElementById('song').textContent = '';
                 document.getElementById('factSong').classList.add('hidden');
             }
 
@@ -807,7 +846,7 @@
                 ctx.fillStyle = '#000';
                 ctx.font = '600 28px Montserrat, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('🎁 Descubre el tuyo en eldiaqueaciste.es', 540, 1850);
+                ctx.fillText('🎁 Descubre el tuyo en eldiaquenaciste.es', 540, 1850);
                 
                 // Download or share
                 const link = document.createElement('a');
@@ -848,7 +887,7 @@
             
             try {
                 const canvas = await html2canvas(poster, {
-                    scale: 4, backgroundColor: '#ffffff', useCORS: true
+                    scale: 6, backgroundColor: '#ffffff', useCORS: true
                 });
                 
                 const { jsPDF } = window.jspdf;
