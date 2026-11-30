@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "functions": {
+    "api/webhook.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "api/order.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  }
+}
