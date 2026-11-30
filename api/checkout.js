@@ -1,0 +1,77 @@
+const Stripe = require("stripe");
+const { uniqueStyles, priceCents, describeOrder, SIZES } = require("../lib/pricing");
+const { appOrigin, requireTestStripeKey } = require("../lib/config");
+
+function bad(res, status, message) {
+  res.status(status).json({ error: message });
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== "POST") return bad(res, 405, "Método no permitido.");
+  let key;
+  try {
+    key = requireTestStripeKey();
+  } catch (err) {
+    return bad(res, 503, err.message);
+  }
+
+  const body = req.body || {};
+  const date = String(body.date || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return bad(res, 400, "Fecha no válida.");
+  const styles = uniqueStyles(body.styles);
+  if (!styles.length) return bad(res, 400, "Elige al menos un estilo.");
+  const size = SIZES.includes(body.size) ? body.size : "";
+  if (!size) return bad(res, 400, "Elige un tamaño.");
+  const city = body.city || {};
+  const lat = Number(city.lat);
+  const lon = Number(city.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    return bad(res, 400, "Elige una ciudad de la lista.");
+  }
+  const cents = priceCents(styles);
+  const name = String(body.name || "").slice(0, 40);
+  const cityName = String(city.name || city.display || "").slice(0, 80);
+  const display = String(city.display || city.name || "").slice(0, 80);
+  const tz = String(city.timezone || "Europe/Madrid").slice(0, 80);
+
+  try {
+    const stripe = new Stripe(key);
+    const origin = appOrigin(req);
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      payment_method_types: ["card"],
+      locale: "es",
+      success_url: `${origin}/gracias.html?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/`,
+      line_items: [
+        {
+          quantity: 1,
+          price_data: {
+            currency: "eur",
+            unit_amount: cents,
+            product_data: {
+              name: "Lámina tipográfica en PDF — El día que naciste",
+              description: describeOrder(styles, size)
+            }
+          }
+        }
+      ],
+      metadata: {
+        date,
+        name,
+        city: cityName,
+        display,
+        lat: String(lat),
+        lon: String(lon),
+        tz,
+        styles: styles.join(","),
+        size,
+        product: "pdf-digital"
+      }
+    });
+    res.status(200).json({ url: session.url, id: session.id, amount: cents });
+  } catch (err) {
+    console.error("checkout", err);
+    bad(res, 500, "No se ha podido abrir el pago de prueba.");
+  }
+};
