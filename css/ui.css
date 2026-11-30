@@ -1,0 +1,146 @@
+:root {
+  --ui-bg: #ece8e1;
+  --ui-ink: #161410;
+  --ui-muted: #5c564c;
+  --ui-line: rgba(22,20,16,.16);
+  --ui-accent: #8a1f2b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font-family: "Outfit", "Inter", system-ui, sans-serif;
+  min-height: 100%;
+}
+body { padding: 24px 16px 64px; }
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.site-header { text-align: center; margin-bottom: 22px; }
+.site-header h1 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.site-header p { margin-top: 8px; color: var(--ui-muted); font-size: 0.98rem; }
+
+.controls {
+  background: #fff;
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 30px rgba(22,20,16,.05);
+}
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.2fr;
+  gap: 14px 16px;
+  align-items: end;
+}
+@media (max-width: 800px) {
+  .controls-grid { grid-template-columns: 1fr 1fr; }
+  .city-wrap { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  .controls-grid { grid-template-columns: 1fr; }
+}
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+  font-weight: 600;
+}
+label.field input[type="text"],
+label.field input[type="date"] {
+  font: 500 1rem/1.2 "Outfit", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fbfaf7;
+  width: 100%;
+}
+label.field input:focus {
+  outline: 2px solid #c4a15a;
+  outline-offset: 1px;
+}
+.city-wrap { position: relative; }
+.city-suggest {
+  position: absolute;
+  z-index: 20;
+  left: 0; right: 0; top: 100%;
+  background: #fff;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  margin-top: 4px;
+  list-style: none;
+  max-height: 240px;
+  overflow: auto;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+.city-suggest li {
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.city-suggest li:hover, .city-suggest li[aria-selected="true"] { background: #f4eee3; }
+.city-status { font-size: 0.75rem; color: var(--ui-muted); margin-top: 4px; letter-spacing: 0; text-transform: none; font-weight: 400; }
+
+.pickers { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.picker-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.picker-row .lab {
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ui-muted); font-weight: 600; margin-right: 6px; min-width: 64px;
+}
+.style-btn, .size-btn {
+  appearance: none; border: 1px solid var(--ui-line); background: #fbfaf7;
+  border-radius: 999px; padding: 8px 14px; cursor: pointer;
+  font: 600 0.82rem/1 "Outfit", sans-serif; color: var(--ui-ink);
+}
+.style-btn[aria-pressed="true"], .size-btn[aria-pressed="true"] {
+  background: #161410; color: #f4eee3; border-color: #161410;
+}
+.style-btn.editorial { box-shadow: inset 0 -3px 0 #c41e3a; }
+.style-btn.lamina { box-shadow: inset 0 -3px 0 #c4a15a; }
+.style-btn.noche { box-shadow: inset 0 -3px 0 #0c0a07; }
+.style-btn.retro { box-shadow: inset 0 -3px 0 #ee3e80; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.actions button {
+  appearance: none; border: 0; border-radius: 999px;
+  padding: 11px 16px; cursor: pointer;
+  font: 600 0.92rem/1 "Outfit", sans-serif;
+}
+.btn-go { background: #161410; color: #f4eee3; }
+.btn-share { background: #ece8e1; color: #161410; }
+.btn-download { background: #c4a15a; color: #161410; }
+.btn-buy { background: #8a1f2b; color: #fff; }
+.actions button:disabled { opacity: 0.5; cursor: wait; }
+.form-error { color: #8a1f2b; font-size: 0.9rem; margin-top: 10px; min-height: 1.2em; }
+
+.poster-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+  padding-bottom: 20px;
+}
+.poster-scale {
+  position: relative;
+}
+.poster.loading { opacity: 0.55; pointer-events: none; }
+
+.note {
+  max-width: 720px; margin: 8px auto 0;
+  color: var(--ui-muted); font-size: 0.82rem; text-align: center; line-height: 1.45;
+}

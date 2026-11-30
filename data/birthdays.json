@@ -1,0 +1,491 @@
+{
+  "description": "Personas conocidas nacidas ese día y mes, con fecha de nacimiento contrastada en biografías de referencia. Se oculta el bloque si no hay entradas fiables para ese día. Sin figuras religiosas.",
+  "people": [
+    {
+      "month": 1,
+      "day": 1,
+      "name": "J. D. Salinger",
+      "year": 1919
+    },
+    {
+      "month": 1,
+      "day": 4,
+      "name": "Isaac Newton",
+      "year": 1643
+    },
+    {
+      "month": 1,
+      "day": 8,
+      "name": "Elvis Presley",
+      "year": 1935
+    },
+    {
+      "month": 1,
+      "day": 8,
+      "name": "David Bowie",
+      "year": 1947
+    },
+    {
+      "month": 1,
+      "day": 17,
+      "name": "Michelle Obama",
+      "year": 1964
+    },
+    {
+      "month": 1,
+      "day": 22,
+      "name": "Luis Buñuel",
+      "year": 1900
+    },
+    {
+      "month": 1,
+      "day": 23,
+      "name": "Chayanne",
+      "year": 1968
+    },
+    {
+      "month": 1,
+      "day": 27,
+      "name": "Mozart",
+      "year": 1756
+    },
+    {
+      "month": 1,
+      "day": 28,
+      "name": "Penélope Cruz",
+      "year": 1974
+    },
+    {
+      "month": 2,
+      "day": 6,
+      "name": "Axl Rose",
+      "year": 1962
+    },
+    {
+      "month": 2,
+      "day": 11,
+      "name": "Thomas Edison",
+      "year": 1847
+    },
+    {
+      "month": 2,
+      "day": 12,
+      "name": "Charles Darwin",
+      "year": 1809
+    },
+    {
+      "month": 2,
+      "day": 15,
+      "name": "Galileo Galilei",
+      "year": 1564
+    },
+    {
+      "month": 2,
+      "day": 24,
+      "name": "Steve Jobs",
+      "year": 1955
+    },
+    {
+      "month": 2,
+      "day": 27,
+      "name": "Elizabeth Taylor",
+      "year": 1932
+    },
+    {
+      "month": 3,
+      "day": 1,
+      "name": "Javier Marías",
+      "year": 1951
+    },
+    {
+      "month": 3,
+      "day": 3,
+      "name": "Javier Bardem",
+      "year": 1969
+    },
+    {
+      "month": 3,
+      "day": 6,
+      "name": "Michelangelo",
+      "year": 1475
+    },
+    {
+      "month": 3,
+      "day": 14,
+      "name": "Albert Einstein",
+      "year": 1879
+    },
+    {
+      "month": 3,
+      "day": 15,
+      "name": "Francisco Ibáñez",
+      "year": 1936
+    },
+    {
+      "month": 3,
+      "day": 15,
+      "name": "Malú",
+      "year": 1982
+    },
+    {
+      "month": 3,
+      "day": 21,
+      "name": "Johann Sebastian Bach",
+      "year": 1685
+    },
+    {
+      "month": 3,
+      "day": 26,
+      "name": "Narciso Yepes",
+      "year": 1927
+    },
+    {
+      "month": 3,
+      "day": 27,
+      "name": "Quentin Tarantino",
+      "year": 1963
+    },
+    {
+      "month": 3,
+      "day": 30,
+      "name": "Francisco de Goya",
+      "year": 1746
+    },
+    {
+      "month": 4,
+      "day": 15,
+      "name": "Leonardo da Vinci",
+      "year": 1452
+    },
+    {
+      "month": 4,
+      "day": 16,
+      "name": "Charlie Chaplin",
+      "year": 1889
+    },
+    {
+      "month": 4,
+      "day": 25,
+      "name": "Al Pacino",
+      "year": 1940
+    },
+    {
+      "month": 5,
+      "day": 1,
+      "name": "Santiago Ramón y Cajal",
+      "year": 1852
+    },
+    {
+      "month": 5,
+      "day": 13,
+      "name": "Stevie Wonder",
+      "year": 1950
+    },
+    {
+      "month": 5,
+      "day": 18,
+      "name": "Bertrand Russell",
+      "year": 1872
+    },
+    {
+      "month": 5,
+      "day": 22,
+      "name": "Arthur Conan Doyle",
+      "year": 1859
+    },
+    {
+      "month": 5,
+      "day": 24,
+      "name": "Bob Dylan",
+      "year": 1941
+    },
+    {
+      "month": 5,
+      "day": 29,
+      "name": "John F. Kennedy",
+      "year": 1917
+    },
+    {
+      "month": 6,
+      "day": 1,
+      "name": "Marilyn Monroe",
+      "year": 1926
+    },
+    {
+      "month": 6,
+      "day": 14,
+      "name": "Che Guevara",
+      "year": 1928
+    },
+    {
+      "month": 6,
+      "day": 16,
+      "name": "Rafael Nadal",
+      "year": 1986
+    },
+    {
+      "month": 6,
+      "day": 18,
+      "name": "Paul McCartney",
+      "year": 1942
+    },
+    {
+      "month": 6,
+      "day": 19,
+      "name": "Salman Rushdie",
+      "year": 1947
+    },
+    {
+      "month": 6,
+      "day": 22,
+      "name": "Meryl Streep",
+      "year": 1949
+    },
+    {
+      "month": 7,
+      "day": 1,
+      "name": "Diana de Gales",
+      "year": 1961
+    },
+    {
+      "month": 7,
+      "day": 6,
+      "name": "Frida Kahlo",
+      "year": 1907
+    },
+    {
+      "month": 7,
+      "day": 7,
+      "name": "Gustavo Adolfo Bécquer",
+      "year": 1836
+    },
+    {
+      "month": 7,
+      "day": 12,
+      "name": "Pablo Neruda",
+      "year": 1904
+    },
+    {
+      "month": 7,
+      "day": 18,
+      "name": "Nelson Mandela",
+      "year": 1918
+    },
+    {
+      "month": 7,
+      "day": 24,
+      "name": "Simón Bolívar",
+      "year": 1783
+    },
+    {
+      "month": 7,
+      "day": 26,
+      "name": "George Bernard Shaw",
+      "year": 1856
+    },
+    {
+      "month": 7,
+      "day": 30,
+      "name": "Henry Ford",
+      "year": 1863
+    },
+    {
+      "month": 8,
+      "day": 4,
+      "name": "Barack Obama",
+      "year": 1961
+    },
+    {
+      "month": 8,
+      "day": 5,
+      "name": "Neil Armstrong",
+      "year": 1930
+    },
+    {
+      "month": 8,
+      "day": 13,
+      "name": "Fidel Castro",
+      "year": 1926
+    },
+    {
+      "month": 8,
+      "day": 15,
+      "name": "Napoleón Bonaparte",
+      "year": 1769
+    },
+    {
+      "month": 8,
+      "day": 16,
+      "name": "Madonna",
+      "year": 1958
+    },
+    {
+      "month": 8,
+      "day": 21,
+      "name": "Usain Bolt",
+      "year": 1986
+    },
+    {
+      "month": 8,
+      "day": 29,
+      "name": "Charlie Parker",
+      "year": 1920
+    },
+    {
+      "month": 9,
+      "day": 1,
+      "name": "Severo Ochoa",
+      "year": 1905
+    },
+    {
+      "month": 9,
+      "day": 7,
+      "name": "Buddy Holly",
+      "year": 1936
+    },
+    {
+      "month": 9,
+      "day": 15,
+      "name": "Agatha Christie",
+      "year": 1890
+    },
+    {
+      "month": 9,
+      "day": 21,
+      "name": "Stephen King",
+      "year": 1947
+    },
+    {
+      "month": 9,
+      "day": 23,
+      "name": "Julio Iglesias",
+      "year": 1943
+    },
+    {
+      "month": 9,
+      "day": 25,
+      "name": "Pedro Almodóvar",
+      "year": 1949
+    },
+    {
+      "month": 9,
+      "day": 26,
+      "name": "Serena Williams",
+      "year": 1981
+    },
+    {
+      "month": 10,
+      "day": 2,
+      "name": "Mahatma Gandhi",
+      "year": 1869
+    },
+    {
+      "month": 10,
+      "day": 8,
+      "name": "Juan Antonio Bardem",
+      "year": 1922
+    },
+    {
+      "month": 10,
+      "day": 9,
+      "name": "John Lennon",
+      "year": 1940
+    },
+    {
+      "month": 10,
+      "day": 16,
+      "name": "Óscar Wilde",
+      "year": 1854
+    },
+    {
+      "month": 10,
+      "day": 25,
+      "name": "Pablo Picasso",
+      "year": 1881
+    },
+    {
+      "month": 10,
+      "day": 27,
+      "name": "Theodore Roosevelt",
+      "year": 1858
+    },
+    {
+      "month": 11,
+      "day": 2,
+      "name": "Marie Antoinette",
+      "year": 1755
+    },
+    {
+      "month": 11,
+      "day": 7,
+      "name": "Marie Curie",
+      "year": 1867
+    },
+    {
+      "month": 11,
+      "day": 19,
+      "name": "Indira Gandhi",
+      "year": 1917
+    },
+    {
+      "month": 11,
+      "day": 20,
+      "name": "Edwin Hubble",
+      "year": 1889
+    },
+    {
+      "month": 11,
+      "day": 27,
+      "name": "Jimi Hendrix",
+      "year": 1942
+    },
+    {
+      "month": 11,
+      "day": 30,
+      "name": "Mark Twain",
+      "year": 1835
+    },
+    {
+      "month": 11,
+      "day": 30,
+      "name": "Winston Churchill",
+      "year": 1874
+    },
+    {
+      "month": 12,
+      "day": 5,
+      "name": "Walt Disney",
+      "year": 1901
+    },
+    {
+      "month": 12,
+      "day": 8,
+      "name": "Jim Morrison",
+      "year": 1943
+    },
+    {
+      "month": 12,
+      "day": 16,
+      "name": "Beethoven",
+      "year": 1770
+    },
+    {
+      "month": 12,
+      "day": 18,
+      "name": "Steven Spielberg",
+      "year": 1946
+    },
+    {
+      "month": 12,
+      "day": 23,
+      "name": "José María Aznar",
+      "year": 1953
+    },
+    {
+      "month": 12,
+      "day": 31,
+      "name": "Henri Matisse",
+      "year": 1869
+    }
+  ]
+}

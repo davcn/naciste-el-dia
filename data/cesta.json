@@ -1,0 +1,115 @@
+{
+  "description": "Cesta de la compra de cada año en España. Solo se muestran ítems con un precio de referencia documentado. Son precios de aquel año, no un ticket del día de nacimiento.",
+  "pesetas_to_euro": 166.386,
+  "items": {
+    "cafe": {
+      "label": "Café",
+      "years": {
+        "1985": {
+          "pts": 75,
+          "source": "Precio habitual de un café en España en 1985, citado en crónicas de prensa de la época (cesta anual)."
+        }
+      }
+    },
+    "pan": {
+      "label": "Pan",
+      "years": {
+        "1985": {
+          "pts": 18,
+          "source": "Precio habitual de una barra de pan en España en 1985, citado en crónicas de prensa de la época (cesta anual)."
+        }
+      }
+    },
+    "cine": {
+      "label": "Cine",
+      "years": {
+        "1985": {
+          "pts": 180,
+          "source": "Precio habitual de una entrada de cine en España en 1985, rango citado en prensa de la época (cesta anual)."
+        }
+      }
+    },
+    "super": {
+      "label": "Súper",
+      "unit": "/L",
+      "years": {
+        "1985": {
+          "pts": 93,
+          "source": "Precio de la gasolina Super en 1985 (tarifa administrada / BOE de aquel año). Cesta anual, no el surtidor de un día concreto."
+        },
+        "2007": {
+          "eur": 1.037,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2008": {
+          "eur": 1.107,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2009": {
+          "eur": 0.995,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2010": {
+          "eur": 1.152,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2011": {
+          "eur": 1.305,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2012": {
+          "eur": 1.415,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2013": {
+          "eur": 1.423,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2014": {
+          "eur": 1.375,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2015": {
+          "eur": 1.223,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2016": {
+          "eur": 1.147,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2017": {
+          "eur": 1.213,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2018": {
+          "eur": 1.284,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2019": {
+          "eur": 1.293,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2020": {
+          "eur": 1.175,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2021": {
+          "eur": 1.373,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2022": {
+          "eur": 1.774,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2023": {
+          "eur": 1.627,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2024": {
+          "eur": 1.572,
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        }
+      }
+    }
+  }
+}
