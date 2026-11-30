@@ -1,5 +1,5 @@
 const Stripe = require("stripe");
-const { uniqueStyles, priceCents, describeOrder, SIZES } = require("../lib/pricing");
+const { uniqueStyles, styleCents, sizeUpsellCents, priceCents, describeOrder, SIZES, SIZE_MM } = require("../lib/pricing");
 const { appOrigin, requireTestStripeKey } = require("../lib/config");
 
 function bad(res, status, message) {
@@ -28,7 +28,9 @@ module.exports = async function handler(req, res) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
     return bad(res, 400, "Elige una ciudad de la lista.");
   }
-  const cents = priceCents(styles);
+  const stylesCost = styleCents(styles);
+  const sizeCost = sizeUpsellCents(size);
+  const cents = priceCents(styles, size);
   const name = String(body.name || "").slice(0, 40);
   const cityName = String(city.name || city.display || "").slice(0, 80);
   const display = String(city.display || city.name || "").slice(0, 80);
@@ -48,13 +50,26 @@ module.exports = async function handler(req, res) {
           quantity: 1,
           price_data: {
             currency: "eur",
-            unit_amount: cents,
+            unit_amount: stylesCost,
             product_data: {
               name: "Lámina tipográfica en PDF — El día que naciste",
               description: describeOrder(styles, size)
             }
           }
-        }
+        },
+        ...(sizeCost
+          ? [{
+              quantity: 1,
+              price_data: {
+                currency: "eur",
+                unit_amount: sizeCost,
+                product_data: {
+                  name: `Tamaño ${SIZE_MM[size].label}`,
+                  description: "Upsell de formato. El 40 × 50 cm va incluido."
+                }
+              }
+            }]
+          : [])
       ],
       metadata: {
         date,
@@ -66,7 +81,8 @@ module.exports = async function handler(req, res) {
         tz,
         styles: styles.join(","),
         size,
-        product: "pdf-digital"
+        product: "pdf-digital",
+        amount_cents: String(cents)
       }
     });
     res.status(200).json({ url: session.url, id: session.id, amount: cents });

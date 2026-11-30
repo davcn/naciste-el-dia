@@ -5,7 +5,7 @@ Vista previa de Vercel y Stripe en modo test. No toca `main`, GitHub Pages, el d
 ## Qué hace
 
 - El botón «Vista previa PDF» descarga un PDF con marca de agua «VISTA PREVIA».
-- «Comprar PDF» abre Checkout (API): 9,99 € un estilo, +1,00 € por estilo extra, pack de 4 estilos 11,99 €. El tamaño (40×50 de base, o 13×18 / 30×40 / 50×70) no cambia el precio. Solo PDF digital.
+- «Comprar lámina» abre Checkout (API): 9,99 € un estilo, +1,00 € por estilo extra, pack de 4 estilos 11,99 €. El 40×50 cm va incluido; 13×18, 30×40 o 50×70 suman 1,00 € (línea aparte en Stripe, calculada en el servidor). Solo PDF digital.
 - El webhook `checkout.session.completed` verifica la firma, renderiza el cartel con Puppeteer (`puppeteer-core` + `@sparticuz/chromium`) al tamaño exacto, sin marca, lo guarda en Vercel Blob (privado) y deja un enlace firmado de 48 h en `gracias.html`.
 - El correo por Resend solo se envía si existen `RESEND_API_KEY` y `RESEND_FROM`. Si faltan, la página de gracias lo indica y el enlace sigue disponible.
 
