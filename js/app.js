@@ -17,8 +17,8 @@ const SIZE_CM = {
 };
 const LONG_MONTHS = new Set(["septiembre", "noviembre", "diciembre"]);
 
-const STRIPE_PK = "pk_test_51TBNbBFdO3OA1pKFxKzAdIdd6oqF1So3htsqovmaB1BGX32Bd0pyY8cyR570G2XBPLLAvkyj6FZ9bCxbWvXib5qN00mjxOJFeL";
-const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test_28EbJ1dcF6GK5m354k6Zy00";
+const ALL_STYLES = ["lamina", "editorial", "noche", "retro"];
+const PRICE = { base: 999, extra: 100, pack4: 1199 };
 
 const state = {
   style: "lamina",
@@ -729,6 +729,16 @@ function layoutGrid() {
 }
 
 function scalePosterToStage() {
+  if (document.documentElement.classList.contains("print-mode")) {
+    const poster = document.getElementById("poster");
+    const scaleBox = document.getElementById("posterScale");
+    poster.style.transform = "";
+    if (scaleBox) {
+      scaleBox.style.width = `${poster.offsetWidth}px`;
+      scaleBox.style.height = `${poster.offsetHeight}px`;
+    }
+    return;
+  }
   const stage = document.querySelector(".poster-stage");
   const scaleBox = document.getElementById("posterScale");
   const poster = document.getElementById("poster");
@@ -994,6 +1004,14 @@ async function generatePoster() {
   requestAnimationFrame(() => {
     layoutGrid();
     scalePosterToStage();
+    requestAnimationFrame(async () => {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) { /* continue */ }
+      }
+      if (document.documentElement.classList.contains("print-mode")) {
+        document.documentElement.dataset.posterReady = "1";
+      }
+    });
   });
 }
 
@@ -1062,13 +1080,115 @@ async function shareStory() {
   poster.classList.remove("loading");
 }
 
-function buyPDF() {
+function checkoutPriceCents(styles) {
+  const list = ALL_STYLES.filter((s) => styles.includes(s));
+  if (!list.length) return 0;
+  if (list.length >= 4) return PRICE.pack4;
+  return PRICE.base + PRICE.extra * (list.length - 1);
+}
+
+function formatPrice(cents) {
+  return (cents / 100).toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+}
+
+function selectedBuyStyles() {
+  return [...document.querySelectorAll('input[name="buyStyle"]:checked')].map((el) => el.value);
+}
+
+function updateCheckoutTotal() {
+  const cents = checkoutPriceCents(selectedBuyStyles());
+  const el = document.getElementById("checkoutTotal");
+  el.textContent = cents ? formatPrice(cents) : "Elige un estilo";
+}
+
+function openCheckout() {
+  const modal = document.getElementById("checkoutModal");
+  document.querySelectorAll('input[name="buyStyle"]').forEach((el) => {
+    el.checked = el.value === state.style;
+  });
+  document.querySelectorAll('input[name="buySize"]').forEach((el) => {
+    el.checked = el.value === state.size;
+  });
+  document.getElementById("checkoutError").textContent = "";
+  updateCheckoutTotal();
+  modal.hidden = false;
+}
+
+function closeCheckout() {
+  document.getElementById("checkoutModal").hidden = true;
+}
+
+function selectPack() {
+  document.querySelectorAll('input[name="buyStyle"]').forEach((el) => { el.checked = true; });
+  updateCheckoutTotal();
+}
+
+async function startCheckout() {
+  const err = document.getElementById("checkoutError");
+  const btn = document.getElementById("btnCheckout");
+  err.textContent = "";
   const dateInput = document.getElementById("birthdate").value;
-  if (!STRIPE_PAYMENT_LINK) {
-    alert("⚠️ Configura tu Payment Link de Stripe.");
+  const styles = selectedBuyStyles();
+  const sizeEl = document.querySelector('input[name="buySize"]:checked');
+  if (!dateInput) { err.textContent = "Elige una fecha."; return; }
+  if (!styles.length) { err.textContent = "Elige al menos un estilo."; return; }
+  if (!sizeEl) { err.textContent = "Elige un tamaño."; return; }
+  if (!state.city || state.city.lat == null) {
+    err.textContent = "Elige una ciudad de la lista.";
     return;
   }
-  window.location.href = STRIPE_PAYMENT_LINK + "?client_reference_id=" + encodeURIComponent(dateInput || "");
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        date: dateInput,
+        name: (document.getElementById("personName").value || "").trim(),
+        city: state.city,
+        styles,
+        size: sizeEl.value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.url) {
+      throw new Error(data.error || "No se ha podido abrir el pago.");
+    }
+    window.location.href = data.url;
+  } catch (error) {
+    err.textContent = error.message;
+    btn.disabled = false;
+  }
+}
+
+function stampWatermark(srcCanvas) {
+  const canvas = document.createElement("canvas");
+  canvas.width = srcCanvas.width;
+  canvas.height = srcCanvas.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(srcCanvas, 0, 0);
+  ctx.save();
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(-Math.PI / 5);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const night = state.style === "noche";
+  ctx.fillStyle = night ? "rgba(243, 230, 204, 0.18)" : "rgba(22, 20, 16, 0.16)";
+  ctx.font = `700 ${Math.round(canvas.width * 0.09)}px Outfit, Inter, sans-serif`;
+  const stepY = Math.round(canvas.height * 0.18);
+  for (let y = -canvas.height; y <= canvas.height; y += stepY) {
+    ctx.fillText("VISTA PREVIA", 0, y);
+  }
+  ctx.restore();
+  ctx.fillStyle = night ? "rgba(12, 10, 7, 0.72)" : "rgba(22, 20, 16, 0.78)";
+  const bar = Math.round(canvas.height * 0.06);
+  ctx.fillRect(0, canvas.height - bar, canvas.width, bar);
+  ctx.fillStyle = "#f3e6cc";
+  ctx.font = `600 ${Math.round(bar * 0.38)}px Outfit, Inter, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("PDF de muestra · la lámina sin marca se entrega tras la compra", canvas.width / 2, canvas.height - bar / 2);
+  return canvas;
 }
 
 async function downloadPDF() {
@@ -1081,26 +1201,65 @@ async function downloadPDF() {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     await new Promise((r) => setTimeout(r, 80));
     const canvas = await html2canvas(poster, {
-      scale: 5,
+      scale: 3,
       backgroundColor: posterBackground(),
       useCORS: true,
       width: poster.offsetWidth,
       height: poster.offsetHeight
     });
+    const marked = stampWatermark(canvas);
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: "portrait", unit: "cm", format: [size.w, size.h] });
-    const imgData = canvas.toDataURL("image/jpeg", 0.95);
-    pdf.addImage(imgData, "JPEG", 0, 0, size.w, size.h);
+    pdf.addImage(marked.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, size.w, size.h);
     const dateInput = document.getElementById("birthdate").value;
     const city = (state.city.display || "ciudad").toLowerCase().replace(/\s+/g, "-");
-    pdf.save(`el-dia-que-naciste-${dateInput}-${city}-${state.style}-${state.size}.pdf`);
+    pdf.save(`vista-previa-${dateInput}-${city}-${state.style}-${state.size}.pdf`);
   } catch (error) {
     console.error("PDF generation failed:", error);
-    alert("Error al generar el PDF");
+    alert("Error al generar la vista previa");
   }
   poster.style.transform = prev;
   scalePosterToStage();
   poster.classList.remove("loading");
+}
+
+function applyPrintQuery() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("print") !== "1") return false;
+  document.documentElement.classList.add("print-mode");
+  const date = q.get("date") || "";
+  const name = q.get("name") || "";
+  const city = q.get("city") || "";
+  const display = q.get("display") || city;
+  const lat = parseFloat(q.get("lat"));
+  const lon = parseFloat(q.get("lon"));
+  const tz = q.get("tz") || "Europe/Madrid";
+  const style = ALL_STYLES.includes(q.get("style")) ? q.get("style") : "lamina";
+  const size = SIZE_CM[q.get("size")] ? q.get("size") : "40x50";
+  document.getElementById("birthdate").value = date;
+  document.getElementById("personName").value = name;
+  document.getElementById("cityInput").value = display;
+  state.city = {
+    name: city || display,
+    display,
+    lat: Number.isFinite(lat) ? lat : null,
+    lon: Number.isFinite(lon) ? lon : null,
+    timezone: tz
+  };
+  state.style = style;
+  state.size = size;
+  document.documentElement.classList.add(`size-${size}`);
+  document.querySelectorAll(".style-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.style === style));
+  });
+  document.querySelectorAll(".size-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.size === size));
+  });
+  const mm = { "40x50": [400, 500], "13x18": [130, 180], "30x40": [300, 400], "50x70": [500, 700] }[size];
+  const pageStyle = document.createElement("style");
+  pageStyle.textContent = `@page { size: ${mm[0]}mm ${mm[1]}mm; margin: 0; }`;
+  document.head.appendChild(pageStyle);
+  return true;
 }
 
 /* City autocomplete */
@@ -1166,7 +1325,19 @@ function bindPickers() {
 document.addEventListener("DOMContentLoaded", async () => {
   bindCityInput();
   bindPickers();
-  document.getElementById("cityStatus").textContent = "Elche, Comunidad Valenciana, España";
+  const isPrint = applyPrintQuery();
+  document.querySelectorAll('input[name="buyStyle"]').forEach((el) => {
+    el.addEventListener("change", updateCheckoutTotal);
+  });
+  document.getElementById("checkoutModal")?.addEventListener("click", (ev) => {
+    if (ev.target.id === "checkoutModal") closeCheckout();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closeCheckout();
+  });
+  if (!isPrint) {
+    document.getElementById("cityStatus").textContent = "Elche, Comunidad Valenciana, España";
+  }
   if (document.fonts && document.fonts.ready) {
     try { await document.fonts.ready; } catch (e) { /* continue */ }
   }

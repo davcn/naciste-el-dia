@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gracias — El día que naciste</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+  <main class="thanks-page">
+    <h1>Gracias por tu compra</h1>
+    <p class="thanks-status" id="thanksStatus">Estamos preparando tu PDF sin marca de agua…</p>
+    <a class="thanks-download" id="thanksDownload" hidden href="#">Descargar PDF</a>
+    <p class="thanks-note" id="thanksNote" hidden></p>
+    <p><a href="./">Volver a la lámina</a></p>
+  </main>
+  <script>
+    const statusEl = document.getElementById("thanksStatus");
+    const linkEl = document.getElementById("thanksDownload");
+    const noteEl = document.getElementById("thanksNote");
+    const params = new URLSearchParams(location.search);
+    const sessionId = params.get("session_id") || "";
+
+    async function poll(attempt) {
+      if (!sessionId) {
+        statusEl.textContent = "No hemos encontrado la sesión de pago. Si acabas de pagar, vuelve desde el enlace de Stripe.";
+        return;
+      }
+      try {
+        const res = await fetch(`/api/order?session_id=${encodeURIComponent(sessionId)}`);
+        const data = await res.json();
+        if (res.status === 202 || data.status === "preparing") {
+          statusEl.textContent = data.message || "Estamos generando tu PDF. En unos segundos estará listo.";
+          if (attempt < 20) setTimeout(() => poll(attempt + 1), 2500);
+          return;
+        }
+        if (!res.ok) {
+          statusEl.textContent = data.error || "No se ha podido recuperar el pedido.";
+          return;
+        }
+        statusEl.textContent = data.description
+          ? `Tu lámina está lista (${data.description}, ${data.amount}). El enlace caduca en ${data.expiresInHours} horas.`
+          : "Tu lámina está lista. El enlace caduca en 48 horas.";
+        linkEl.href = data.downloadUrl;
+        linkEl.hidden = false;
+        if (data.emailNote) {
+          noteEl.textContent = data.emailNote;
+          noteEl.hidden = false;
+        }
+      } catch (err) {
+        statusEl.textContent = "No se ha podido consultar el pedido. Prueba a recargar en unos segundos.";
+        if (attempt < 8) setTimeout(() => poll(attempt + 1), 3000);
+      }
+    }
+    poll(0);
+  </script>
+</body>
+</html>

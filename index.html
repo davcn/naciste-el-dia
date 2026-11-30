@@ -57,8 +57,8 @@
       <div class="actions">
         <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
         <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
-        <button type="button" class="btn-download" onclick="downloadPDF()">Descargar PDF</button>
-        <button type="button" class="btn-buy" onclick="buyPDF()">🛒 Comprar 9,99€</button>
+        <button type="button" class="btn-download" onclick="downloadPDF()">Vista previa PDF</button>
+        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar PDF</button>
       </div>
       <div class="form-error" id="formError"></div>
     </section>
@@ -252,5 +252,36 @@
 
   <script src="js/astro.js"></script>
   <script src="js/app.js"></script>
+
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="checkoutTitle" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Cerrar">×</button>
+      <h2 id="checkoutTitle">Comprar la lámina en PDF</h2>
+      <p class="modal-lead">PDF digital, sin marca de agua, listo para imprimir. El pago de esta vista previa es en modo test de Stripe.</p>
+
+      <fieldset class="modal-field">
+        <legend>Estilos</legend>
+        <p class="modal-hint">El estilo que estás viendo va incluido. Cada estilo extra suma 1,00 €. El pack de los 4 queda en 11,99 €.</p>
+        <label class="chk"><input type="checkbox" name="buyStyle" value="lamina"> Lámina</label>
+        <label class="chk"><input type="checkbox" name="buyStyle" value="editorial"> Editorial</label>
+        <label class="chk"><input type="checkbox" name="buyStyle" value="noche"> Noche</label>
+        <label class="chk"><input type="checkbox" name="buyStyle" value="retro"> Retro</label>
+        <button type="button" class="btn-pack" onclick="selectPack()">Pack 4 estilos · 11,99 €</button>
+      </fieldset>
+
+      <fieldset class="modal-field">
+        <legend>Tamaño</legend>
+        <p class="modal-hint">El tamaño no cambia el precio. 40 × 50 cm es el formato base.</p>
+        <label class="chk"><input type="radio" name="buySize" value="40x50"> 40 × 50 cm</label>
+        <label class="chk"><input type="radio" name="buySize" value="13x18"> 13 × 18 cm</label>
+        <label class="chk"><input type="radio" name="buySize" value="30x40"> 30 × 40 cm</label>
+        <label class="chk"><input type="radio" name="buySize" value="50x70"> 50 × 70 cm</label>
+      </fieldset>
+
+      <div class="modal-total" id="checkoutTotal">9,99 €</div>
+      <p class="modal-error" id="checkoutError"></p>
+      <button type="button" class="btn-buy btn-checkout" id="btnCheckout" onclick="startCheckout()">Ir al pago de prueba</button>
+    </div>
+  </div>
 </body>
 </html>
