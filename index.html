@@ -1,912 +1,221 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Día Que Naciste — Canvas Personalizado</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://js.stripe.com/v3/"></script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: #e8e8e8;
-            min-height: 100vh;
-            color: #222;
-            padding: 30px 20px;
-        }
-
-        .container { max-width: 900px; margin: 0 auto; }
-
-        header { text-align: center; margin-bottom: 25px; }
-        header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #333; }
-        header p { color: #666; font-size: 0.9rem; margin-top: 5px; }
-
-        .controls-section { text-align: center; margin-bottom: 30px; }
-        .date-input-wrapper {
-            display: inline-flex; align-items: center; gap: 12px;
-            background: #fff; padding: 12px 20px; border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            flex-wrap: wrap; justify-content: center;
-        }
-        .date-input-wrapper label { font-weight: 400; color: #555; font-size: 0.9rem; }
-        .date-input-wrapper input {
-            font-family: 'Montserrat', sans-serif; font-size: 1rem; padding: 8px 12px;
-            border: 1px solid #ddd; border-radius: 6px; background: #fafafa; color: #333;
-        }
-        .date-input-wrapper button {
-            font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 500;
-            padding: 10px 20px; border: none; border-radius: 6px;
-            background: #2c3e50; color: #fff; cursor: pointer; transition: all 0.2s;
-        }
-        .date-input-wrapper button:hover { background: #34495e; }
-        .btn-share { background: #E1306C !important; }
-        .btn-share:hover { background: #f04080 !important; }
-        .btn-buy { background: #635BFF !important; }
-        .btn-buy:hover { background: #7A73FF !important; }
-
-        .poster-container { display: flex; justify-content: center; }
-
-        /* 50x70cm ratio = 5:7 */
-        .poster {
-            width: 500px;
-            height: 700px;
-            background: #fff;
-            border: 1px solid #ddd;
-            padding: 25px 35px 30px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-            position: relative;
-        }
-
-        /* Header */
-        .poster-header { text-align: center; margin-bottom: 12px; }
-        .weekday-label {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.7rem; color: #000; letter-spacing: 3px;
-            text-transform: uppercase; margin-bottom: 8px;
-        }
-        .day-big {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.5rem; font-weight: 700; color: #000;
-            line-height: 1; letter-spacing: -2px;
-        }
-        .month-year {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem; font-weight: 400; color: #000;
-            letter-spacing: 3px; text-transform: uppercase; margin-top: 8px;
-        }
-
-        .divider {
-            height: 2px; margin: 8px 30px;
-            background: linear-gradient(90deg, transparent, #000, transparent);
-        }
-
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.6rem; color: #000; text-transform: uppercase;
-            letter-spacing: 3px; text-align: center; margin-bottom: 10px;
-        }
-
-        /* Aligned Rows Layout */
-        .aligned-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px 40px;
-            align-items: stretch;
-            margin-bottom: 20px;
-        }
-
-        .government-section {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        /* When only Jefe del Estado (Franco era) */
-        .government-section.solo {
-            justify-content: center;
-        }
-
-        .population-tv-row {
-            align-items: center;
-        }
-
-        .fact { text-align: center; }
-        .fact.hidden { display: none !important; }
-        .fact-label {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.55rem; color: #000; text-transform: uppercase;
-            letter-spacing: 2px; margin-bottom: 4px;
-        }
-        .fact-value {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.1rem; color: #000; line-height: 1.3;
-        }
-        .fact-value.large {
-            font-size: 1.3rem; color: #000; font-weight: 600;
-        }
-
-        /* Music special */
-        .music-box {
-            background: #eee; padding: 15px; border-radius: 8px;
-            text-align: center; border-left: 4px solid #000;
-        }
-        .music-label { font-size: 0.6rem; color: #000; text-transform: uppercase; letter-spacing: 2px; }
-        .music-artist { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: #000; font-weight: 600; margin-top: 5px; }
-        .music-song { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #000; font-style: italic; }
-
-        /* Prices row */
-        .prices-row {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;
-            margin: 15px 0; padding: 12px 0;
-            border-top: 1px solid #eee; border-bottom: 1px solid #eee;
-        }
-
-        /* Buying power row */
-        .buying-row {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-            background: #f0f0f0; padding: 12px; border-radius: 8px;
-        }
-        .buying-item { text-align: center; }
-        .buying-amount { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; color: #000; font-weight: 600; }
-        .buying-value { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: #000; margin-top: 3px; }
-
-        /* Footer */
-        .poster-footer {
-            text-align: center; margin-top: 12px; padding-top: 10px;
-            border-top: 1px solid #eee;
-        }
-        .older-than {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.65rem; color: #000; letter-spacing: 1px;
-        }
-        .older-than span { color: #000; font-weight: 700; }
-        .tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic; color: #000; font-size: 1rem; margin-top: 10px;
-        }
-        .watermark {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.5rem; color: #999; letter-spacing: 2px;
-            text-transform: uppercase; margin-top: 15px;
-        }
-
-        /* War notice */
-        .war-notice {
-            text-align: center; padding: 40px 20px; color: #666;
-            font-family: 'Cormorant Garamond', serif; font-style: italic;
-            font-size: 1.2rem; display: none;
-        }
-        .war-notice.visible { display: block; }
-
-        .loading { opacity: 0.5; pointer-events: none; }
-
-        /* Teaser/Locked Mode */
-        .locked {
-            position: relative;
-        }
-        .locked::after {
-            content: '🔒';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 1.2rem;
-            z-index: 10;
-        }
-        
-        /* Fact locked (coffee, salary) */
-        .fact.locked .fact-value {
-            filter: blur(6px);
-            user-select: none;
-        }
-        
-        /* Music box locked */
-        .music-box.locked {
-            background: #f8f8f8;
-        }
-        .music-box.locked .music-artist,
-        .music-box.locked .music-song {
-            filter: blur(8px);
-            user-select: none;
-        }
-        .music-box.locked::after {
-            font-size: 1.8rem;
-        }
-        
-        /* Buying row locked */
-        .buying-row.locked .buying-value {
-            filter: blur(6px);
-            user-select: none;
-        }
-        .buying-row.locked::after {
-            content: '🔒 Descúbrelo';
-            font-size: 0.7rem;
-            font-family: 'Montserrat', sans-serif;
-            background: rgba(255,255,255,0.95);
-            padding: 4px 12px;
-            border-radius: 15px;
-            letter-spacing: 1px;
-        }
-        
-        /* Older than locked */
-        .older-than.locked {
-            display: inline-block;
-        }
-        .older-than.locked span {
-            filter: blur(6px);
-            user-select: none;
-        }
-        .older-than.locked::after {
-            position: relative;
-            transform: none;
-            top: auto;
-            left: auto;
-            margin-left: 5px;
-            font-size: 0.9rem;
-        }
-
-
-        .poster-name {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.65rem; color: #666; letter-spacing: 0.42em;
-            text-transform: uppercase; margin-bottom: 8px;
-        }
-        .poster-name:empty { display: none; }
-        .music-box.hidden { display: none !important; }
-        .older-than.hidden { display: none !important; }
-        .btn-download { background: #2d5a27 !important; }
-        .btn-download:hover { background: #3d7a37 !important; }
-        .date-input-wrapper input[type="text"] { min-width: 140px; }
-
-        @media (max-width: 550px) {
-            .poster { width: 100%; height: auto; min-height: 600px; padding: 25px; }
-            .day-big { font-size: 4rem; }
-            .aligned-row { grid-template-columns: 1fr; gap: 15px; }
-            .buying-row { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El día que naciste</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@500;600;700&family=Josefin+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/poster.css">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>El Día Que Naciste</h1>
-            <p>Un viaje a la España del día en que llegaste al mundo</p>
-        </header>
+  <div class="page">
+    <header class="site-header">
+      <h1>El día que naciste</h1>
+      <p>Un cartel tipográfico de la España del día en que llegaste al mundo</p>
+    </header>
 
-        <div class="controls-section">
-            <div class="date-input-wrapper">
-                <label>Nombre:</label>
-                <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name">
-                <label>Fecha:</label>
-                <input type="date" id="birthdate" min="1920-01-01" max="2024-12-31" value="1985-03-15">
-                <button onclick="generatePoster()">Generar</button>
-                <button class="btn-share" onclick="shareStory()">📱 Stories</button>
-                <button class="btn-download" onclick="downloadPDF()">Descargar PDF</button>
-                <button class="btn-buy" onclick="buyPDF()">🛒 Comprar 9,99€</button>
-            </div>
+    <section class="controls">
+      <div class="controls-grid">
+        <label class="field">Nombre
+          <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name" value="Ana">
+        </label>
+        <label class="field">Fecha
+          <input type="date" id="birthdate" min="1920-01-01" max="2026-12-31" value="1985-03-15">
+        </label>
+        <div class="city-wrap">
+          <label class="field">Ciudad de nacimiento
+            <input type="text" id="cityInput" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche">
+          </label>
+          <ul class="city-suggest" id="citySuggest" hidden></ul>
+          <div class="city-status" id="cityStatus"></div>
         </div>
+      </div>
 
-        <div class="poster-container">
-            <div class="poster" id="poster">
-                <div class="poster-header">
-                    <div class="poster-name" id="personNameDisplay"></div>
-                    <div class="weekday-label" id="weekday">Viernes</div>
-                    <div class="day-big" id="day">15</div>
-                    <div class="month-year" id="monthYear">Marzo 1985</div>
-                </div>
-
-                <div class="divider"></div>
-
-                <div class="war-notice" id="warNotice">
-                    España vivía tiempos de guerra civil.<br>
-                    <small style="color:#999; font-size: 0.9rem;">1936 – 1939</small>
-                </div>
-
-                <div id="factsContainer">
-                    <div class="section-title">España en este día</div>
-
-                    <!-- Row 1: Government + Music (aligned) -->
-                    <div class="aligned-row government-music-row">
-                        <div class="government-section">
-                            <div class="fact" id="factPresident">
-                                <div class="fact-label">🏛️ Presidente del Gobierno</div>
-                                <div class="fact-value large" id="president">Felipe González</div>
-                            </div>
-
-                            <div class="fact" id="factKing">
-                                <div class="fact-label" id="kingLabel">👑 Jefe del Estado</div>
-                                <div class="fact-value large" id="king">Juan Carlos I</div>
-                            </div>
-                        </div>
-
-                        <div class="music-box" id="factSong">
-                            <div class="music-label" id="songLabel">🎵 Sonaba en todas partes</div>
-                            <div class="music-artist" id="songArtist">Mecano</div>
-                            <div class="music-song" id="song">"Ay Qué Pesado"</div>
-                        </div>
-                    </div>
-
-                    <!-- Row 2: Population + TV (aligned) -->
-                    <div class="aligned-row population-tv-row">
-                        <div class="fact" id="factPopulation">
-                            <div class="fact-label">👥 Población</div>
-                            <div class="fact-value" id="population">38,4 millones</div>
-                        </div>
-
-                        <div class="fact" id="factTV">
-                            <div class="fact-label" id="tvLabel">📺 En la tele</div>
-                            <div class="fact-value" id="tv">Un, Dos, Tres</div>
-                        </div>
-                    </div>
-
-                    <!-- Prices Row -->
-                    <div class="prices-row">
-                        <div class="fact" id="factCoffee">
-                            <div class="fact-label">☕ Un café costaba</div>
-                            <div class="fact-value" id="coffee">—</div>
-                        </div>
-                        <div class="fact" id="factHouse">
-                            <div class="fact-label">🏠 Una casa costaba</div>
-                            <div class="fact-value" id="house">—</div>
-                        </div>
-                        <div class="fact" id="factSalary">
-                            <div class="fact-label">💰 Salario medio</div>
-                            <div class="fact-value" id="salary">—</div>
-                        </div>
-                    </div>
-
-                    <!-- Buying Power Row -->
-                    <div class="buying-row">
-                        <div class="buying-item" id="factBuying1">
-                            <div class="buying-amount">🛒 CON 1€</div>
-                            <div class="buying-value" id="buying1">—</div>
-                        </div>
-                        <div class="buying-item" id="factBuying100">
-                            <div class="buying-amount">🛒 CON 100€</div>
-                            <div class="buying-value" id="buying100">—</div>
-                        </div>
-                        <div class="buying-item" id="factBuying1000">
-                            <div class="buying-amount">🛒 CON 1.000€</div>
-                            <div class="buying-value" id="buying1000">—</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="poster-footer">
-                    <div class="older-than" id="factOlderThan">
-                        🎂 Eres más viejo que <span id="olderThan">Internet</span>
-                    </div>
-                    <div class="tagline">El día que todo empezó</div>
-                    <div class="watermark">eldiaquenaciste.es</div>
-                </div>
-            </div>
+      <div class="pickers">
+        <div class="picker-row" id="stylePicker">
+          <span class="lab">Estilo</span>
+          <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
+          <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
+          <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
+          <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
         </div>
+        <div class="picker-row" id="sizePicker">
+          <span class="lab">Tamaño</span>
+          <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50</button>
+          <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18</button>
+          <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40</button>
+          <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
+        <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
+        <button type="button" class="btn-download" onclick="downloadPDF()">Descargar PDF</button>
+        <button type="button" class="btn-buy" onclick="buyPDF()">🛒 Comprar 9,99€</button>
+      </div>
+      <div class="form-error" id="formError"></div>
+    </section>
+
+    <div class="poster-stage">
+      <div class="poster-scale" id="posterScale">
+        <div class="poster style-lamina size-40x50" id="poster">
+          <div class="stripe show-retro"></div>
+          <div class="inner">
+            <div class="mast show-editorial">
+              <div class="title">El día que naciste</div>
+              <div class="size" data-size-label>40 × 50 cm</div>
+            </div>
+            <div class="redrule show-editorial"></div>
+            <div class="hero show-editorial">
+              <div class="day" data-day>15</div>
+              <div class="moy" data-moy>marzo</div>
+              <div class="hero-rule"></div>
+              <div class="hero-right">
+                <div class="yr" data-year>1985</div>
+                <div class="who" data-name>Ana</div>
+                <div class="where"><span data-weekday>viernes</span> · <span data-city>Elche</span></div>
+              </div>
+            </div>
+
+            <div class="top show-lamina">
+              <div class="name" data-name>Ana</div>
+              <div class="place"><span data-city>Elche</span> · <span data-weekday>viernes</span></div>
+            </div>
+            <div class="hero show-lamina">
+              <div class="day" data-day>15</div>
+              <div class="hero-moon" id="heroMoon"></div>
+              <div class="monthline">
+                <span class="moy" data-moy>marzo</span>
+                <span class="yr" data-year>1985</span>
+              </div>
+            </div>
+            <div class="rule show-lamina"></div>
+            <div class="intro show-lamina" id="intro">Amaneció frío y el día fue seco y soleado.</div>
+
+            <div class="top show-noche">
+              <span data-name>Ana</span>
+              <span>El cielo esa noche en <span data-city>Elche</span></span>
+              <span data-city>Elche</span>
+            </div>
+            <div class="skywrap show-noche">
+              <div class="skymap" id="skyNoche"></div>
+            </div>
+            <div class="dateblock show-noche">
+              <div class="wd" data-weekday>viernes</div>
+              <div class="day" data-day>15</div>
+              <div class="monthline" id="nocheMonthline">
+                <span data-moy>marzo</span>
+                <span data-year>1985</span>
+              </div>
+            </div>
+
+            <div class="meta show-retro">
+              <div class="k">El día que naciste</div>
+              <div class="badge" id="retroBadge">Edición 80s · Movida</div>
+            </div>
+
+            <div class="grid" id="grid">
+              <div class="tile daybox show-retro">
+                <label data-weekday>viernes</label>
+                <b data-day>15</b>
+              </div>
+              <div class="tile moybox show-retro" id="retroMoybox">
+                <b class="moy" data-moy>marzo</b>
+                <span class="sub" data-year>1985</span>
+              </div>
+              <div class="tile namebox show-retro">
+                <div>
+                  <label>Para</label>
+                  <b data-name>Ana</b>
+                </div>
+                <b data-city>Elche</b>
+              </div>
+
+              <div class="skybox" id="skyBox">
+                <div class="cap">El cielo esa noche en <span data-city>Elche</span></div>
+                <div class="skymap" id="skyGrid"></div>
+              </div>
+
+              <div class="tile ico-tile lunabox" id="tileMoon">
+                <div id="tileMoonIcon"></div>
+                <div class="txt">
+                  <label>La luna esa noche</label>
+                  <b id="moonPhase">Menguante</b>
+                  <span class="sub" id="moonPercent">28%</span>
+                </div>
+              </div>
+              <div class="tile ico-tile tempbox" id="tileWeather">
+                <div id="tileSunIcon"></div>
+                <div class="txt">
+                  <label>El tiempo en <span data-city>Elche</span></label>
+                  <b id="weatherTemp">16° / 4°</b>
+                  <span class="sub" id="weatherBlurb">Fresco y soleado</span>
+                </div>
+              </div>
+              <div class="tile music" id="tileMusic">
+                <label id="songLabel">Sonaba</label>
+                <b id="songArtist">Mecano</b>
+                <span class="sub" id="songTitle">«Ay Qué Pesado»</span>
+              </div>
+              <div class="tile tv" id="tileTv">
+                <label id="tvLabel">En la tele</label>
+                <b id="tvValue">La Bola de Cristal</b>
+                <span class="sub" id="tvSub" hidden></span>
+              </div>
+              <div class="tile ci" id="tileCine">
+                <label>En el cine</label>
+                <b id="cineValue"></b>
+              </div>
+              <div class="cesta" id="cesta">
+                <div class="tile price p1" data-cesta="cafe"><label>Café</label><b></b></div>
+                <div class="tile price p2" data-cesta="pan"><label>Pan</label><b></b></div>
+                <div class="tile price p3" data-cesta="cine"><label>Cine</label><b></b></div>
+                <div class="tile price p4" data-cesta="super"><label>Súper</label><b></b></div>
+              </div>
+              <div class="tile news" id="tileNews">
+                <label id="newsLabel">Noticia</label>
+                <b id="newsValue"></b>
+              </div>
+              <div class="tile" id="tileBorn">
+                <label id="bornLabel">También nacieron</label>
+                <b id="bornValue"></b>
+              </div>
+              <div class="tile" id="tileOlder">
+                <label>Eres más viejo que</label>
+                <b id="olderThan"></b>
+              </div>
+              <div class="tile" id="tileBuying">
+                <label>Poder adquisitivo</label>
+                <b id="buyingValue"></b>
+              </div>
+              <div class="tile" id="tileWar">
+                <label>España</label>
+                <b>Vivía tiempos de guerra civil</b>
+                <span class="sub">1936 – 1939</span>
+              </div>
+            </div>
+
+            <div class="footer">
+              <span data-size-label>40 × 50 cm</span>
+              <span>El día que todo empezó</span>
+              <span>eldiaquenaciste.es</span>
+            </div>
+          </div>
+          <div class="stripe show-retro"></div>
+        </div>
+      </div>
     </div>
+    <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad; la hora no se imprime. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. La cesta es anual y solo aparece cuando hay un precio documentado.</p>
+  </div>
 
-    <script>
-        const DATA = {
-            presidents: [], kings: [], salaries: [], smi: [], housing: [],
-            los40: [], music_historic: [], population: [], entertainment: [],
-            buying_power: [], ipc: []
-        };
-
-        const PESETAS_TO_EUR = 166.386;
-        const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
-                       'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-        const weekdays = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-
-        // One invention/product/discovery per year
-        const milestones = {
-            1920: 'la radio comercial',
-            1921: 'el polígrafo',
-            1922: 'la insulina',
-            1923: 'la televisión mecánica',
-            1924: 'los pañuelos de papel Kleenex',
-            1925: 'el televisor',
-            1926: 'el aerosol',
-            1927: 'la penicilina',
-            1928: 'el chicle',
-            1929: 'los antibióticos',
-            1930: 'el flash fotográfico',
-            1931: 'la II República Española',
-            1932: 'el cine en color',
-            1933: 'la radio FM',
-            1934: 'el nylon',
-            1935: 'el radar',
-            1936: 'el helicóptero moderno',
-            1937: 'el primer avión a reacción',
-            1938: 'el bolígrafo Biro',
-            1939: 'el DDT',
-            1940: 'el jeep',
-            1941: 'el aerosol insecticida',
-            1942: 'la energía nuclear',
-            1943: 'el LSD',
-            1944: 'el ordenador digital',
-            1945: 'la bomba atómica',
-            1946: 'el microondas',
-            1947: 'el transistor',
-            1948: 'el velcro',
-            1949: 'el 2CV de Citroën',
-            1950: 'la tarjeta de crédito',
-            1951: 'la vacuna de la polio',
-            1952: 'el código de barras',
-            1953: 'el ADN',
-            1954: 'la vacuna del sarampión',
-            1955: 'Disneyland',
-            1956: 'el disco duro',
-            1957: 'el SEAT 600',
-            1958: 'el LEGO moderno',
-            1959: 'la Barbie',
-            1960: 'el láser',
-            1961: 'el hombre en el espacio',
-            1962: 'el satélite de comunicaciones',
-            1963: 'la cinta de cassette',
-            1964: 'el BASIC',
-            1965: 'el miniordenador',
-            1966: 'Star Trek',
-            1967: 'el cajero automático',
-            1968: 'el ratón de ordenador',
-            1969: 'el hombre en la Luna',
-            1970: 'el disquete',
-            1971: 'el microprocesador',
-            1972: 'el videojuego Pong',
-            1973: 'el teléfono móvil',
-            1974: 'el código de barras UPC',
-            1975: 'Microsoft',
-            1976: 'Apple',
-            1977: 'Star Wars',
-            1978: 'el primer bebé probeta',
-            1979: 'el Walkman',
-            1980: 'el Pac-Man',
-            1981: 'el IBM PC',
-            1982: 'el CD',
-            1983: 'Internet (TCP/IP)',
-            1984: 'el Macintosh',
-            1985: 'Windows',
-            1986: 'Chernóbil',
-            1987: 'Photoshop',
-            1988: 'la RU-486',
-            1989: 'la World Wide Web',
-            1990: 'Photoshop 1.0',
-            1991: 'Linux',
-            1992: 'el SMS',
-            1993: 'el navegador web Mosaic',
-            1994: 'la PlayStation',
-            1995: 'Windows 95',
-            1996: 'el DVD',
-            1997: 'la oveja Dolly',
-            1998: 'Google',
-            1999: 'Napster',
-            2000: 'la PS2',
-            2001: 'Wikipedia',
-            2002: 'el iPod',
-            2003: 'Skype',
-            2004: 'Facebook',
-            2005: 'YouTube',
-            2006: 'Twitter',
-            2007: 'el iPhone',
-            2008: 'Spotify',
-            2009: 'WhatsApp',
-            2010: 'Instagram',
-            2011: 'Siri',
-            2012: 'Tinder',
-            2013: 'la PS4',
-            2014: 'Alexa',
-            2015: 'Apple Watch',
-            2016: 'TikTok',
-            2017: 'el iPhone X',
-            2018: 'Fortnite',
-            2019: 'Disney+',
-            2020: 'la vacuna COVID',
-            2021: 'el metaverso'
-        };
-
-        async function loadData() {
-            const files = ['presidents', 'kings', 'salaries', 'smi', 'housing', 'los40', 'music_historic', 'population', 'entertainment', 'ipc', 'buying_power'];
-            await Promise.all(files.map(async (file) => {
-                try {
-                    const response = await fetch(`data/${file}.json`);
-                    const json = await response.json();
-                    if (json.presidents) DATA.presidents = json.presidents;
-                    else if (json.kings) DATA.kings = json.kings;
-                    else if (json.salaries) DATA.salaries = json.salaries;
-                    else if (json.smi) DATA.smi = json.smi;
-                    else if (json.prices) DATA.housing = json.prices;
-                    else if (json.number_ones) DATA.los40 = json.number_ones;
-                    else if (json.songs) DATA.music_historic = json.songs;
-                    else if (json.population) DATA.population = json.population;
-                    else if (json.eras) DATA.entertainment = json.eras;
-                    else if (json.yearly_inflation) { 
-                        DATA.ipc = Object.entries(json.yearly_inflation).map(([year, rate]) => ({
-                            year: parseInt(year), rate: rate
-                        }));
-                    }
-                    else if (json.comparisons) DATA.buying_power = json.comparisons;
-                } catch (e) { console.warn(`Could not load ${file}.json:`, e); }
-            }));
-        }
-
-        function findByDate(arr, dateStr) {
-            const date = parseLocalDate(dateStr);
-            return arr.find(item => {
-                const start = parseLocalDate(item.start);
-                const end = item.end ? parseLocalDate(item.end) : new Date();
-                return date >= start && date <= end;
-            });
-        }
-
-        function findByYear(arr, year) {
-            let found = arr.find(item => item.year === year);
-            if (!found) {
-                const earlier = arr.filter(item => item.year < year);
-                found = earlier.length > 0 ? earlier[earlier.length - 1] : null;
-            }
-            return found;
-        }
-
-        function parseLocalDate(dateStr) {
-            if (!dateStr) return new Date(NaN);
-            const [y, m, d] = dateStr.split('-').map(Number);
-            return new Date(y, m - 1, d);
-        }
-
-        function isWarPeriod(dateStr) {
-            const date = parseLocalDate(dateStr);
-            return date >= parseLocalDate('1936-07-18') && date <= parseLocalDate('1939-04-01');
-        }
-
-        function getPresident(dateStr) {
-            if (isWarPeriod(dateStr)) return null;
-            const found = findByDate(DATA.presidents || [], dateStr);
-            return found ? found.name : null;
-        }
-
-        function getKing(dateStr) {
-            const found = findByDate(DATA.kings || [], dateStr);
-            if (!found) return { name: null, label: '👑 Jefe del Estado', hidePresident: false };
-            let label = '👑 Rey de España';
-            let hidePresident = false;
-            if (found.type === 'dictador') { label = '👑 Jefe del Estado'; hidePresident = true; }
-            else if (found.type === 'republica') label = '🏛️ Presidente de la República';
-            else if (found.type === 'guerra') return { name: null, label: null, hidePresident: true };
-            return { name: found.name, label, hidePresident };
-        }
-
-        function formatMoney(euros, year) {
-            // Always show euros with decimals, pesetas in parentheses for pre-2002
-            const eurStr = euros.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            
-            if (year < 2002) {
-                const pts = Math.round(euros * PESETAS_TO_EUR);
-                return `${eurStr} € (${pts.toLocaleString('es-ES')} pts)`;
-            }
-            return `${eurStr} €`;
-        }
-
-        function getSalary(year) {
-            const found = findByYear(DATA.salaries || [], year);
-            if (found) {
-                if (found.eur_monthly) {
-                    return formatMoney(found.eur_monthly, year) + '/mes';
-                }
-                if (found.pts_monthly) {
-                    const eur = found.pts_monthly / PESETAS_TO_EUR;
-                    return formatMoney(eur, year) + '/mes';
-                }
-            }
-            const smi = findByYear(DATA.smi || [], year);
-            if (smi) {
-                let eur;
-                if (smi.monthly_eur) eur = smi.monthly_eur * 2.5;
-                else if (smi.monthly_pts) eur = (smi.monthly_pts * 2.5) / PESETAS_TO_EUR;
-                if (eur) return '~' + formatMoney(eur, year) + '/mes';
-            }
-            return null;
-        }
-
-        function getHousePrice(year) {
-            const found = findByYear(DATA.housing || [], year);
-            if (!found) return null;
-            if (found.eur_80m2) return formatMoney(found.eur_80m2, year);
-            if (found.pts) {
-                const eur = found.pts / PESETAS_TO_EUR;
-                return formatMoney(eur, year);
-            }
-            return null;
-        }
-
-        function getCoffeePrice(year) {
-            // Coffee ~1.50€ in 2024, estimate historical using rough inflation
-            const basePrice = 1.50;
-            // Rough inflation multiplier per decade
-            const inflationFactors = {
-                2020: 1.0, 2010: 0.85, 2000: 0.70, 1990: 0.50,
-                1980: 0.30, 1970: 0.15, 1960: 0.08, 1950: 0.04,
-                1940: 0.02, 1930: 0.015, 1920: 0.01
-            };
-            const decade = Math.floor(year / 10) * 10;
-            const factor = inflationFactors[decade] || 0.5;
-            const price = basePrice * factor;
-            return formatMoney(price, year);
-        }
-
-        function getMusic(year, month) {
-            const los40 = DATA.los40 || [];
-            let found = los40.find(s => s.year === year && s.month === month);
-            if (!found) {
-                const sameYear = los40.filter(s => s.year === year && s.month <= month);
-                found = sameYear.length ? sameYear[sameYear.length - 1] : los40.find(s => s.year === year);
-            }
-            if (found) return { artist: found.artist, song: `"${found.song}"`, label: '🎵 Sonaba en todas partes' };
-
-            const historic = DATA.music_historic || [];
-            const histFound = historic.find(s => s.year === year)
-                || historic.filter(s => s.year && s.year <= year).pop()
-                || historic.find(s => s.start != null && year >= s.start && year <= s.end);
-            if (histFound) return { artist: histFound.artist, song: `"${histFound.song}"`, label: '🎵 Sonaba en la radio' };
-            return null;
-        }
-
-        function getPopulation(year) {
-            const found = findByYear(DATA.population || [], year);
-            if (!found) return null;
-            // Data uses 'millions' field
-            if (found.millions) return `${found.millions} millones`;
-            const pop = found.total || found.population;
-            if (!pop) return null;
-            if (pop >= 1000000) return `${(pop / 1000000).toFixed(1)} millones`;
-            return pop.toLocaleString('es-ES');
-        }
-
-        function getEntertainment(year) {
-            const eras = DATA.entertainment || [];
-            const found = eras.find(e => year >= e.start && year <= e.end);
-            if (!found) return null;
-            // Data uses 'items' or 'shows', with fallback to 'primary'
-            const items = found.items || found.shows;
-            if (items && items.length > 0) {
-                const show = items[Math.floor(Math.random() * items.length)];
-                return { value: show, label: '📺 ' + (found.label || 'En la tele') };
-            }
-            if (found.primary) return { value: found.primary, label: '📺 ' + (found.label || 'En la tele') };
-            return null;
-        }
-
-        function getBuyingPower(year) {
-            const bp = DATA.buying_power || [];
-            const found = bp.find(b => year >= b.start && year <= b.end);
-            if (!found) return { with_1_eur: null, with_100_eur: null, with_1000_eur: null };
-            return found;
-        }
-
-        function getOlderThan(birthDate) {
-            const birth = parseLocalDate(birthDate);
-            const birthYear = birth.getFullYear();
-            // Return the milestone from the year after birth
-            const nextYear = birthYear + 1;
-            if (milestones[nextYear]) {
-                return milestones[nextYear];
-            }
-            // Fallback: find the closest year after
-            for (let y = nextYear; y <= 2021; y++) {
-                if (milestones[y]) return milestones[y];
-            }
-            return 'casi todo';
-        }
-
-        function setFact(id, value, labelId = null, labelText = null) {
-            const el = document.getElementById(id);
-            const factEl = document.getElementById('fact' + id.charAt(0).toUpperCase() + id.slice(1));
-            if (value === null || value === undefined) {
-                if (factEl) factEl.classList.add('hidden');
-                return;
-            }
-            if (factEl) factEl.classList.remove('hidden');
-            if (el) el.innerHTML = value;
-            if (labelId && labelText) {
-                const labelEl = document.getElementById(labelId);
-                if (labelEl) labelEl.textContent = labelText;
-            }
-        }
-
-        async function generatePoster() {
-            // Reset teaser mode when generating new poster
-            disableTeaserMode();
-            
-            await loadData();
-            
-            const dateInput = document.getElementById('birthdate').value;
-            const date = parseLocalDate(dateInput);
-            const day = date.getDate();
-            const month = date.getMonth();
-            const year = date.getFullYear();
-
-            const rawName = (document.getElementById('personName').value || '').trim();
-            document.getElementById('personNameDisplay').textContent = rawName;
-
-            document.getElementById('day').textContent = day;
-            document.getElementById('monthYear').textContent = `${months[month]} ${year}`;
-            document.getElementById('weekday').textContent = weekdays[date.getDay()];
-
-            const isWar = isWarPeriod(dateInput);
-            document.getElementById('warNotice').classList.toggle('visible', isWar);
-            document.getElementById('factsContainer').style.display = isWar ? 'none' : 'block';
-            if (isWar) {
-                document.getElementById('olderThan').textContent = '';
-                document.getElementById('factOlderThan').classList.add('hidden');
-                return;
-            }
-            document.getElementById('factOlderThan').classList.remove('hidden');
-
-            const kingData = getKing(dateInput);
-            const govSection = document.querySelector('.government-section');
-            if (kingData.hidePresident) {
-                setFact('president', null);
-                govSection.classList.add('solo');
-            } else {
-                setFact('president', getPresident(dateInput));
-                govSection.classList.remove('solo');
-            }
-            setFact('king', kingData.name, 'kingLabel', kingData.label);
-
-            const musicData = getMusic(year, month + 1);
-            if (musicData) {
-                document.getElementById('songArtist').textContent = musicData.artist;
-                document.getElementById('song').textContent = musicData.song;
-                document.getElementById('songLabel').textContent = musicData.label;
-                document.getElementById('factSong').classList.remove('hidden');
-            } else {
-                document.getElementById('songArtist').textContent = '';
-                document.getElementById('song').textContent = '';
-                document.getElementById('factSong').classList.add('hidden');
-            }
-
-            setFact('house', getHousePrice(year));
-            setFact('coffee', getCoffeePrice(year));
-            setFact('salary', getSalary(year));
-            setFact('population', getPopulation(year));
-
-            const entertainment = getEntertainment(year);
-            if (entertainment) {
-                setFact('tv', entertainment.value, 'tvLabel', entertainment.label);
-            } else {
-                setFact('tv', null);
-            }
-
-            const bp = getBuyingPower(year);
-            document.getElementById('buying1').textContent = bp.with_1_eur || '—';
-            document.getElementById('buying100').textContent = bp.with_100_eur || '—';
-            document.getElementById('buying1000').textContent = bp.with_1000_eur || '—';
-
-            document.getElementById('olderThan').textContent = getOlderThan(dateInput);
-        }
-
-        function enableTeaserMode() {
-            // Lock: Music, Coffee, Salary, Older Than, Buying Power
-            document.getElementById('factSong').classList.add('locked');
-            document.getElementById('factCoffee').classList.add('locked');
-            document.getElementById('factSalary').classList.add('locked');
-            document.getElementById('factOlderThan').classList.add('locked');
-            document.querySelector('.buying-row').classList.add('locked');
-        }
-
-        function disableTeaserMode() {
-            document.getElementById('factSong').classList.remove('locked');
-            document.getElementById('factCoffee').classList.remove('locked');
-            document.getElementById('factSalary').classList.remove('locked');
-            document.getElementById('factOlderThan').classList.remove('locked');
-            document.querySelector('.buying-row').classList.remove('locked');
-        }
-
-        async function shareStory() {
-            const poster = document.getElementById('poster');
-            poster.classList.add('loading');
-            
-            // Enable teaser mode for the story image
-            enableTeaserMode();
-            
-            // Small delay to let CSS apply
-            await new Promise(r => setTimeout(r, 100));
-            
-            try {
-                // Generate story-sized image (1080x1920 = 9:16)
-                const canvas = await html2canvas(poster, {
-                    scale: 3, backgroundColor: '#ffffff', useCORS: true
-                });
-                
-                // Create story canvas with padding
-                const storyCanvas = document.createElement('canvas');
-                storyCanvas.width = 1080;
-                storyCanvas.height = 1920;
-                const ctx = storyCanvas.getContext('2d');
-                
-                // White background
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, 1080, 1920);
-                
-                // Center the poster
-                const scale = Math.min(1000 / canvas.width, 1700 / canvas.height);
-                const w = canvas.width * scale;
-                const h = canvas.height * scale;
-                const x = (1080 - w) / 2;
-                const y = (1920 - h) / 2;
-                ctx.drawImage(canvas, x, y, w, h);
-                
-                // Add CTA text at bottom
-                ctx.fillStyle = '#000';
-                ctx.font = '600 28px Montserrat, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('🎁 Descubre el tuyo en eldiaquenaciste.es', 540, 1850);
-                
-                // Download or share
-                const link = document.createElement('a');
-                link.download = 'mi-dia-story.jpg';
-                link.href = storyCanvas.toDataURL('image/jpeg', 0.95);
-                link.click();
-                
-                alert('📱 Imagen descargada! Súbela a tu Instagram Story\n\n🔒 Modo teaser activado - los datos bloqueados generan curiosidad!');
-            } catch (error) {
-                console.error('Story generation failed:', error);
-                alert('Error al generar la imagen');
-                disableTeaserMode(); // Restore on error
-            }
-            
-            poster.classList.remove('loading');
-            // Keep teaser mode active after sharing
-        }
-
-        // Stripe configuration
-        const STRIPE_PK = 'pk_test_51TBNbBFdO3OA1pKFxKzAdIdd6oqF1So3htsqovmaB1BGX32Bd0pyY8cyR570G2XBPLLAvkyj6FZ9bCxbWvXib5qN00mjxOJFeL';
-        const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/test_28EbJ1dcF6GK5m354k6Zy00';
-        
-        function buyPDF() {
-            const dateInput = document.getElementById('birthdate').value;
-            
-            if (!STRIPE_PAYMENT_LINK) {
-                alert('⚠️ Configura tu Payment Link de Stripe.\n\n1. Ve a Stripe Dashboard → Payment Links\n2. Crea un producto de 9,99€\n3. Copia el link y añádelo al código');
-                return;
-            }
-            
-            // Redirect to Stripe Payment Link with date as reference
-            window.location.href = STRIPE_PAYMENT_LINK + '?client_reference_id=' + encodeURIComponent(dateInput);
-        }
-
-        async function downloadPDF() {
-            const poster = document.getElementById('poster');
-            poster.classList.add('loading');
-            
-            try {
-                const canvas = await html2canvas(poster, {
-                    scale: 6, backgroundColor: '#ffffff', useCORS: true
-                });
-                
-                const { jsPDF } = window.jspdf;
-                // 50x70cm in portrait
-                const pdf = new jsPDF({ orientation: 'portrait', unit: 'cm', format: [50, 70] });
-                const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                pdf.addImage(imgData, 'JPEG', 0, 0, 50, 70);
-                
-                const dateInput = document.getElementById('birthdate').value;
-                pdf.save(`el-dia-que-naciste-${dateInput}.pdf`);
-            } catch (error) {
-                console.error('PDF generation failed:', error);
-                alert('Error al generar el PDF');
-            }
-            
-            poster.classList.remove('loading');
-        }
-
-        document.addEventListener('DOMContentLoaded', generatePoster);
-    </script>
+  <script src="js/astro.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
