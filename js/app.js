@@ -18,7 +18,7 @@ const SIZE_CM = {
 const LONG_MONTHS = new Set(["septiembre", "noviembre", "diciembre"]);
 
 const ALL_STYLES = ["lamina", "editorial", "noche", "retro"];
-const PRICE = { base: 999, extra: 100, pack4: 1199 };
+const PRICE = { base: 999, extra: 100, pack4: 1199, sizeExtra: 100, baseSize: "40x50" };
 
 const state = {
   style: "lamina",
@@ -1080,11 +1080,12 @@ async function shareStory() {
   poster.classList.remove("loading");
 }
 
-function checkoutPriceCents(styles) {
+function checkoutPriceCents(styles, size) {
   const list = ALL_STYLES.filter((s) => styles.includes(s));
   if (!list.length) return 0;
-  if (list.length >= 4) return PRICE.pack4;
-  return PRICE.base + PRICE.extra * (list.length - 1);
+  const stylesCost = list.length >= 4 ? PRICE.pack4 : PRICE.base + PRICE.extra * (list.length - 1);
+  const sizeCost = size && size !== PRICE.baseSize ? PRICE.sizeExtra : 0;
+  return stylesCost + sizeCost;
 }
 
 function formatPrice(cents) {
@@ -1095,10 +1096,21 @@ function selectedBuyStyles() {
   return [...document.querySelectorAll('input[name="buyStyle"]:checked')].map((el) => el.value);
 }
 
+function selectedBuySize() {
+  const el = document.querySelector('input[name="buySize"]:checked');
+  return el ? el.value : (state.size || PRICE.baseSize);
+}
+
 function updateCheckoutTotal() {
-  const cents = checkoutPriceCents(selectedBuyStyles());
+  const cents = checkoutPriceCents(selectedBuyStyles(), selectedBuySize());
   const el = document.getElementById("checkoutTotal");
-  el.textContent = cents ? formatPrice(cents) : "Elige un estilo";
+  if (el) el.textContent = cents ? formatPrice(cents) : "Elige un estilo";
+}
+
+function updateFormPrice() {
+  const el = document.getElementById("formPrice");
+  if (!el) return;
+  el.textContent = formatPrice(checkoutPriceCents([state.style], state.size));
 }
 
 function openCheckout() {
@@ -1316,6 +1328,7 @@ function bindPickers() {
     btn.addEventListener("click", () => {
       state.size = btn.dataset.size;
       document.querySelectorAll(".size-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      updateFormPrice();
       generatePoster();
     });
   });
@@ -1329,6 +1342,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll('input[name="buyStyle"]').forEach((el) => {
     el.addEventListener("change", updateCheckoutTotal);
   });
+  document.querySelectorAll('input[name="buySize"]').forEach((el) => {
+    el.addEventListener("change", updateCheckoutTotal);
+  });
+  if (!isPrint) {
+    if (!SIZE_CM[state.size]) state.size = PRICE.baseSize;
+    document.querySelectorAll(".size-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.size === state.size));
+    });
+    updateFormPrice();
+  }
   document.getElementById("checkoutModal")?.addEventListener("click", (ev) => {
     if (ev.target.id === "checkoutModal") closeCheckout();
   });

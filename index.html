@@ -17,7 +17,7 @@
   <div class="page">
     <header class="site-header">
       <h1>El día que naciste</h1>
-      <p>Un cartel tipográfico de la España del día en que llegaste al mundo</p>
+      <p>Tu día, en una lámina</p>
     </header>
 
     <section class="controls">
@@ -40,25 +40,29 @@
       <div class="pickers">
         <div class="picker-row" id="stylePicker">
           <span class="lab">Estilo</span>
-          <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
-          <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
-          <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
-          <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
+          <div class="chip-row">
+            <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
+            <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
+            <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
+            <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
+          </div>
         </div>
         <div class="picker-row" id="sizePicker">
           <span class="lab">Tamaño</span>
-          <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50</button>
-          <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18</button>
-          <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40</button>
-          <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70</button>
+          <div class="chip-row">
+            <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50 <span class="chip-extra">incluido</span></button>
+            <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18 <span class="chip-extra">+1 €</span></button>
+            <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40 <span class="chip-extra">+1 €</span></button>
+            <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70 <span class="chip-extra">+1 €</span></button>
+          </div>
         </div>
       </div>
 
       <div class="actions">
         <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
         <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
-        <button type="button" class="btn-download" onclick="downloadPDF()">Vista previa PDF</button>
-        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar PDF</button>
+        <button type="button" class="btn-download" onclick="downloadPDF()">Vista previa lámina</button>
+        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar lámina <span id="formPrice">9,99 €</span></button>
       </div>
       <div class="form-error" id="formError"></div>
     </section>
@@ -271,11 +275,11 @@
 
       <fieldset class="modal-field">
         <legend>Tamaño</legend>
-        <p class="modal-hint">El tamaño no cambia el precio. 40 × 50 cm es el formato base.</p>
-        <label class="chk"><input type="radio" name="buySize" value="40x50"> 40 × 50 cm</label>
-        <label class="chk"><input type="radio" name="buySize" value="13x18"> 13 × 18 cm</label>
-        <label class="chk"><input type="radio" name="buySize" value="30x40"> 30 × 40 cm</label>
-        <label class="chk"><input type="radio" name="buySize" value="50x70"> 50 × 70 cm</label>
+        <p class="modal-hint">El 40 × 50 cm va incluido. Cualquier otro tamaño suma 1,00 €.</p>
+        <label class="chk"><input type="radio" name="buySize" value="40x50"> 40 × 50 cm · incluido</label>
+        <label class="chk"><input type="radio" name="buySize" value="13x18"> 13 × 18 cm · +1,00 €</label>
+        <label class="chk"><input type="radio" name="buySize" value="30x40"> 30 × 40 cm · +1,00 €</label>
+        <label class="chk"><input type="radio" name="buySize" value="50x70"> 50 × 70 cm · +1,00 €</label>
       </fieldset>
 
       <div class="modal-total" id="checkoutTotal">9,99 €</div>
