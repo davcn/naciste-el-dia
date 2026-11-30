@@ -17,7 +17,7 @@
   <div class="page">
     <header class="site-header">
       <h1>El día que naciste</h1>
-      <p>Un cartel tipográfico de la España del día en que llegaste al mundo</p>
+      <p>Tu día, en una lámina</p>
     </header>
 
     <section class="controls">
@@ -40,17 +40,21 @@
       <div class="pickers">
         <div class="picker-row" id="stylePicker">
           <span class="lab">Estilo</span>
-          <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
-          <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
-          <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
-          <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
+          <div class="chip-row">
+            <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
+            <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
+            <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
+            <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
+          </div>
         </div>
         <div class="picker-row" id="sizePicker">
           <span class="lab">Tamaño</span>
-          <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50</button>
-          <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18</button>
-          <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40</button>
-          <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70</button>
+          <div class="chip-row">
+            <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50</button>
+            <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18</button>
+            <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40</button>
+            <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70</button>
+          </div>
         </div>
       </div>
 
@@ -58,7 +62,7 @@
         <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
         <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
         <button type="button" class="btn-download" onclick="downloadPDF()">Descargar PDF</button>
-        <button type="button" class="btn-buy" onclick="buyPDF()">🛒 Comprar 9,99€</button>
+        <button type="button" class="btn-buy" onclick="buyPDF()">Comprar lámina</button>
       </div>
       <div class="form-error" id="formError"></div>
     </section>
