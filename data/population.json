@@ -1,106 +1,788 @@
 {
-  "description": "Spanish population by year (millions)",
+  "description": "Población de España (INE / series históricas, millones) y población mundial (ONU, World Population Prospects 2024, 1 de julio). La serie mundial empieza en 1950.",
   "population": [
-    { "year": 1920, "millions": 21.4 },
-    { "year": 1925, "millions": 22.5 },
-    { "year": 1926, "millions": 22.7 },
-    { "year": 1927, "millions": 22.9 },
-    { "year": 1928, "millions": 23.1 },
-    { "year": 1929, "millions": 23.4 },
-    { "year": 1930, "millions": 23.7 },
-    { "year": 1931, "millions": 24.0 },
-    { "year": 1932, "millions": 24.3 },
-    { "year": 1933, "millions": 24.6 },
-    { "year": 1934, "millions": 24.9 },
-    { "year": 1935, "millions": 25.2 },
-    { "year": 1936, "millions": 25.4 },
-    { "year": 1937, "millions": 25.3 },
-    { "year": 1938, "millions": 25.2 },
-    { "year": 1939, "millions": 25.5 },
-    { "year": 1940, "millions": 26.0 },
-    { "year": 1941, "millions": 26.2 },
-    { "year": 1942, "millions": 26.4 },
-    { "year": 1943, "millions": 26.5 },
-    { "year": 1944, "millions": 26.7 },
-    { "year": 1945, "millions": 27.0 },
-    { "year": 1946, "millions": 27.2 },
-    { "year": 1947, "millions": 27.5 },
-    { "year": 1948, "millions": 27.7 },
-    { "year": 1949, "millions": 27.9 },
-    { "year": 1950, "millions": 28.1 },
-    { "year": 1951, "millions": 28.3 },
-    { "year": 1952, "millions": 28.5 },
-    { "year": 1953, "millions": 28.7 },
-    { "year": 1954, "millions": 28.9 },
-    { "year": 1955, "millions": 29.3 },
-    { "year": 1956, "millions": 29.5 },
-    { "year": 1957, "millions": 29.8 },
-    { "year": 1958, "millions": 30.0 },
-    { "year": 1959, "millions": 30.3 },
-    { "year": 1960, "millions": 30.5 },
-    { "year": 1961, "millions": 30.9 },
-    { "year": 1962, "millions": 31.2 },
-    { "year": 1963, "millions": 31.5 },
-    { "year": 1964, "millions": 31.8 },
-    { "year": 1965, "millions": 32.1 },
-    { "year": 1966, "millions": 32.5 },
-    { "year": 1967, "millions": 32.9 },
-    { "year": 1968, "millions": 33.2 },
-    { "year": 1969, "millions": 33.5 },
-    { "year": 1970, "millions": 33.8 },
-    { "year": 1971, "millions": 34.1 },
-    { "year": 1972, "millions": 34.4 },
-    { "year": 1973, "millions": 34.7 },
-    { "year": 1974, "millions": 35.1 },
-    { "year": 1975, "millions": 35.5 },
-    { "year": 1976, "millions": 35.9 },
-    { "year": 1977, "millions": 36.3 },
-    { "year": 1978, "millions": 36.7 },
-    { "year": 1979, "millions": 37.1 },
-    { "year": 1980, "millions": 37.4 },
-    { "year": 1981, "millions": 37.7 },
-    { "year": 1982, "millions": 37.9 },
-    { "year": 1983, "millions": 38.1 },
-    { "year": 1984, "millions": 38.3 },
-    { "year": 1985, "millions": 38.4 },
-    { "year": 1986, "millions": 38.5 },
-    { "year": 1987, "millions": 38.6 },
-    { "year": 1988, "millions": 38.7 },
-    { "year": 1989, "millions": 38.8 },
-    { "year": 1990, "millions": 38.9 },
-    { "year": 1991, "millions": 39.0 },
-    { "year": 1992, "millions": 39.1 },
-    { "year": 1993, "millions": 39.2 },
-    { "year": 1994, "millions": 39.3 },
-    { "year": 1995, "millions": 39.4 },
-    { "year": 1996, "millions": 39.5 },
-    { "year": 1997, "millions": 39.6 },
-    { "year": 1998, "millions": 39.7 },
-    { "year": 1999, "millions": 40.0 },
-    { "year": 2000, "millions": 40.5 },
-    { "year": 2001, "millions": 41.1 },
-    { "year": 2002, "millions": 41.8 },
-    { "year": 2003, "millions": 42.7 },
-    { "year": 2004, "millions": 43.2 },
-    { "year": 2005, "millions": 44.1 },
-    { "year": 2006, "millions": 44.7 },
-    { "year": 2007, "millions": 45.2 },
-    { "year": 2008, "millions": 46.2 },
-    { "year": 2009, "millions": 46.7 },
-    { "year": 2010, "millions": 47.0 },
-    { "year": 2011, "millions": 47.2 },
-    { "year": 2012, "millions": 47.3 },
-    { "year": 2013, "millions": 47.1 },
-    { "year": 2014, "millions": 46.8 },
-    { "year": 2015, "millions": 46.6 },
-    { "year": 2016, "millions": 46.6 },
-    { "year": 2017, "millions": 46.7 },
-    { "year": 2018, "millions": 46.9 },
-    { "year": 2019, "millions": 47.3 },
-    { "year": 2020, "millions": 47.4 },
-    { "year": 2021, "millions": 47.4 },
-    { "year": 2022, "millions": 47.6 },
-    { "year": 2023, "millions": 48.1 },
-    { "year": 2024, "millions": 48.5 }
+    {
+      "year": 1920,
+      "millions": 21.4
+    },
+    {
+      "year": 1925,
+      "millions": 22.5
+    },
+    {
+      "year": 1926,
+      "millions": 22.7
+    },
+    {
+      "year": 1927,
+      "millions": 22.9
+    },
+    {
+      "year": 1928,
+      "millions": 23.1
+    },
+    {
+      "year": 1929,
+      "millions": 23.4
+    },
+    {
+      "year": 1930,
+      "millions": 23.7
+    },
+    {
+      "year": 1931,
+      "millions": 24.0
+    },
+    {
+      "year": 1932,
+      "millions": 24.3
+    },
+    {
+      "year": 1933,
+      "millions": 24.6
+    },
+    {
+      "year": 1934,
+      "millions": 24.9
+    },
+    {
+      "year": 1935,
+      "millions": 25.2
+    },
+    {
+      "year": 1936,
+      "millions": 25.4
+    },
+    {
+      "year": 1937,
+      "millions": 25.3
+    },
+    {
+      "year": 1938,
+      "millions": 25.2
+    },
+    {
+      "year": 1939,
+      "millions": 25.5
+    },
+    {
+      "year": 1940,
+      "millions": 26.0
+    },
+    {
+      "year": 1941,
+      "millions": 26.2
+    },
+    {
+      "year": 1942,
+      "millions": 26.4
+    },
+    {
+      "year": 1943,
+      "millions": 26.5
+    },
+    {
+      "year": 1944,
+      "millions": 26.7
+    },
+    {
+      "year": 1945,
+      "millions": 27.0
+    },
+    {
+      "year": 1946,
+      "millions": 27.2
+    },
+    {
+      "year": 1947,
+      "millions": 27.5
+    },
+    {
+      "year": 1948,
+      "millions": 27.7
+    },
+    {
+      "year": 1949,
+      "millions": 27.9
+    },
+    {
+      "year": 1950,
+      "millions": 28.1
+    },
+    {
+      "year": 1951,
+      "millions": 28.3
+    },
+    {
+      "year": 1952,
+      "millions": 28.5
+    },
+    {
+      "year": 1953,
+      "millions": 28.7
+    },
+    {
+      "year": 1954,
+      "millions": 28.9
+    },
+    {
+      "year": 1955,
+      "millions": 29.3
+    },
+    {
+      "year": 1956,
+      "millions": 29.5
+    },
+    {
+      "year": 1957,
+      "millions": 29.8
+    },
+    {
+      "year": 1958,
+      "millions": 30.0
+    },
+    {
+      "year": 1959,
+      "millions": 30.3
+    },
+    {
+      "year": 1960,
+      "millions": 30.5
+    },
+    {
+      "year": 1961,
+      "millions": 30.9
+    },
+    {
+      "year": 1962,
+      "millions": 31.2
+    },
+    {
+      "year": 1963,
+      "millions": 31.5
+    },
+    {
+      "year": 1964,
+      "millions": 31.8
+    },
+    {
+      "year": 1965,
+      "millions": 32.1
+    },
+    {
+      "year": 1966,
+      "millions": 32.5
+    },
+    {
+      "year": 1967,
+      "millions": 32.9
+    },
+    {
+      "year": 1968,
+      "millions": 33.2
+    },
+    {
+      "year": 1969,
+      "millions": 33.5
+    },
+    {
+      "year": 1970,
+      "millions": 33.8
+    },
+    {
+      "year": 1971,
+      "millions": 34.1
+    },
+    {
+      "year": 1972,
+      "millions": 34.4
+    },
+    {
+      "year": 1973,
+      "millions": 34.7
+    },
+    {
+      "year": 1974,
+      "millions": 35.1
+    },
+    {
+      "year": 1975,
+      "millions": 35.5
+    },
+    {
+      "year": 1976,
+      "millions": 35.9
+    },
+    {
+      "year": 1977,
+      "millions": 36.3
+    },
+    {
+      "year": 1978,
+      "millions": 36.7
+    },
+    {
+      "year": 1979,
+      "millions": 37.1
+    },
+    {
+      "year": 1980,
+      "millions": 37.4
+    },
+    {
+      "year": 1981,
+      "millions": 37.7
+    },
+    {
+      "year": 1982,
+      "millions": 37.9
+    },
+    {
+      "year": 1983,
+      "millions": 38.1
+    },
+    {
+      "year": 1984,
+      "millions": 38.3
+    },
+    {
+      "year": 1985,
+      "millions": 38.4
+    },
+    {
+      "year": 1986,
+      "millions": 38.5
+    },
+    {
+      "year": 1987,
+      "millions": 38.6
+    },
+    {
+      "year": 1988,
+      "millions": 38.7
+    },
+    {
+      "year": 1989,
+      "millions": 38.8
+    },
+    {
+      "year": 1990,
+      "millions": 38.9
+    },
+    {
+      "year": 1991,
+      "millions": 39.0
+    },
+    {
+      "year": 1992,
+      "millions": 39.1
+    },
+    {
+      "year": 1993,
+      "millions": 39.2
+    },
+    {
+      "year": 1994,
+      "millions": 39.3
+    },
+    {
+      "year": 1995,
+      "millions": 39.4
+    },
+    {
+      "year": 1996,
+      "millions": 39.5
+    },
+    {
+      "year": 1997,
+      "millions": 39.6
+    },
+    {
+      "year": 1998,
+      "millions": 39.7
+    },
+    {
+      "year": 1999,
+      "millions": 40.0
+    },
+    {
+      "year": 2000,
+      "millions": 40.5
+    },
+    {
+      "year": 2001,
+      "millions": 41.1
+    },
+    {
+      "year": 2002,
+      "millions": 41.8
+    },
+    {
+      "year": 2003,
+      "millions": 42.7
+    },
+    {
+      "year": 2004,
+      "millions": 43.2
+    },
+    {
+      "year": 2005,
+      "millions": 44.1
+    },
+    {
+      "year": 2006,
+      "millions": 44.7
+    },
+    {
+      "year": 2007,
+      "millions": 45.2
+    },
+    {
+      "year": 2008,
+      "millions": 46.2
+    },
+    {
+      "year": 2009,
+      "millions": 46.7
+    },
+    {
+      "year": 2010,
+      "millions": 47.0
+    },
+    {
+      "year": 2011,
+      "millions": 47.2
+    },
+    {
+      "year": 2012,
+      "millions": 47.3
+    },
+    {
+      "year": 2013,
+      "millions": 47.1
+    },
+    {
+      "year": 2014,
+      "millions": 46.8
+    },
+    {
+      "year": 2015,
+      "millions": 46.6
+    },
+    {
+      "year": 2016,
+      "millions": 46.6
+    },
+    {
+      "year": 2017,
+      "millions": 46.7
+    },
+    {
+      "year": 2018,
+      "millions": 46.9
+    },
+    {
+      "year": 2019,
+      "millions": 47.3
+    },
+    {
+      "year": 2020,
+      "millions": 47.4
+    },
+    {
+      "year": 2021,
+      "millions": 47.4
+    },
+    {
+      "year": 2022,
+      "millions": 47.6
+    },
+    {
+      "year": 2023,
+      "millions": 48.1
+    },
+    {
+      "year": 2024,
+      "millions": 48.5
+    }
+  ],
+  "world_source": "United Nations, Department of Economic and Social Affairs, Population Division, World Population Prospects 2024. https://population.un.org/wpp/",
+  "spain_source": "INE y series históricas de población de España (millones, mid-year / 1 de enero según la fuente original de este archivo).",
+  "world": [
+    {
+      "year": 1950,
+      "people": 2493092848,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1951,
+      "people": 2536927035,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1952,
+      "people": 2584086339,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1953,
+      "people": 2634106236,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1954,
+      "people": 2685894860,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1955,
+      "people": 2740213792,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1956,
+      "people": 2795409994,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1957,
+      "people": 2852618337,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1958,
+      "people": 2911249670,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1959,
+      "people": 2965950351,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1960,
+      "people": 3015470894,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1961,
+      "people": 3064869675,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1962,
+      "people": 3123374315,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1963,
+      "people": 3192807828,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1964,
+      "people": 3264487339,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1965,
+      "people": 3334533703,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1966,
+      "people": 3404041125,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1967,
+      "people": 3473412880,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1968,
+      "people": 3545187251,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1969,
+      "people": 3619491580,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1970,
+      "people": 3694683794,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1971,
+      "people": 3769847865,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1972,
+      "people": 3844917680,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1973,
+      "people": 3920805042,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1974,
+      "people": 3996416096,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1975,
+      "people": 4070735278,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1976,
+      "people": 4144246378,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1977,
+      "people": 4217863796,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1978,
+      "people": 4292097502,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1979,
+      "people": 4368539528,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1980,
+      "people": 4447606236,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1981,
+      "people": 4528777306,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1982,
+      "people": 4612673421,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1983,
+      "people": 4697327574,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1984,
+      "people": 4782175519,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1985,
+      "people": 4868943466,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1986,
+      "people": 4958072838,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1987,
+      "people": 5049746398,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1988,
+      "people": 5141992542,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1989,
+      "people": 5234431732,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1990,
+      "people": 5327803110,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1991,
+      "people": 5418735892,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1992,
+      "people": 5505989816,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1993,
+      "people": 5591544797,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1994,
+      "people": 5675551256,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1995,
+      "people": 5758878982,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1996,
+      "people": 5842055734,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1997,
+      "people": 5924787816,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1998,
+      "people": 6007066690,
+      "status": "historical estimate"
+    },
+    {
+      "year": 1999,
+      "people": 6089006340,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2000,
+      "people": 6171702994,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2001,
+      "people": 6254936460,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2002,
+      "people": 6337730342,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2003,
+      "people": 6420361634,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2004,
+      "people": 6503377772,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2005,
+      "people": 6586970132,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2006,
+      "people": 6671452016,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2007,
+      "people": 6757308781,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2008,
+      "people": 6844457662,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2009,
+      "people": 6932766416,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2010,
+      "people": 7021732148,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2011,
+      "people": 7110923766,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2012,
+      "people": 7201202484,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2013,
+      "people": 7291793585,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2014,
+      "people": 7381616244,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2015,
+      "people": 7470491872,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2016,
+      "people": 7558554526,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2017,
+      "people": 7645617954,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2018,
+      "people": 7729902780,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2019,
+      "people": 7811293698,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2020,
+      "people": 7887001292,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2021,
+      "people": 7954448392,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2022,
+      "people": 8021407192,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2023,
+      "people": 8091734930,
+      "status": "historical estimate"
+    },
+    {
+      "year": 2024,
+      "people": 8161972572,
+      "status": "projection"
+    }
   ]
 }

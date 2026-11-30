@@ -1,113 +1,1828 @@
 {
-  "description": "Cesta de la compra de cada año en España. Solo se muestran ítems con un precio de referencia documentado. Son precios de aquel año, no un ticket del día de nacimiento.",
+  "description": "Cesta de la compra de cada año en España. Solo se muestran ítems con un precio documentado o, si se indica «aprox.», una estimación a partir de un ancla de 1985 y el IPC (INE). Son precios de aquel año (tarifa o media anual), no un ticket del día de nacimiento. No se inventan cifras.",
   "pesetas_to_euro": 166.386,
+  "sources_overview": [
+    "Sellos: tarifas oficiales de carta nacional/interurbana 20 g compiladas por Fasfil a partir del BOE, vigentes el 1 de julio hasta el siguiente cambio publicado.",
+    "Gasolina: CAMPSA/CNMC (Península y Baleares) 1940-1992, PVP vigente el 1 de julio; MITECO Geoportal, media anual de gasolina 95, 2007-2024. Hueco 1993-2006 sin serie compilada aquí.",
+    "Café, pan y cine: ancla de 1985 documentada en prensa; resto de años, estimación con IPC anual (INE / Fundación BBVA), marcada «aprox.»."
+  ],
   "items": {
+    "sello": {
+      "label": "Sello",
+      "note": "Carta ordinaria nacional / interurbana, primer escalón que cubre 20 g (normalizada cuando existe esa categoría). Tarifa oficial en vigor el 1 de julio. No es el sello de un envío concreto de ese día.",
+      "years": {
+        "1946": {
+          "source": "Carta interior España, primer escalón (25 g, cubre 20 g). Decreto Ley de 16 de noviembre de 1945. Compilación oficial Fasfil de tarifas BOE. Tarifa vigente el 1 de julio de 1946 (en vigor desde 1946-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1947": {
+          "source": "Carta interior, 20 g. Ley de 31 de diciembre de 1946. Fasfil / BOE. Tarifa vigente el 1 de julio de 1947 (en vigor desde 1947-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1948": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1948 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1949": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1949 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1950": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1950 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1951": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1951 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1952": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1952 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1953": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1953 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1954": {
+          "source": "Carta interior, 20 g (misma tarifa en el interior y en el exterior de las poblaciones). Ley de 27 de diciembre de 1947. Fasfil / BOE. Tarifa vigente el 1 de julio de 1954 (en vigor desde 1948-01-01, hasta el siguiente cambio oficial).",
+          "pts": 0.5
+        },
+        "1955": {
+          "source": "Carta interior hasta 500 g, 20 g. Decreto de 25 de junio de 1954 (B.O. de 4 de julio). Fasfil / BOE. Tarifa vigente el 1 de julio de 1955 (en vigor desde 1954-07-10, hasta el siguiente cambio oficial).",
+          "pts": 0.8
+        },
+        "1956": {
+          "source": "Carta interior hasta 500 g, 20 g. Decreto de 25 de junio de 1954 (B.O. de 4 de julio). Fasfil / BOE. Tarifa vigente el 1 de julio de 1956 (en vigor desde 1954-07-10, hasta el siguiente cambio oficial).",
+          "pts": 0.8
+        },
+        "1957": {
+          "source": "Carta interior hasta 500 g, 20 g. Decreto de 25 de junio de 1954 (B.O. de 4 de julio). Fasfil / BOE. Tarifa vigente el 1 de julio de 1957 (en vigor desde 1954-07-10, hasta el siguiente cambio oficial).",
+          "pts": 0.8
+        },
+        "1958": {
+          "source": "Carta interior hasta 500 g, 20 g. Decreto de 25 de junio de 1954 (B.O. de 4 de julio). Fasfil / BOE. Tarifa vigente el 1 de julio de 1958 (en vigor desde 1954-07-10, hasta el siguiente cambio oficial).",
+          "pts": 0.8
+        },
+        "1959": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1959 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1960": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1960 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1961": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1961 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1962": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1962 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1963": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1963 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1964": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1964 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1965": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1965 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1966": {
+          "source": "Carta interior hasta 100 g, 20 g. Decreto de la Presidencia del Gobierno de 29 de abril de 1959. Fasfil / BOE. Tarifa vigente el 1 de julio de 1966 (en vigor desde 1959-05-11, hasta el siguiente cambio oficial).",
+          "pts": 1.0
+        },
+        "1967": {
+          "source": "Carta interior hasta 100 g, primer escalón de 25 g (cubre 20 g). Decreto de 16 de junio de 1966 (B.O. de 15 de julio). Fasfil / BOE. Tarifa vigente el 1 de julio de 1967 (en vigor desde 1966-08-01, hasta el siguiente cambio oficial).",
+          "pts": 1.5
+        },
+        "1968": {
+          "source": "Carta interior hasta 100 g, primer escalón de 25 g (cubre 20 g). Decreto de 16 de junio de 1966 (B.O. de 15 de julio). Fasfil / BOE. Tarifa vigente el 1 de julio de 1968 (en vigor desde 1966-08-01, hasta el siguiente cambio oficial).",
+          "pts": 1.5
+        },
+        "1969": {
+          "source": "Carta interior hasta 100 g, primer escalón de 25 g. Decreto de 20 de junio de 1969. Fasfil / BOE. Tarifa vigente el 1 de julio de 1969 (en vigor desde 1969-06-23, hasta el siguiente cambio oficial).",
+          "pts": 2.0
+        },
+        "1970": {
+          "source": "Carta interior, 20 g. Decreto de 30 de mayo de 1970. Fasfil / BOE. Tarifa vigente el 1 de julio de 1970 (en vigor desde 1970-06-15, hasta el siguiente cambio oficial).",
+          "pts": 2.0
+        },
+        "1971": {
+          "source": "Carta interior, 20 g. Decreto de 30 de mayo de 1970. Fasfil / BOE. Tarifa vigente el 1 de julio de 1971 (en vigor desde 1970-06-15, hasta el siguiente cambio oficial).",
+          "pts": 2.0
+        },
+        "1972": {
+          "source": "Carta interior, 20 g. Decreto de 30 de mayo de 1970. Fasfil / BOE. Tarifa vigente el 1 de julio de 1972 (en vigor desde 1970-06-15, hasta el siguiente cambio oficial).",
+          "pts": 2.0
+        },
+        "1973": {
+          "source": "Carta interior, 20 g. Decreto de 30 de mayo de 1970. Fasfil / BOE. Tarifa vigente el 1 de julio de 1973 (en vigor desde 1970-06-15, hasta el siguiente cambio oficial).",
+          "pts": 2.0
+        },
+        "1974": {
+          "source": "Carta interior, 20 g. Decreto de 30 de mayo de 1970. Fasfil / BOE. Tarifa vigente el 1 de julio de 1974 (en vigor desde 1970-06-15, hasta el siguiente cambio oficial).",
+          "pts": 2.0
+        },
+        "1975": {
+          "source": "Carta normalizada, 20 g. Decreto de 8 de noviembre de 1974. Fasfil / BOE. Tarifa vigente el 1 de julio de 1975 (en vigor desde 1974-12-01, hasta el siguiente cambio oficial).",
+          "pts": 3.0
+        },
+        "1976": {
+          "source": "Carta normalizada, 20 g. Decreto de 8 de noviembre de 1974. Fasfil / BOE. Tarifa vigente el 1 de julio de 1976 (en vigor desde 1974-12-01, hasta el siguiente cambio oficial).",
+          "pts": 3.0
+        },
+        "1977": {
+          "source": "Carta normalizada, 20 g. Decreto de 8 de noviembre de 1974. Fasfil / BOE. Tarifa vigente el 1 de julio de 1977 (en vigor desde 1974-12-01, hasta el siguiente cambio oficial).",
+          "pts": 3.0
+        },
+        "1978": {
+          "source": "Carta nacional normalizada, 20 g. Real Decreto 2243/1977, de 20 de julio. Fasfil / BOE. Tarifa vigente el 1 de julio de 1978 (en vigor desde 1977-09-01, hasta el siguiente cambio oficial).",
+          "pts": 5.0
+        },
+        "1979": {
+          "source": "Carta nacional normalizada, 20 g. Real Decreto 2243/1977, de 20 de julio. Fasfil / BOE. Tarifa vigente el 1 de julio de 1979 (en vigor desde 1977-09-01, hasta el siguiente cambio oficial).",
+          "pts": 5.0
+        },
+        "1980": {
+          "source": "Carta nacional normalizada, 20 g. Real Decreto de 14 de agosto de 1979. Fasfil / BOE. Tarifa vigente el 1 de julio de 1980 (en vigor desde 1979-09-01, hasta el siguiente cambio oficial).",
+          "pts": 8.0
+        },
+        "1984": {
+          "source": "Carta nacional normalizada, 20 g. Real Decreto de 28 de marzo de 1984 (B.O. de 13 de abril). Fasfil / BOE. Tarifa vigente el 1 de julio de 1984 (en vigor desde 1984-04-16, hasta el siguiente cambio oficial).",
+          "pts": 17.0
+        },
+        "1985": {
+          "source": "Carta nacional normalizada, 20 g. Real Decreto de 28 de marzo de 1984 (B.O. de 13 de abril). Fasfil / BOE. Tarifa vigente el 1 de julio de 1985 (en vigor desde 1984-04-16, hasta el siguiente cambio oficial).",
+          "pts": 17.0
+        },
+        "1992": {
+          "source": "Cartas y tarjetas postales normalizadas, 20 g. Real Decreto de 30 de diciembre de 1991. Fasfil / BOE. Tarifa vigente el 1 de julio de 1992 (en vigor desde 1992-01-01, hasta el siguiente cambio oficial).",
+          "pts": 27.0
+        },
+        "2001": {
+          "source": "Carta ordinaria nacional normalizada, 20 g: 40 pts / 0,24 €. Tarifas Fasfil 2001 (compilación de tarifas oficiales). El euro circulante empieza en 2002; en 2001 se muestra en pesetas. Tarifa vigente el 1 de julio de 2001 (en vigor desde 2001-01-01, hasta el siguiente cambio oficial).",
+          "pts": 40.0
+        },
+        "2024": {
+          "source": "Carta nacional ordinaria, hasta 20 g normalizada, 0,82 €. Tarifas Correos 2024, Península y Baleares (compilación Fasfil del PDF oficial). Tarifa vigente el 1 de julio de 2024 (en vigor desde 2024-01-01, hasta el siguiente cambio oficial).",
+          "eur": 0.82
+        },
+        "1991": {
+          "pts": 25.0,
+          "source": "Cartas y tarjetas postales normalizadas, 20 g. Real Decreto de 26 de octubre de 1990. Fasfil / BOE. Tarifa vigente el 1 de julio de 1991 (en vigor desde 1990-11-04; el siguiente cambio oficial compilado es 1992)."
+        }
+      }
+    },
+    "super": {
+      "label": "Gasolina",
+      "unit": "/L",
+      "note": "PVP oficial. Hasta 1992: tarifa administrada CAMPSA/CNMC vigente el 1 de julio (el nombre del producto es el de la serie: 62/65, 90, 98, 97…). 2007-2024: media anual de gasolina 95, MITECO. No hay serie oficial compilada aquí para 1993-2006; esos años se omiten.",
+      "years": {
+        "1940": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1940 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1941": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1941 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1942": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1942 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1943": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1943 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1944": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1944 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1945": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1945 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1946": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1946 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1947": {
+          "pts": 5.0,
+          "label": "Gasolina 62/65",
+          "source": "PVP oficial vigente el 1 de julio de 1947 (Gasolina 62/65, 1940-07-01 a 1947-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1948": {
+          "pts": 6.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1948 (Gasolina 72/74, 1948-05-01 a 1948-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1949": {
+          "pts": 6.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1949 (Gasolina 72/74, 1949-01-01 a 1949-11-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1950": {
+          "pts": 6.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1950 (Gasolina 72/74, 1949-12-01 a 1951-01-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1951": {
+          "pts": 5.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1951 (Gasolina 72/74, 1951-02-01 a 1951-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1952": {
+          "pts": 5.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1952 (Gasolina 72/74, 1952-01-01 a 1952-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1953": {
+          "pts": 5.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1953 (Gasolina 72/74, 1953-01-01 a 1954-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1954": {
+          "pts": 5.0,
+          "label": "Gasolina 72/74",
+          "source": "PVP oficial vigente el 1 de julio de 1954 (Gasolina 72/74, 1953-01-01 a 1954-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1955": {
+          "pts": 6.0,
+          "label": "Gasolina 80/85",
+          "source": "PVP oficial vigente el 1 de julio de 1955 (Gasolina 80/85, 1955-01-01 a 1956-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1956": {
+          "pts": 6.0,
+          "label": "Gasolina 80/85",
+          "source": "PVP oficial vigente el 1 de julio de 1956 (Gasolina 80/85, 1955-01-01 a 1956-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1957": {
+          "pts": 7.0,
+          "label": "Gasolina 90",
+          "source": "PVP oficial vigente el 1 de julio de 1957 (Gasolina 90, 1957-07-01 a 1959-07-28). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1958": {
+          "pts": 7.0,
+          "label": "Gasolina 90",
+          "source": "PVP oficial vigente el 1 de julio de 1958 (Gasolina 90, 1957-07-01 a 1959-07-28). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1959": {
+          "pts": 7.0,
+          "label": "Gasolina 90",
+          "source": "PVP oficial vigente el 1 de julio de 1959 (Gasolina 90, 1957-07-01 a 1959-07-28). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1960": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1960 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1961": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1961 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1962": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1962 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1963": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1963 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1964": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1964 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1965": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1965 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1966": {
+          "pts": 10.0,
+          "label": "Gasolina 96",
+          "source": "PVP oficial vigente el 1 de julio de 1966 (Gasolina 96, 1959-07-29 a 1967-06-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1967": {
+          "pts": 12.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1967 (Gasolina 98, 1967-07-01 a 1971-02-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1968": {
+          "pts": 12.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1968 (Gasolina 98, 1967-07-01 a 1971-02-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1969": {
+          "pts": 12.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1969 (Gasolina 98, 1967-07-01 a 1971-02-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1970": {
+          "pts": 12.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1970 (Gasolina 98, 1967-07-01 a 1971-02-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1971": {
+          "pts": 13.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1971 (Gasolina 98, 1971-02-27 a 1973-07-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1972": {
+          "pts": 13.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1972 (Gasolina 98, 1971-02-27 a 1973-07-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1973": {
+          "pts": 13.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1973 (Gasolina 98, 1971-02-27 a 1973-07-26). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1974": {
+          "pts": 21.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1974 (Gasolina 98, 1974-03-02 a 1975-09-19). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1975": {
+          "pts": 21.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1975 (Gasolina 98, 1974-03-02 a 1975-09-19). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1976": {
+          "pts": 28.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1976 (Gasolina 98, 1976-02-26 a 1976-08-24). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1977": {
+          "pts": 33.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1977 (Gasolina 98, 1977-03-10 a 1977-07-24). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1978": {
+          "pts": 40.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1978 (Gasolina 98, 1978-06-23 a 1979-07-02). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1979": {
+          "pts": 40.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1979 (Gasolina 98, 1978-06-23 a 1979-07-02). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1980": {
+          "pts": 60.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1980 (Gasolina 98, 1980-07-01 a 1980-09-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1981": {
+          "pts": 70.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1981 (Gasolina 98, 1981-07-01 a 1981-07-24). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1982": {
+          "pts": 73.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1982 (Gasolina 98, 1981-07-25 a 1982-12-07). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1983": {
+          "pts": 89.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1983 (Gasolina 98, 1983-01-01 a 1983-11-30). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1984": {
+          "pts": 97.0,
+          "label": "Gasolina 98",
+          "source": "PVP oficial vigente el 1 de julio de 1984 (Gasolina 98, 1984-07-01 a 1985-03-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1985": {
+          "pts": 93.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1985 (Gasolina 97, 1985-07-01 a 1985-07-10). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1986": {
+          "pts": 82.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1986 (Gasolina 97, 1986-03-01 a 1986-11-07). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1987": {
+          "pts": 78.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1987 (Gasolina 97, 1987-01-01 a 1987-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1988": {
+          "pts": 74.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1988 (Gasolina 97, 1988-05-14 a 1988-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1989": {
+          "pts": 79.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1989 (Gasolina 97, 1989-07-01 a 1989-12-31). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1990": {
+          "pts": 79.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1990 (Gasolina 97, 1990-01-01 a 1990-07-09). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1991": {
+          "pts": 89.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1991 (Gasolina 97, 1991-06-18 a 1991-07-01). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "1992": {
+          "pts": 90.0,
+          "label": "Gasolina 97",
+          "source": "PVP oficial vigente el 1 de julio de 1992 (Gasolina 97, 1991-07-02 a 1992-08-01). Serie CAMPSA/CNMC de precios de los productos combustibles en Península y Baleares."
+        },
+        "2007": {
+          "eur": 1.037,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2008": {
+          "eur": 1.107,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2009": {
+          "eur": 0.995,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2010": {
+          "eur": 1.152,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2011": {
+          "eur": 1.305,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2012": {
+          "eur": 1.415,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2013": {
+          "eur": 1.423,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2014": {
+          "eur": 1.375,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2015": {
+          "eur": 1.223,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2016": {
+          "eur": 1.147,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2017": {
+          "eur": 1.213,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2018": {
+          "eur": 1.284,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2019": {
+          "eur": 1.293,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2020": {
+          "eur": 1.175,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2021": {
+          "eur": 1.373,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2022": {
+          "eur": 1.774,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2023": {
+          "eur": 1.627,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        },
+        "2024": {
+          "eur": 1.572,
+          "label": "Gasolina 95",
+          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+        }
+      }
+    },
     "cafe": {
       "label": "Café",
       "years": {
+        "1940": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.4
+        },
+        "1941": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.6
+        },
+        "1942": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.8
+        },
+        "1943": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.8
+        },
+        "1944": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.0
+        },
+        "1945": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.1
+        },
+        "1946": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.3
+        },
+        "1947": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.5
+        },
+        "1948": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.6
+        },
+        "1949": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.7
+        },
+        "1950": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.0
+        },
+        "1951": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.3
+        },
+        "1952": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.4
+        },
+        "1953": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.5
+        },
+        "1954": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.5
+        },
+        "1955": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.7
+        },
+        "1956": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 4.0
+        },
+        "1957": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 4.6
+        },
+        "1958": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.1
+        },
+        "1959": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.4
+        },
+        "1960": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.6
+        },
+        "1961": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.7
+        },
+        "1962": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 6.0
+        },
+        "1963": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 6.5
+        },
+        "1964": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 7.0
+        },
+        "1965": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 7.9
+        },
+        "1966": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 8.4
+        },
+        "1967": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 9.0
+        },
+        "1968": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 9.4
+        },
+        "1969": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 9.6
+        },
+        "1970": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 10
+        },
+        "1971": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 11
+        },
+        "1972": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 12
+        },
+        "1973": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 13
+        },
+        "1974": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 15
+        },
+        "1975": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 18
+        },
+        "1976": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 21
+        },
+        "1977": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 26
+        },
+        "1978": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 32
+        },
+        "1979": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 36
+        },
+        "1980": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 42
+        },
+        "1981": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 48
+        },
+        "1982": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 55
+        },
+        "1983": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 62
+        },
+        "1984": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 69
+        },
         "1985": {
           "pts": 75,
           "source": "Precio habitual de un café en España en 1985, citado en crónicas de prensa de la época (cesta anual)."
+        },
+        "1986": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 82
+        },
+        "1987": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 86
+        },
+        "1988": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 90
+        },
+        "1989": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 96
+        },
+        "1990": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 103
+        },
+        "1991": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 109
+        },
+        "1992": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 115
+        },
+        "1993": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 120
+        },
+        "1994": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 126
+        },
+        "1995": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 131
+        },
+        "1996": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 136
+        },
+        "1997": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 138
+        },
+        "1998": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 140
+        },
+        "1999": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 144
+        },
+        "2000": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 150
+        },
+        "2001": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 154
+        },
+        "2002": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.96
+        },
+        "2003": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.99
+        },
+        "2004": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.02
+        },
+        "2005": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.06
+        },
+        "2006": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.09
+        },
+        "2007": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.13
+        },
+        "2008": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.15
+        },
+        "2009": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.16
+        },
+        "2010": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.19
+        },
+        "2011": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.22
+        },
+        "2012": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.26
+        },
+        "2013": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.26
+        },
+        "2014": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.25
+        },
+        "2015": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.25
+        },
+        "2016": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.27
+        },
+        "2017": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.28
+        },
+        "2018": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.3
+        },
+        "2019": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.31
+        },
+        "2020": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.3
+        },
+        "2021": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.38
+        },
+        "2022": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.46
+        },
+        "2023": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.51
+        },
+        "2024": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 1.55
         }
       }
     },
     "pan": {
       "label": "Pan",
       "years": {
+        "1940": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.35
+        },
+        "1941": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.39
+        },
+        "1942": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.42
+        },
+        "1943": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.44
+        },
+        "1944": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.47
+        },
+        "1945": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.5
+        },
+        "1946": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.56
+        },
+        "1947": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.61
+        },
+        "1948": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.63
+        },
+        "1949": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.66
+        },
+        "1950": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.71
+        },
+        "1951": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.78
+        },
+        "1952": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.81
+        },
+        "1953": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.83
+        },
+        "1954": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.85
+        },
+        "1955": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.88
+        },
+        "1956": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 0.96
+        },
+        "1957": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.1
+        },
+        "1958": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.2
+        },
+        "1959": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.3
+        },
+        "1960": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.3
+        },
+        "1961": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.4
+        },
+        "1962": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.4
+        },
+        "1963": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.6
+        },
+        "1964": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.7
+        },
+        "1965": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 1.9
+        },
+        "1966": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.0
+        },
+        "1967": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.2
+        },
+        "1968": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.3
+        },
+        "1969": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.3
+        },
+        "1970": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.4
+        },
+        "1971": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.6
+        },
+        "1972": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 2.9
+        },
+        "1973": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.2
+        },
+        "1974": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.7
+        },
+        "1975": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 4.3
+        },
+        "1976": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.1
+        },
+        "1977": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 6.3
+        },
+        "1978": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 7.6
+        },
+        "1979": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 8.7
+        },
+        "1980": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 10
+        },
+        "1981": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 12
+        },
+        "1982": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 13
+        },
+        "1983": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 15
+        },
+        "1984": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 17
+        },
         "1985": {
           "pts": 18,
           "source": "Precio habitual de una barra de pan en España en 1985, citado en crónicas de prensa de la época (cesta anual)."
+        },
+        "1986": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 20
+        },
+        "1987": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 21
+        },
+        "1988": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 22
+        },
+        "1989": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 23
+        },
+        "1990": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 25
+        },
+        "1991": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 26
+        },
+        "1992": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 28
+        },
+        "1993": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 29
+        },
+        "1994": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 30
+        },
+        "1995": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 32
+        },
+        "1996": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 33
+        },
+        "1997": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 33
+        },
+        "1998": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 34
+        },
+        "1999": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 35
+        },
+        "2000": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 36
+        },
+        "2001": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 37
+        },
+        "2002": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.23
+        },
+        "2003": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.24
+        },
+        "2004": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.24
+        },
+        "2005": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.25
+        },
+        "2006": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.26
+        },
+        "2007": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.27
+        },
+        "2008": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.28
+        },
+        "2009": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.28
+        },
+        "2010": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.29
+        },
+        "2011": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.29
+        },
+        "2012": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.3
+        },
+        "2013": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.3
+        },
+        "2014": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.3
+        },
+        "2015": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.3
+        },
+        "2016": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.3
+        },
+        "2017": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.31
+        },
+        "2018": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.31
+        },
+        "2019": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.31
+        },
+        "2020": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.31
+        },
+        "2021": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.33
+        },
+        "2022": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.35
+        },
+        "2023": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.36
+        },
+        "2024": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 0.37
         }
       }
     },
     "cine": {
       "label": "Cine",
       "years": {
+        "1940": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.5
+        },
+        "1941": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 3.9
+        },
+        "1942": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 4.2
+        },
+        "1943": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 4.4
+        },
+        "1944": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 4.7
+        },
+        "1945": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.0
+        },
+        "1946": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 5.6
+        },
+        "1947": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 6.1
+        },
+        "1948": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 6.3
+        },
+        "1949": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 6.6
+        },
+        "1950": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 7.1
+        },
+        "1951": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 7.8
+        },
+        "1952": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 8.1
+        },
+        "1953": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 8.3
+        },
+        "1954": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 8.5
+        },
+        "1955": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 8.8
+        },
+        "1956": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 9.6
+        },
+        "1957": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 11
+        },
+        "1958": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 12
+        },
+        "1959": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 13
+        },
+        "1960": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 13
+        },
+        "1961": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 14
+        },
+        "1962": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 14
+        },
+        "1963": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 16
+        },
+        "1964": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 17
+        },
+        "1965": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 19
+        },
+        "1966": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 20
+        },
+        "1967": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 22
+        },
+        "1968": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 23
+        },
+        "1969": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 23
+        },
+        "1970": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 24
+        },
+        "1971": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 26
+        },
+        "1972": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 29
+        },
+        "1973": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 32
+        },
+        "1974": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 37
+        },
+        "1975": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 43
+        },
+        "1976": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 51
+        },
+        "1977": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 63
+        },
+        "1978": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 76
+        },
+        "1979": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 87
+        },
+        "1980": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 101
+        },
+        "1981": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 116
+        },
+        "1982": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 132
+        },
+        "1983": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 149
+        },
+        "1984": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 165
+        },
         "1985": {
           "pts": 180,
           "source": "Precio habitual de una entrada de cine en España en 1985, rango citado en prensa de la época (cesta anual)."
-        }
-      }
-    },
-    "super": {
-      "label": "Súper",
-      "unit": "/L",
-      "years": {
-        "1985": {
-          "pts": 93,
-          "source": "Precio de la gasolina Super en 1985 (tarifa administrada / BOE de aquel año). Cesta anual, no el surtidor de un día concreto."
+        },
+        "1986": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 196
+        },
+        "1987": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 206
+        },
+        "1988": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 216
+        },
+        "1989": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 231
+        },
+        "1990": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 246
+        },
+        "1991": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 261
+        },
+        "1992": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 276
+        },
+        "1993": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 289
+        },
+        "1994": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 302
+        },
+        "1995": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 315
+        },
+        "1996": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 325
+        },
+        "1997": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 332
+        },
+        "1998": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 337
+        },
+        "1999": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 346
+        },
+        "2000": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 360
+        },
+        "2001": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "pts": 370
+        },
+        "2002": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.31
+        },
+        "2003": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.37
+        },
+        "2004": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.45
+        },
+        "2005": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.54
+        },
+        "2006": {
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.61
         },
         "2007": {
-          "eur": 1.037,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.72
         },
         "2008": {
-          "eur": 1.107,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.76
         },
         "2009": {
-          "eur": 0.995,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.78
         },
         "2010": {
-          "eur": 1.152,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.86
         },
         "2011": {
-          "eur": 1.305,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.93
         },
         "2012": {
-          "eur": 1.415,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.01
         },
         "2013": {
-          "eur": 1.423,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.02
         },
         "2014": {
-          "eur": 1.375,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.99
         },
         "2015": {
-          "eur": 1.223,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 2.99
         },
         "2016": {
-          "eur": 1.147,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.04
         },
         "2017": {
-          "eur": 1.213,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.07
         },
         "2018": {
-          "eur": 1.284,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.11
         },
         "2019": {
-          "eur": 1.293,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.13
         },
         "2020": {
-          "eur": 1.175,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.12
         },
         "2021": {
-          "eur": 1.373,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.32
         },
         "2022": {
-          "eur": 1.774,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.51
         },
         "2023": {
-          "eur": 1.627,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.62
         },
         "2024": {
-          "eur": 1.572,
-          "source": "Precio medio anual de la gasolina 95 en España. Fuente: Ministerio para la Transición Ecológica (MITECO), Geoportal de Precios de Carburantes."
+          "approx": true,
+          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
+          "eur": 3.72
         }
       }
     }
