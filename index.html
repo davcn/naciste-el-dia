@@ -174,10 +174,11 @@
                 <b id="cineValue"></b>
               </div>
               <div class="cesta" id="cesta">
-                <div class="tile price p1" data-cesta="cafe"><label>Café</label><b></b></div>
+                <div class="tile price p0" data-cesta="sello"><label>Sello</label><b></b></div>
+                <div class="tile price p4" data-cesta="super"><label>Gasolina</label><b></b></div>
                 <div class="tile price p2" data-cesta="pan"><label>Pan</label><b></b></div>
+                <div class="tile price p1" data-cesta="cafe"><label>Café</label><b></b></div>
                 <div class="tile price p3" data-cesta="cine"><label>Cine</label><b></b></div>
-                <div class="tile price p4" data-cesta="super"><label>Súper</label><b></b></div>
               </div>
               <div class="tile news" id="tileNews">
                 <label id="newsLabel">Noticia</label>
@@ -194,6 +195,40 @@
               <div class="tile" id="tileBuying">
                 <label>Poder adquisitivo</label>
                 <b id="buyingValue"></b>
+              </div>
+              <div class="tile age-tile" id="tileAge">
+                <label id="ageLabel">En 2026</label>
+                <b id="ageValue"></b>
+                <span class="sub" id="ageSub">desde aquel día</span>
+              </div>
+              <div class="tile" id="tilePopES">
+                <label>Población de España</label>
+                <b id="popESValue"></b>
+              </div>
+              <div class="tile" id="tilePopWorld">
+                <label>Población mundial</label>
+                <b id="popWorldValue"></b>
+              </div>
+              <div class="tile" id="tileSalary">
+                <label>Salario medio</label>
+                <b id="salaryValue"></b>
+                <span class="sub" id="salarySub"></span>
+              </div>
+              <div class="tile" id="tileWeekday">
+                <label>Naciste un</label>
+                <b id="weekdayValue"></b>
+              </div>
+              <div class="tile" id="tileDayNum">
+                <label>Día del año</label>
+                <b id="dayNumValue"></b>
+              </div>
+              <div class="tile" id="tileSeason">
+                <label>Era</label>
+                <b id="seasonValue"></b>
+              </div>
+              <div class="tile" id="tileWeatherDetail">
+                <label>Sol y lluvia</label>
+                <b id="weatherDetailValue"></b>
               </div>
               <div class="tile" id="tileWar">
                 <label>España</label>
@@ -212,7 +247,7 @@
         </div>
       </div>
     </div>
-    <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad; la hora no se imprime. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. La cesta es anual y solo aparece cuando hay un precio documentado.</p>
+    <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad; la hora no se imprime. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. La cesta es anual: sello y gasolina son tarifas o medias oficiales; café, pan y cine de años distintos de 1985 van marcados «aprox.» (deflactados con el IPC). No se inventan precios. La edad se fija «en 2026».</p>
   </div>
 
   <script src="js/astro.js"></script>

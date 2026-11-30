@@ -2,7 +2,7 @@ const DATA = {
   presidents: [], kings: [], salaries: [], smi: [], housing: [],
   los40: [], music_historic: [], population: [], entertainment: [],
   buying_power: [], ipc: [], tv_shows: [],
-  cesta: null, news: [], birthdays: [], milestones: {}
+  cesta: null, news: [], birthdays: [], milestones: {}, world_population: []
 };
 
 const PESETAS_TO_EUR = 166.386;
@@ -114,7 +114,10 @@ async function loadData() {
       else if (json.prices) DATA.housing = json.prices;
       else if (json.number_ones) DATA.los40 = json.number_ones;
       else if (json.songs) DATA.music_historic = json.songs;
-      else if (json.population) DATA.population = json.population;
+      else if (json.population) {
+        DATA.population = json.population;
+        DATA.world_population = json.world || [];
+      }
       else if (json.eras) DATA.entertainment = json.eras;
       else if (json.yearly_inflation) {
         DATA.ipc = Object.entries(json.yearly_inflation).map(([year, rate]) => ({
@@ -122,7 +125,7 @@ async function loadData() {
         }));
       } else if (json.comparisons) DATA.buying_power = json.comparisons;
       else if (json.shows_by_era) DATA.tv_shows = json.shows_by_era;
-      else if (json.items && json.items.cafe) DATA.cesta = json;
+      else if (json.items && (json.items.cafe || json.items.sello)) DATA.cesta = json;
       else if (json.events) DATA.news = json.events;
       else if (json.people) DATA.birthdays = json.people;
       else if (json.items && !json.items.cafe) DATA.milestones = json.items;
@@ -179,25 +182,109 @@ function getEntertainment(year) {
   };
 }
 
+function formatPts(n) {
+  const num = Number(n);
+  const opts = (Math.abs(num - Math.round(num)) < 1e-9)
+    ? { maximumFractionDigits: 0 }
+    : { minimumFractionDigits: 1, maximumFractionDigits: 2 };
+  return `${num.toLocaleString("es-ES", opts)} pts`;
+}
+
+function formatEur(n) {
+  return `${Number(n).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} €`;
+}
+
 function getCesta(year) {
   const bag = DATA.cesta;
   if (!bag || !bag.items) return [];
   const out = [];
-  for (const key of ["cafe", "pan", "cine", "super"]) {
+  for (const key of ["sello", "super", "pan", "cafe", "cine"]) {
     const item = bag.items[key];
     if (!item || !item.years) continue;
     const rec = item.years[String(year)];
     if (!rec) continue;
     let text = null;
-    if (rec.pts != null) text = `${Number(rec.pts).toLocaleString("es-ES")} pts`;
-    else if (rec.eur != null) {
-      text = `${Number(rec.eur).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} €`;
-    }
+    if (rec.pts != null) text = formatPts(rec.pts);
+    else if (rec.eur != null) text = formatEur(rec.eur);
     if (!text) continue;
     if (item.unit) text += item.unit;
-    out.push({ key, label: item.label, text });
+    if (rec.approx) text += " aprox.";
+    out.push({
+      key,
+      label: rec.label || item.label,
+      text
+    });
   }
   return out;
+}
+
+const REF_YEAR = 2026;
+const REF_DATE = parseLocalDate("2026-11-30");
+
+function getAgeInRefYear(birthDate) {
+  const b = parseLocalDate(birthDate);
+  if (Number.isNaN(b.getTime())) return null;
+  let years = REF_YEAR - b.getFullYear();
+  const refMD = (REF_DATE.getMonth() + 1) * 100 + REF_DATE.getDate();
+  const birthMD = (b.getMonth() + 1) * 100 + b.getDate();
+  if (birthMD > refMD) years -= 1;
+  if (years < 0) return null;
+  return { years, refYear: REF_YEAR };
+}
+
+function dayOfYear(date) {
+  const start = new Date(date.getFullYear(), 0, 1);
+  return Math.floor((date - start) / 86400000) + 1;
+}
+
+function meteorologicalSeason(monthIndex) {
+  if (monthIndex === 11 || monthIndex <= 1) return "invierno";
+  if (monthIndex <= 4) return "primavera";
+  if (monthIndex <= 7) return "verano";
+  return "otoño";
+}
+
+function formatSpainPop(millions) {
+  const n = Number(millions);
+  return `${n.toLocaleString("es-ES", { minimumFractionDigits: n < 10 ? 1 : 1, maximumFractionDigits: 1 })} millones`;
+}
+
+function formatWorldPop(people) {
+  const n = Number(people);
+  if (n >= 1e9) {
+    const mil = n / 1e9;
+    return `${mil.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} mil millones`;
+  }
+  return `${(n / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 0 })} millones`;
+}
+
+function getSpainPopulation(year) {
+  const rec = (DATA.population || []).find((p) => p.year === year);
+  if (!rec || rec.millions == null) return null;
+  return { text: formatSpainPop(rec.millions), year };
+}
+
+function getWorldPopulation(year) {
+  if (year < 1950) return null;
+  const rec = (DATA.world_population || []).find((p) => p.year === year);
+  if (!rec || rec.people == null) return null;
+  return { text: formatWorldPop(rec.people), year };
+}
+
+function getSalary(year) {
+  const arr = DATA.salaries || [];
+  const exact = arr.find((s) => s.year === year);
+  const rec = exact || findByYear(arr, year);
+  if (!rec) return null;
+  let text = null;
+  if (rec.eur_monthly != null) text = `${Number(rec.eur_monthly).toLocaleString("es-ES")} €/mes`;
+  else if (rec.pts_monthly != null) text = `${Number(rec.pts_monthly).toLocaleString("es-ES")} pts/mes`;
+  else if (rec.eur_annual != null) text = `${Number(rec.eur_annual).toLocaleString("es-ES")} €/año`;
+  if (!text) return null;
+  const bits = [];
+  if (rec.year !== year) bits.push(`dato de ${rec.year}`);
+  if (rec.estimated || rec.year !== year) bits.push("aprox.");
+  return { text, sub: bits.join(", "), year: rec.year };
 }
 
 function getNews(dateStr) {
@@ -355,7 +442,6 @@ async function fetchWeather(dateStr, city) {
 }
 
 function layoutGrid() {
-  const poster = document.getElementById("poster");
   const style = state.style;
   const grid = document.getElementById("grid");
   const cols = 4;
@@ -381,6 +467,13 @@ function layoutGrid() {
     }
     return [0, 0];
   }
+  function countFree(rows) {
+    let n = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) if (!cells[r * cols + c]) n++;
+    }
+    return n;
+  }
 
   [...grid.children].forEach((el) => {
     el.style.gridRow = "";
@@ -391,6 +484,24 @@ function layoutGrid() {
   const sky = document.getElementById("skyBox");
   const cesta = document.getElementById("cesta");
   const news = document.getElementById("tileNews");
+
+  const coreIds = new Set([
+    "skyBox", "cesta", "tileMoon", "tileWeather", "tileMusic", "tileTv", "tileCine",
+    "tileNews", "tileBorn", "tileOlder", "tileBuying", "tileWar"
+  ]);
+  // Fallbacks that always (or almost always) exist, used to fill the grid.
+  const fallbackOrder = [
+    document.getElementById("tileAge"),
+    document.getElementById("tilePopES"),
+    document.getElementById("tilePopWorld"),
+    document.getElementById("tileSalary"),
+    document.getElementById("tileWeatherDetail"),
+    document.getElementById("tileWeekday"),
+    document.getElementById("tileDayNum"),
+    document.getElementById("tileSeason")
+  ];
+
+  const targetRows = style === "retro" ? 6 : 4;
 
   if (style === "retro") {
     const daybox = grid.querySelector(".daybox");
@@ -408,54 +519,37 @@ function layoutGrid() {
       const [r] = findSpot(1, 4);
       mark(r, 0, 1, 4, music);
     }
-    // Sky 2×2 on the right of the next free row
-    let midRow = 0;
     if (visible(sky)) {
       let placed = false;
       for (let r = 0; r < 16 && !placed; r++) {
         if (!cells[r * cols + 2] && !cells[r * cols + 3] && !cells[(r + 1) * cols + 2] && !cells[(r + 1) * cols + 3]) {
           mark(r, 2, 2, 2, sky);
-          midRow = r;
           placed = true;
         }
       }
       if (!placed) {
         const [r, c] = findSpot(2, 2);
         mark(r, c, 2, 2, sky);
-        midRow = r;
       }
     }
-    const rest = [
-      document.getElementById("tileTv"),
-      document.getElementById("tileCine"),
-      news,
-      document.getElementById("tileBorn"),
-      document.getElementById("tileOlder"),
-      document.getElementById("tileBuying"),
-      document.getElementById("tileWar")
-    ].filter(visible);
-    for (const el of rest) {
-      const span = (el === news) ? 1 : 1;
-      // TV prefers span 2 on the left of the sky
-      if (el.id === "tileTv") {
-        const [r, c] = findSpot(1, 2);
-        mark(r, c, 1, 2, el);
-      } else {
-        const [r, c] = findSpot(1, span);
-        mark(r, c, 1, span, el);
-      }
-    }
-    if (visible(cesta)) {
-      const [r] = findSpot(1, 4);
-      mark(r, 0, 1, 4, cesta);
-    }
-  } else {
-    // Editorial / lámina / noche (noche hides skyBox)
-    if (visible(sky)) {
-      const col = style === "lamina" ? 2 : 0;
-      mark(0, col, 2, 2, sky);
-    }
-    const order = (style === "noche"
+  } else if (visible(sky)) {
+    const col = style === "lamina" ? 2 : 0;
+    mark(0, col, 2, 2, sky);
+  }
+
+  const preferredSpan = (el) => {
+    if (!el) return 1;
+    if (el === cesta) return 4;
+    if (el === news) return 2;
+    if (el.id === "tileBuying" && style === "noche") return 2;
+    if (el.id === "tileTv" && style === "retro") return 2;
+    if (el.id === "tileAge") return 2;
+    if (el.id === "tileMusic" && style === "retro") return 4;
+    return 1;
+  };
+
+  const primary = (
+    style === "noche"
       ? [
           document.getElementById("tileMoon"),
           document.getElementById("tileWeather"),
@@ -469,56 +563,144 @@ function layoutGrid() {
           document.getElementById("tileWar"),
           cesta
         ]
-      : [
-          document.getElementById("tileMoon"),
-          document.getElementById("tileWeather"),
-          document.getElementById("tileMusic"),
-          document.getElementById("tileTv"),
-          document.getElementById("tileCine"),
-          document.getElementById("tileBorn"),
-          document.getElementById("tileOlder"),
-          document.getElementById("tileBuying"),
-          document.getElementById("tileWar"),
-          news,
-          cesta
-        ]
-    ).filter(visible);
-    for (const el of order) {
-      if (el === cesta) {
+      : style === "retro"
+        ? [
+            document.getElementById("tileTv"),
+            document.getElementById("tileCine"),
+            news,
+            document.getElementById("tileBorn"),
+            document.getElementById("tileOlder"),
+            document.getElementById("tileBuying"),
+            document.getElementById("tileWar"),
+            cesta
+          ]
+        : [
+            document.getElementById("tileMoon"),
+            document.getElementById("tileWeather"),
+            document.getElementById("tileMusic"),
+            document.getElementById("tileTv"),
+            document.getElementById("tileCine"),
+            document.getElementById("tileBorn"),
+            document.getElementById("tileOlder"),
+            document.getElementById("tileBuying"),
+            document.getElementById("tileWar"),
+            news,
+            cesta
+          ]
+  ).filter(visible);
+
+  // Hide leftovers first, then reveal just enough to fill targetRows with no empty band.
+  fallbackOrder.forEach((el) => { if (el) setHidden(el, true); });
+
+  function placeList(list) {
+    for (const el of list) {
+      if (!visible(el)) continue;
+      const span = preferredSpan(el);
+      if (span === 4) {
         const [r] = findSpot(1, 4);
         mark(r, 0, 1, 4, el);
-        continue;
+      } else {
+        const [r, c] = findSpot(1, span);
+        mark(r, c, 1, span, el);
       }
-      const span = (el === news || (el.id === "tileBuying" && style === "noche")) ? 2 : 1;
-      const [r, c] = findSpot(1, span);
-      mark(r, c, 1, span, el);
+    }
+  }
+
+  placeList(primary);
+
+  let usedRows = 0;
+  const rowOf = (el) => {
+    const start = parseInt(el.style.gridRow, 10) || 0;
+    const span = /span (\d+)/.test(el.style.gridRow) ? +RegExp.$1 : 1;
+    return start + span - 1;
+  };
+  [...grid.children].forEach((el) => {
+    if (visible(el) && el.style.gridRow) usedRows = Math.max(usedRows, rowOf(el));
+  });
+
+  let rows = Math.max(usedRows, targetRows);
+  let free = countFree(rows);
+  for (const el of fallbackOrder) {
+    if (!el) continue;
+    // Only candidates that have content already filled and were marked hidden above.
+    if (el.dataset.ready !== "1") continue;
+    const span = Math.min(preferredSpan(el), 2);
+    if (free < span) {
+      // Need another row? Only if we still have a partial last row we cannot fill.
+      if (free === 0) break;
+      // Try span 1 if 1 cell remains
+      if (free === 1 && span !== 1) {
+        setHidden(el, false);
+        const [r, c] = findSpot(1, 1);
+        mark(r, c, 1, 1, el);
+        free -= 1;
+      }
+      continue;
+    }
+    setHidden(el, false);
+    const [r, c] = findSpot(1, span);
+    mark(r, c, 1, span, el);
+    // If this placement spilled past `rows`, expand.
+    const end = rowOf(el);
+    if (end > rows) {
+      rows = end;
+      free = countFree(rows);
+    } else {
+      free -= span;
+    }
+    if (free === 0 && rows >= targetRows) break;
+  }
+
+  // If a last row still has 1–2 empty cells, add remaining span-1 fallbacks.
+  free = countFree(Math.max(rows, targetRows));
+  rows = Math.max(rows, targetRows);
+  if (free > 0) {
+    for (const el of fallbackOrder) {
+      if (!el || visible(el) || el.dataset.ready !== "1") continue;
+      if (free < 1) break;
+      setHidden(el, false);
+      const [r, c] = findSpot(1, 1);
+      mark(r, c, 1, 1, el);
+      free -= 1;
     }
   }
 
   let maxRow = 0;
   [...grid.children].forEach((el) => {
     if (!visible(el)) return;
-    const start = parseInt(el.style.gridRow, 10) || 1;
-    const span = /span (\d+)/.test(el.style.gridRow) ? +RegExp.$1 : 1;
-    maxRow = Math.max(maxRow, start + span - 1);
+    maxRow = Math.max(maxRow, rowOf(el));
   });
+  maxRow = Math.max(maxRow, targetRows);
 
-  // Stretch one-row tiles so a hidden block never leaves a hole in its row.
+  // Limited horizontal stretch: fill a 1-cell hole by extending a same-row neighbour by at most +1.
+  // Never stretch a lone tile across a whole empty row (that left the 1960 empty band).
   for (let r = 0; r < maxRow; r++) {
     const rowSpanOf = (el) => (/span (\d+)/.test(el.style.gridRow) ? +RegExp.$1 : 1);
     const startOf = (el) => parseInt(el.style.gridRow, 10) || (r + 1);
+    const occupants = [];
     for (let c = 0; c < cols; c++) {
-      if (cells[r * cols + c]) continue;
+      const el = cells[r * cols + c];
+      if (el && rowSpanOf(el) === 1 && startOf(el) === r + 1 && !occupants.includes(el)) occupants.push(el);
+    }
+    const holes = [];
+    for (let c = 0; c < cols; c++) if (!cells[r * cols + c]) holes.push(c);
+    if (!holes.length) continue;
+    if (occupants.length === 0) continue; // empty row shouldn't happen; don't invent a stretch
+    if (occupants.length === 1 && holes.length >= 2) {
+      // Lone tile + big hole: do not stretch it into a sparse band. Leave packing as-is
+      // only if we couldn't add more tiles; prefer leaving unused trailing rows out.
+      continue;
+    }
+    // Fill isolated single holes by +1 on a neighbour.
+    for (const c of holes) {
       let donor = null;
-      for (let j = c - 1; j >= 0; j--) {
-        const el = cells[r * cols + j];
-        if (el && rowSpanOf(el) === 1 && startOf(el) === r + 1) { donor = el; break; }
+      if (c > 0) {
+        const el = cells[r * cols + (c - 1)];
+        if (el && rowSpanOf(el) === 1 && startOf(el) === r + 1) donor = el;
       }
-      if (!donor) {
-        for (let j = c + 1; j < cols; j++) {
-          const el = cells[r * cols + j];
-          if (el && rowSpanOf(el) === 1 && startOf(el) === r + 1) { donor = el; break; }
-        }
+      if (!donor && c < cols - 1) {
+        const el = cells[r * cols + (c + 1)];
+        if (el && rowSpanOf(el) === 1 && startOf(el) === r + 1) donor = el;
       }
       if (donor) cells[r * cols + c] = donor;
     }
@@ -534,7 +716,13 @@ function layoutGrid() {
     }
   }
 
-  grid.style.setProperty("--rows", String(Math.max(maxRow, 1)));
+  // Drop trailing completely empty rows from the row count.
+  let lastUsed = 0;
+  [...grid.children].forEach((el) => {
+    if (!visible(el)) return;
+    lastUsed = Math.max(lastUsed, rowOf(el));
+  });
+  grid.style.setProperty("--rows", String(Math.max(lastUsed, 1)));
 }
 
 function scalePosterToStage() {
@@ -684,9 +872,9 @@ async function generatePoster() {
   const items = getCesta(year);
   const cesta = document.getElementById("cesta");
   const cestaTiles = [...cesta.querySelectorAll(".tile")];
-  cestaTiles.forEach((t) => setHidden(t, true));
-  items.forEach((it, i) => {
-    const tile = cestaTiles[i];
+  cestaTiles.forEach((tile) => setHidden(tile, true));
+  items.forEach((it) => {
+    const tile = cesta.querySelector(`[data-cesta="${it.key}"]`);
     if (!tile) return;
     tile.querySelector("label").textContent = it.label;
     tile.querySelector("b").textContent = it.text;
@@ -726,6 +914,71 @@ async function generatePoster() {
   } else setHidden(tileBuying, true);
 
   setHidden(document.getElementById("tileWar"), !isWarPeriod(dateInput));
+
+  function ready(id, on) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.dataset.ready = on ? "1" : "0";
+    // Hidden for now; layoutGrid reveals the ones needed to fill the grid.
+    setHidden(el, true);
+  }
+
+  const age = getAgeInRefYear(dateInput);
+  const tileAge = document.getElementById("tileAge");
+  if (age) {
+    document.getElementById("ageLabel").textContent = `En ${age.refYear}`;
+    document.getElementById("ageValue").textContent = `${age.years} ${age.years === 1 ? "año" : "años"}`;
+    document.getElementById("ageSub").textContent = "desde aquel día";
+    tileAge.dataset.ready = "1";
+    setHidden(tileAge, true);
+  } else {
+    ready("tileAge", false);
+  }
+
+  const popES = getSpainPopulation(year);
+  if (popES) {
+    document.getElementById("popESValue").textContent = popES.text;
+    ready("tilePopES", true);
+  } else ready("tilePopES", false);
+
+  const popW = getWorldPopulation(year);
+  if (popW) {
+    document.getElementById("popWorldValue").textContent = popW.text;
+    ready("tilePopWorld", true);
+  } else ready("tilePopWorld", false);
+
+  const salary = getSalary(year);
+  if (salary) {
+    document.getElementById("salaryValue").textContent = salary.text;
+    const sub = document.getElementById("salarySub");
+    sub.textContent = salary.sub || "";
+    sub.hidden = !salary.sub;
+    ready("tileSalary", true);
+  } else ready("tileSalary", false);
+
+  document.getElementById("weekdayValue").textContent = weekday;
+  ready("tileWeekday", true);
+
+  const doy = dayOfYear(date);
+  document.getElementById("dayNumValue").textContent = String(doy);
+  ready("tileDayNum", true);
+
+  document.getElementById("seasonValue").textContent = meteorologicalSeason(month);
+  ready("tileSeason", true);
+
+  if (weather) {
+    const bits = [];
+    if (weather.sunshineHours != null) {
+      bits.push(`${weather.sunshineHours.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h de sol`);
+    }
+    if (weather.precip != null) {
+      bits.push(`${Number(weather.precip).toLocaleString("es-ES", { maximumFractionDigits: 1 })} mm`);
+    }
+    if (bits.length) {
+      document.getElementById("weatherDetailValue").textContent = bits.join(" · ");
+      ready("tileWeatherDetail", true);
+    } else ready("tileWeatherDetail", false);
+  } else ready("tileWeatherDetail", false);
 
   const intro = document.getElementById("intro");
   const introText = buildIntro({ weather, moon, music, tmin: weather ? weather.tmin : null });

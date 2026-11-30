@@ -93,26 +93,34 @@
 
   function moonSVG({ id, fraction, waxing, className }) {
     const uid = String(id || "moon").replace(/[^a-zA-Z0-9_-]/g, "");
-    const k = Math.max(0, Math.min(1, fraction));
+    const k = Math.max(0, Math.min(1, Number(fraction) || 0));
     const r = 48, cx = 50, cy = 50;
+    /* Spherical phase disc, northern-hemisphere convention:
+       waxing is lit on the right, waning on the left.
+       Terminator: x(y) = cx - sign*(2k-1)*sqrt(r^2-(y-cy)^2), sign=+1 if waxing.
+       The lit region is the area between the lit limb and the terminator. */
     let lit = "";
-    if (k < 0.02) {
-      lit = "";
-    } else if (k > 0.98) {
+    if (k >= 0.985) {
       lit = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="currentColor"/>`;
-    } else if (k < 0.05) {
-      lit = ""; // visually nueva: the faint disc is enough
-    } else {
-      const rx = Math.max(0.2, Math.abs(2 * k - 1) * r);
-      const ny = cy - r, sy = cy + r;
-      // NH: waxing is lit on the right, waning on the left.
-      const limbSweep = waxing ? 0 : 1;
-      // From S to N, sweep 1 (cw) goes through the right; 0 (ccw) through the left.
-      // Crescent (k<0.5): terminator sits on the same side as the limb.
-      // Gibbous (k>0.5): terminator sits on the opposite side.
-      const bulgeRight = k < 0.5 ? !waxing : !!waxing;
-      const termSweep = bulgeRight ? 1 : 0;
-      lit = `<path fill="currentColor" d="M ${cx} ${ny} A ${r} ${r} 0 0 ${limbSweep} ${cx} ${sy} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${cx} ${ny} Z"/>`;
+    } else if (k > 0.015) {
+      const sign = waxing ? 1 : -1;
+      const c = 2 * k - 1;
+      const N = 48;
+      const limb = [];
+      const term = [];
+      for (let i = 0; i <= N; i++) {
+        const y = cy - r + (2 * r * i) / N;
+        const s = Math.sqrt(Math.max(0, r * r - (y - cy) * (y - cy)));
+        limb.push([cx + sign * s, y]);
+      }
+      for (let i = 0; i <= N; i++) {
+        const y = cy + r - (2 * r * i) / N;
+        const s = Math.sqrt(Math.max(0, r * r - (y - cy) * (y - cy)));
+        term.push([cx - sign * c * s, y]);
+      }
+      const pts = limb.concat(term);
+      const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(" ") + " Z";
+      lit = `<path fill="currentColor" d="${d}"/>`;
     }
     return `<svg class="${className || "ico"}" viewBox="0 0 100 100" aria-hidden="true">
       <defs>
