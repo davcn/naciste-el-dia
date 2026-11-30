@@ -1,0 +1,26 @@
+{
+  "description": "Hitos posteriores al año de nacimiento, usados en «Eres más viejo que». Solo eventos de año ampliamente aceptado. Si no hay un hito posterior fiable, el bloque se oculta.",
+  "items": {
+    "1931": "la II República Española",
+    "1945": "el fin de la II Guerra Mundial",
+    "1957": "el SEAT 600",
+    "1961": "el primer hombre en el espacio",
+    "1969": "el hombre en la Luna",
+    "1975": "el fin del franquismo",
+    "1977": "Star Wars",
+    "1979": "el Walkman",
+    "1981": "el IBM PC",
+    "1986": "Chernóbil",
+    "1989": "la caída del Muro de Berlín",
+    "1991": "la World Wide Web",
+    "1995": "Windows 95",
+    "1998": "Google",
+    "2001": "Wikipedia",
+    "2004": "Facebook",
+    "2005": "YouTube",
+    "2007": "el iPhone",
+    "2010": "Instagram",
+    "2016": "TikTok",
+    "2020": "las vacunas contra la COVID-19"
+  }
+}
