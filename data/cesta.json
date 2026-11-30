@@ -4,7 +4,8 @@
   "sources_overview": [
     "Sellos: tarifas oficiales de carta nacional/interurbana 20 g compiladas por Fasfil a partir del BOE, vigentes el 1 de julio hasta el siguiente cambio publicado.",
     "Gasolina: CAMPSA/CNMC (Península y Baleares) 1940-1992, PVP vigente el 1 de julio; MITECO Geoportal, media anual de gasolina 95, 2007-2024. Hueco 1993-2006 sin serie compilada aquí.",
-    "Café, pan y cine: ancla de 1985 documentada en prensa; resto de años, estimación con IPC anual (INE / Fundación BBVA), marcada «aprox.»."
+    "Cine: media oficial de la entrada (ICAA / Ministerio de Cultura) en 1996-2003 y 2013-2024. Resto de años: ancla de 1985 en prensa o estimación con IPC, marcada «aprox.».",
+    "Café y pan: ancla de 1985 documentada en prensa; resto de años, estimación con IPC anual (INE / Fundación BBVA), marcada «aprox.»."
   ],
   "items": {
     "sello": {
@@ -1680,44 +1681,36 @@
           "pts": 315
         },
         "1996": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "pts": 325
+          "eur": 3.19,
+          "source": "Media oficial ICAA: recaudación total 340.386.821 € / 106.713.871 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "1997": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "pts": 332
+          "eur": 3.36,
+          "source": "Media oficial ICAA: recaudación total 359.862.591 € / 107.112.113 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "1998": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "pts": 337
+          "eur": 3.58,
+          "source": "Media oficial ICAA: recaudación total 429.806.656 € / 119.889.770 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "1999": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "pts": 346
+          "eur": 3.78,
+          "source": "Media oficial ICAA: recaudación total 495.859.444 € / 131.348.075 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "2000": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "pts": 360
+          "eur": 3.96,
+          "source": "Media oficial ICAA: recaudación total 536.332.594 € / 135.390.513 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "2001": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "pts": 370
+          "eur": 4.2,
+          "source": "Media oficial ICAA: recaudación total 616.428.293 € / 146.810.494 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "2002": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 2.31
+          "eur": 4.45,
+          "source": "Media oficial ICAA: recaudación total 625.904.464 € / 140.716.354 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "2003": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 2.37
+          "eur": 4.65,
+          "source": "Media oficial ICAA: recaudación total 639.431.184 € / 137.472.001 espectadores. Informe «Cine español tendencias 1996-2003», Tabla 6. Fuente: ICAA."
         },
         "2004": {
           "approx": true,
@@ -1765,66 +1758,55 @@
           "eur": 3.01
         },
         "2013": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.02
+          "eur": 6.43,
+          "source": "Media oficial ICAA: recaudación 506.303.276,05 € / 78.690.507 espectadores. Anuario de Cine 2023, tabla 6.2 (evolución 2013-2023). ICAA / Ministerio de Cultura."
         },
         "2014": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 2.99
+          "eur": 5.89,
+          "source": "Media oficial ICAA: recaudación 518.176.130,42 € / 87.988.991 espectadores. Anuario de Cine 2023, tabla 6.2. ICAA / Ministerio de Cultura."
         },
         "2015": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 2.99
+          "eur": 5.98,
+          "source": "Media oficial ICAA: recaudación 575.242.478,42 € / 96.137.282 espectadores. Anuario de Cine 2023, tabla 6.2. ICAA / Ministerio de Cultura."
         },
         "2016": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.04
+          "eur": 5.91,
+          "source": "Media oficial ICAA: recaudación 602.036.941,31 € / 101.826.163 espectadores. Anuario de Cine 2023, tabla 6.2. ICAA / Ministerio de Cultura."
         },
         "2017": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.07
+          "eur": 5.92,
+          "source": "Media oficial ICAA: recaudación 591.294.142,77 € / 99.803.801 espectadores. Anuario de Cine 2023, tabla 6.2. ICAA / Ministerio de Cultura."
         },
         "2018": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.11
+          "eur": 5.9,
+          "source": "Gasto medio por espectador 5,9 €. Anuario de Estadísticas Culturales (Ministerio de Cultura / ICAA, Estadística de Cinematografía). Coincide con 585.738.851,84 € / 98.901.738 espectadores del Anuario de Cine 2023, tabla 6.2."
         },
         "2019": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.13
+          "eur": 5.9,
+          "source": "Gasto medio por espectador 5,9 €. Anuario de Estadísticas Culturales (Ministerio de Cultura / ICAA, Estadística de Cinematografía). Coincide con 614.743.392,43 € / 104.889.299 espectadores del Anuario de Cine 2023, tabla 6.2."
         },
         "2020": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.12
+          "eur": 5.96,
+          "source": "Media oficial ICAA: recaudación 160.981.873,02 € / 27.000.821 espectadores. Anuario de Cine 2023, tabla 6.2. ICAA / Ministerio de Cultura."
         },
         "2021": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.32
+          "eur": 6.0,
+          "source": "Recaudación media por espectador 6,0 €. Estadística de Cinematografía (ICAA / Ministerio de Cultura). Coincide con 251.935.639,73 € / 41.726.192 espectadores del Anuario de Cine 2023, tabla 6.2."
         },
         "2022": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.51
+          "eur": 6.2,
+          "source": "Recaudación media por espectador 6,2 €. Estadística de Cinematografía (ICAA / Ministerio de Cultura). Coincide con 367.454.789,31 € / 59.130.979 espectadores del Anuario de Cine 2023, tabla 6.2."
         },
         "2023": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.62
+          "eur": 6.4,
+          "source": "Recaudación media por espectador 6,4 €. Estadística de Cinematografía (ICAA / Ministerio de Cultura). Coincide con 493.034.446,36 € / 76.712.928 espectadores del Anuario de Cine 2023, tabla 6.2."
         },
         "2024": {
-          "approx": true,
-          "source": "Estimación a partir del precio de 1985 documentado en prensa, deflactado con el IPC anual de España (INE / Fundación BBVA). Aprox.: no es un precio observado de ese año.",
-          "eur": 3.72
+          "eur": 6.6,
+          "source": "Recaudación media por espectador 6,6 € (484,6 millones € / 72,9 millones de espectadores). Estadística de Cinematografía (ICAA / Ministerio de Cultura)."
         }
-      }
+      },
+      "note": "Precio medio de la entrada (recaudación / espectadores o «recaudación media por espectador») según ICAA / Ministerio de Cultura cuando hay serie oficial. En el resto de años, estimación a partir del precio de 1985 documentado en prensa, deflactada con el IPC (INE), marcada «aprox.». Cesta anual, no el ticket de un día concreto. Hueco oficial 2004-2012 (anuarios no compilados aquí)."
     }
   }
 }

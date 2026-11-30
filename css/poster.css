@@ -702,3 +702,34 @@
   color: #f3e6cc;
   font-size: min(16cqw, 48cqh);
 }
+
+/* Age tile: a real colour block so it never sits as bare cream, and type that fits without overlap. */
+.style-retro #tileAge {
+  background: #111;
+  color: #f4d35e;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+  gap: 2%;
+}
+.style-retro #tileAge label {
+  color: #f4d35e;
+  flex: none;
+}
+.style-retro #tileAge b {
+  color: #f3e6cc;
+  font-size: min(22cqw, 34cqh);
+  line-height: 0.85;
+  overflow: hidden;
+}
+.style-retro #tileAge .sub {
+  color: #f4d35e;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: min(8cqw, 11cqh);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  overflow: hidden;
+}

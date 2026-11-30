@@ -182,12 +182,15 @@ function getEntertainment(year) {
   };
 }
 
-function formatPts(n) {
+function formatPts(n, suffix) {
   const num = Number(n);
-  const opts = (Math.abs(num - Math.round(num)) < 1e-9)
+  const exact = Math.abs(num - Math.round(num)) < 1e-9;
+  const opts = exact
     ? { maximumFractionDigits: 0 }
     : { minimumFractionDigits: 1, maximumFractionDigits: 2 };
-  return `${num.toLocaleString("es-ES", opts)} pts`;
+  const unit = (exact && Math.round(num) === 1) ? "pta" : "pts";
+  const extra = suffix ? `/${suffix}` : "";
+  return `${num.toLocaleString("es-ES", opts)} ${unit}${extra}`;
 }
 
 function formatEur(n) {
@@ -278,7 +281,7 @@ function getSalary(year) {
   if (!rec) return null;
   let text = null;
   if (rec.eur_monthly != null) text = `${Number(rec.eur_monthly).toLocaleString("es-ES")} €/mes`;
-  else if (rec.pts_monthly != null) text = `${Number(rec.pts_monthly).toLocaleString("es-ES")} pts/mes`;
+  else if (rec.pts_monthly != null) text = formatPts(rec.pts_monthly, "mes");
   else if (rec.eur_annual != null) text = `${Number(rec.eur_annual).toLocaleString("es-ES")} €/año`;
   if (!text) return null;
   const bits = [];
