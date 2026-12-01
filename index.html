@@ -14,15 +14,33 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
-  <div class="page">
-    <header class="landing" id="inicio">
-      <p class="landing-kicker">Lámina tipográfica</p>
-      <h1>El día que naciste</h1>
-      <p class="landing-lead">Tu día, en una lámina. Un cartel de la España del día en que llegaste al mundo.</p>
-      <a class="btn-hazte" href="#formulario">Hazte la tuya</a>
-    </header>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <h1 class="site-nav-brand"><a href="#inicio">El día que naciste</a></h1>
+      <nav class="site-nav-links" aria-label="Secciones">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#ejemplos">Ejemplos</a>
+        <a href="#formulario">Crear la tuya</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="examples" aria-label="Ejemplos de láminas">
+  <section class="landing" id="inicio">
+    <div class="landing-media">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/hero-salon-movil.webp" type="image/webp" width="900" height="1200">
+        <img class="landing-photo" src="img/hero-salon.webp" width="1600" height="900" alt="Una persona, de espaldas, contempla en la pared una lámina tipográfica enmarcada de El día que naciste.">
+      </picture>
+    </div>
+    <div class="landing-copy">
+      <p class="landing-title">Tu día, en una lámina.</p>
+      <p class="landing-lead">Un cartel de la España del día en que llegaste al mundo.</p>
+      <a class="btn-hazte" href="#formulario">Hazte la tuya</a>
+    </div>
+  </section>
+
+  <div class="page">
+    <section class="examples" id="ejemplos" aria-label="Ejemplos de láminas">
       <div class="examples-head">
         <h2>Así queda</h2>
         <p>Láminas reales, generadas con este mismo cartel, en distintos estilos.</p>

@@ -1821,9 +1821,19 @@ function bindLanding() {
     a.addEventListener("click", goToFormulario);
   });
   const form = document.getElementById("formulario");
-  if (!form) return;
-  const io = new IntersectionObserver((entries) => {
-    setStickyMode(entries[0].isIntersecting);
-  }, { threshold: 0.16, rootMargin: "-8% 0px -28% 0px" });
-  io.observe(form);
+  const sticky = document.getElementById("stickyCta");
+  const landing = document.querySelector(".landing");
+  if (form) {
+    const io = new IntersectionObserver((entries) => {
+      setStickyMode(entries[0].isIntersecting);
+    }, { threshold: 0.16, rootMargin: "-8% 0px -28% 0px" });
+    io.observe(form);
+  }
+  if (sticky && landing) {
+    const ho = new IntersectionObserver((entries) => {
+      sticky.classList.toggle("hero-visible", entries[0].isIntersecting);
+    }, { threshold: 0.35 });
+    ho.observe(landing);
+    sticky.classList.add("hero-visible");
+  }
 }

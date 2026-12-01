@@ -13,10 +13,11 @@ html, body {
   min-height: 100%;
 }
 html { scroll-behavior: smooth; overflow-x: clip; }
-body { padding: 24px 16px 120px; }
+body { padding: 0 0 120px; }
 .page {
   max-width: 980px;
   margin: 0 auto;
+  padding: 24px 16px 0;
 }
 .site-header { text-align: center; margin-bottom: 10px; }
 .site-header h1 {
@@ -285,6 +286,7 @@ html.print-mode body {
   overflow: hidden;
 }
 html.print-mode .page > :not(.create-section),
+html.print-mode .site-nav,
 html.print-mode .landing,
 html.print-mode .examples,
 html.print-mode .how,
@@ -410,30 +412,130 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 
 
 /* ——— Landing (estructura propia, en castellano) ——— */
-.landing {
-  text-align: center;
-  padding: 28px 8px 8px;
-  margin-bottom: 28px;
+/* ——— Cabecera / menú horizontal ——— */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, #e9e2d8 0%, #ece8e1 55%, #e3d5c8 100%);
+  box-shadow:
+    0 1px 0 rgba(138, 31, 43, 0.10),
+    0 8px 22px rgba(22, 20, 16, 0.10);
 }
-.landing-kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ui-muted);
+.site-nav-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.site-nav-brand {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
   font-weight: 600;
-  margin-bottom: 10px;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
 }
-.landing h1 {
+.site-nav-brand a {
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.site-nav-links a {
+  color: var(--ui-ink);
+  text-decoration: none;
+  font: 550 0.78rem/1 "Outfit", sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0.82;
+}
+.site-nav-links a:hover { opacity: 1; }
+@media (max-width: 380px) {
+  .site-nav-brand { font-size: 0.95rem; }
+  .site-nav-links { gap: 0.55rem; }
+  .site-nav-links a { font-size: 0.72rem; }
+}
+
+#como-funciona, #ejemplos, #formulario, #inicio {
+  scroll-margin-top: 64px;
+}
+
+/* ——— Héroe con fotografía ——— */
+.landing {
+  position: relative;
+  width: 100%;
+  margin: 0 0 28px;
+  min-height: 70vh;
+  height: min(86vh, 820px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #2a241c;
+}
+.landing-media, .landing-media picture, .landing-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.landing-photo {
+  object-fit: cover;
+  object-position: 68% 46%;
+  display: block;
+}
+.landing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 20, 16, 0) 42%,
+    rgba(22, 20, 16, 0.42) 68%,
+    rgba(22, 20, 16, 0.78) 88%,
+    rgba(22, 20, 16, 0.90) 100%
+  );
+}
+.landing-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 36px;
+  color: #f4eee3;
+  text-shadow: 0 1px 8px rgba(22, 20, 16, 0.55), 0 1px 2px rgba(22, 20, 16, 0.4);
+}
+.landing-title {
   font-family: "Cormorant Garamond", "Playfair Display", serif;
   font-weight: 500;
-  font-size: clamp(2.3rem, 6vw, 3.6rem);
+  font-size: clamp(2.1rem, 6vw, 3.5rem);
   letter-spacing: -0.03em;
   line-height: 0.95;
+  margin: 0 0 10px;
+  max-width: 16ch;
+  color: #f4eee3;
 }
 .landing-lead {
-  margin: 14px auto 22px;
+  margin: 0 0 20px;
   max-width: 28rem;
-  color: var(--ui-muted);
+  color: #ebe4d8;
   font-size: 1.05rem;
   line-height: 1.45;
 }
@@ -441,7 +543,7 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #161410;
+  background: #8a1f2b;
   color: #f4eee3;
   text-decoration: none;
   border-radius: 999px;
@@ -450,8 +552,14 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   letter-spacing: 0.03em;
   border: 0;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(22, 20, 16, 0.28);
 }
 .btn-hazte:hover { opacity: 0.92; }
+@media (min-width: 701px) {
+  .landing { min-height: 620px; height: min(78vh, 820px); }
+  .landing-photo { object-position: 50% 50%; }
+  .landing-copy { padding-bottom: 40px; }
+}
 
 .examples {
   width: 100vw;
@@ -628,6 +736,7 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 .sticky-buy[hidden] { display: none !important; }
 .sticky-cta.mode-buy #stickyCreate { display: none; }
 .sticky-cta.mode-create .sticky-buy { display: none !important; }
+.sticky-cta.mode-create.hero-visible { transform: translateY(110%); pointer-events: none; }
 .sticky-cta .btn-download,
 .sticky-cta .btn-buy,
 .sticky-cta .btn-share {
