@@ -639,8 +639,18 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   flex: 1 1 110px;
 }
 .sticky-cta .btn-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
   background: #fff;
   color: #161410;
   box-shadow: inset 0 0 0 1px var(--ui-line);
+  white-space: nowrap;
+}
+.sticky-cta .btn-share svg {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
 }
 #stickyPrice { font-weight: 700; margin-left: 0.35em; }

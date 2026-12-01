@@ -1123,6 +1123,47 @@ function posterBackground() {
   return map[state.style] || "#ffffff";
 }
 
+
+async function canvasToJpegBlob(canvas, quality) {
+  const blob = await new Promise((resolve) => {
+    if (canvas.toBlob) canvas.toBlob(resolve, "image/jpeg", quality);
+    else resolve(null);
+  });
+  if (blob) return blob;
+  const res = await fetch(canvas.toDataURL("image/jpeg", quality));
+  return res.blob();
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.download = filename;
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+async function shareStoryImage(canvas, filename) {
+  const blob = await canvasToJpegBlob(canvas, 0.95);
+  const file = new File([blob], filename, { type: "image/jpeg" });
+  const data = {
+    files: [file],
+    title: "El día que naciste",
+    text: "Mi lámina tipográfica"
+  };
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && typeof navigator.share === "function") {
+      await navigator.share(data);
+      return "share";
+    }
+  } catch (err) {
+    if (err && err.name === "AbortError") return "cancelled";
+  }
+  downloadBlob(blob, filename);
+  alert("Imagen descargada. Ya puedes subirla a tus historias.");
+  return "download";
+}
+
 async function shareStory() {
   const poster = document.getElementById("poster");
   poster.classList.add("loading");
@@ -1155,11 +1196,7 @@ async function shareStory() {
     ctx.font = "600 28px Outfit, Inter, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("🎁 Descubre el tuyo en eldiaquenaciste.es", 540, 1850);
-    const link = document.createElement("a");
-    link.download = "mi-dia-story.jpg";
-    link.href = storyCanvas.toDataURL("image/jpeg", 0.95);
-    link.click();
-    alert("📱 Imagen descargada! Súbela a tu Instagram Story\n\n🔒 Modo teaser activado - los datos bloqueados generan curiosidad!");
+    await shareStoryImage(storyCanvas, "mi-dia-story.jpg");
   } catch (error) {
     console.error("Story generation failed:", error);
     alert("Error al generar la imagen");
