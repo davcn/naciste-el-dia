@@ -44,3 +44,8 @@ Alias estable: `https://naciste-el-dia-pdf-pago-preview.vercel.app` (proyecto `n
 ## Landing y formulario (rama `landing-formulario`)
 
 Una sola página: portada con botón «Hazte la tuya», tira horizontal fija de láminas de ejemplo (sin autoplay; en el móvil se puede desplazar a mano), tres pasos de «Cómo funciona» y, más abajo, el formulario con previa en vivo. El clic en «Hazte la tuya» no cambia de página: hace scroll hasta `#formulario` y pone el foco en el primer campo. La barra fija muestra «Hazte la tuya» hasta que el formulario entra en vista; entonces pasa a «Comprar lámina» con el precio (y «Vista previa lámina»), para que no se solapen dos barras. La lógica de precio, fecha, estilos, tamaños y PDF de pago no cambia.
+
+
+## Antes de salir a producción
+
+- **Opiniones de la landing.** El bloque `#opiniones` se alimenta de `js/opiniones.js`. Ahora mismo `OPINIONES_DE_EJEMPLO = true` y las tres fichas son maquetas inventadas, solo para ver el diseño. En la página se lee con claridad que no son reseñas de clientes. Presentar reseñas falsas como si fueran reales es ilegal en la UE: antes de publicar en producción hay que **sustituir el array `OPINIONES` por reseñas reales** (y poner `OPINIONES_DE_EJEMPLO = false`, con lo que desaparece el aviso de maqueta) **o quitar por completo la sección**. El comentario `PLACEHOLDER: sustituir por reseñas reales o quitar antes de publicar en producción` está en ese archivo.
