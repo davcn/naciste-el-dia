@@ -633,10 +633,15 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   appearance: none;
   border: 0;
   border-radius: 999px;
-  padding: 12px 14px;
+  padding: 12px 10px;
   cursor: pointer;
   font: 600 0.88rem/1 "Outfit", sans-serif;
-  flex: 1 1 110px;
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 .sticky-cta .btn-share {
   display: inline-flex;

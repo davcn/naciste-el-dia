@@ -336,7 +336,7 @@
       </div>
 
       <div class="actions" hidden>
-        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar lámina <span id="formPrice">9,99 €</span></button>
+        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()" aria-label="Comprar lámina">Comprar <span id="formPrice">9,99 €</span></button>
       </div>
       <div class="form-error" id="formError"></div>
     </section>
@@ -356,8 +356,8 @@
         </svg>
         Compartir
       </button>
-      <button class="btn-download" type="button" onclick="downloadPDF()">Vista previa lámina</button>
-      <button class="btn-buy" type="button" onclick="openCheckout()">Comprar lámina <span id="stickyPrice">9,99 €</span></button>
+      <button class="btn-download" type="button" onclick="downloadPDF()" aria-label="Vista previa de la lámina">Vista previa</button>
+      <button class="btn-buy" type="button" onclick="openCheckout()" aria-label="Comprar lámina">Comprar <span id="stickyPrice">9,99 €</span></button>
     </div>
   </div>
 
