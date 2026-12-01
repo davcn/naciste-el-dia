@@ -10,7 +10,7 @@
 <body>
   <main class="thanks-page">
     <h1>Gracias por tu compra</h1>
-    <p class="thanks-status" id="thanksStatus">Estamos preparando tu PDF sin marca de agua…</p>
+    <p class="thanks-status" id="thanksStatus">Estamos preparando tu PDF, sin marca de agua…</p>
     <a class="thanks-download" id="thanksDownload" hidden href="#">Descargar PDF</a>
     <p class="thanks-note" id="thanksNote" hidden></p>
     <p><a href="./">Volver a la lámina</a></p>
@@ -32,7 +32,7 @@
         const data = await res.json();
         if (res.status === 202 || data.status === "preparing") {
           statusEl.textContent = data.message || "Estamos generando tu PDF. En unos segundos estará listo.";
-          if (attempt < 20) setTimeout(() => poll(attempt + 1), 2500);
+          if (attempt < 40) setTimeout(() => poll(attempt + 1), 3000);
           return;
         }
         if (!res.ok) {
@@ -40,8 +40,8 @@
           return;
         }
         statusEl.textContent = data.description
-          ? `Tu lámina está lista (${data.description}, ${data.amount}). El enlace caduca en ${data.expiresInHours} horas.`
-          : "Tu lámina está lista. El enlace caduca en 48 horas.";
+          ? `Tu PDF está listo (${data.description}, ${data.amount}). El enlace caduca en ${data.expiresInHours} horas.`
+          : "Tu PDF está listo. El enlace caduca en 48 horas.";
         linkEl.href = data.downloadUrl;
         linkEl.hidden = false;
         if (data.emailNote) {

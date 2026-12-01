@@ -55,6 +55,7 @@
             <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40 <span class="chip-extra">+1 €</span></button>
             <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70 <span class="chip-extra">+1 €</span></button>
           </div>
+          <p class="size-summary" id="sizeSummary">40 × 50 cm incluido. Marca más tamaños: cada uno suma 1 € y otra lámina.</p>
         </div>
       </div>
 
@@ -274,15 +275,17 @@
       </fieldset>
 
       <fieldset class="modal-field">
-        <legend>Tamaño</legend>
-        <p class="modal-hint">El 40 × 50 cm va incluido. Cualquier otro tamaño suma 1,00 €.</p>
-        <label class="chk"><input type="radio" name="buySize" value="40x50"> 40 × 50 cm · incluido</label>
-        <label class="chk"><input type="radio" name="buySize" value="13x18"> 13 × 18 cm · +1,00 €</label>
-        <label class="chk"><input type="radio" name="buySize" value="30x40"> 30 × 40 cm · +1,00 €</label>
-        <label class="chk"><input type="radio" name="buySize" value="50x70"> 50 × 70 cm · +1,00 €</label>
+        <legend>Tamaños</legend>
+        <p class="modal-hint">Puedes marcar varios. El primero de la lista (40 × 50, 13 × 18, 30 × 40, 50 × 70) va incluido; cada tamaño más suma 1,00 € y te entrega otra lámina en ese formato.</p>
+        <label class="chk"><input type="checkbox" name="buySize" value="40x50"> <span data-size-check-label="40x50">40 × 50 cm · incluido</span></label>
+        <label class="chk"><input type="checkbox" name="buySize" value="13x18"> <span data-size-check-label="13x18">13 × 18 cm · +1,00 €</span></label>
+        <label class="chk"><input type="checkbox" name="buySize" value="30x40"> <span data-size-check-label="30x40">30 × 40 cm · +1,00 €</span></label>
+        <label class="chk"><input type="checkbox" name="buySize" value="50x70"> <span data-size-check-label="50x70">50 × 70 cm · +1,00 €</span></label>
+        <p class="modal-hint" id="checkoutSizeSummary"></p>
       </fieldset>
 
       <div class="modal-total" id="checkoutTotal">9,99 €</div>
+      <p class="checkout-summary" id="checkoutSummary">1 estilo · 1 lámina</p>
       <p class="modal-error" id="checkoutError"></p>
       <button type="button" class="btn-buy btn-checkout" id="btnCheckout" onclick="startCheckout()">Ir al pago de prueba</button>
     </div>

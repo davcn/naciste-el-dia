@@ -132,6 +132,15 @@ label.field input:focus {
   font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ui-muted); font-weight: 600;
 }
+.size-summary {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--ui-muted);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
 .chip-row {
   display: flex;
   flex-wrap: nowrap;
@@ -299,6 +308,12 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   padding: 0.35rem 0.6rem;
   cursor: pointer;
   font-size: 0.85rem;
+}
+.checkout-summary {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.85rem;
+  color: #4a453c;
+  text-align: center;
 }
 .modal-total {
   font-size: 1.5rem;

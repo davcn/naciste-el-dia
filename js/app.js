@@ -18,11 +18,13 @@ const SIZE_CM = {
 const LONG_MONTHS = new Set(["septiembre", "noviembre", "diciembre"]);
 
 const ALL_STYLES = ["lamina", "editorial", "noche", "retro"];
+const ALL_SIZES = ["40x50", "13x18", "30x40", "50x70"];
 const PRICE = { base: 999, extra: 100, pack4: 1199, sizeExtra: 100, baseSize: "40x50" };
 
 const state = {
   style: "lamina",
   size: "40x50",
+  sizes: ["40x50"],
   city: { name: "Elche", display: "Elche", lat: 38.26218, lon: -0.70107, timezone: "Europe/Madrid", admin: "Comunidad Valenciana", country: "España" },
   dataLoaded: false,
   teaser: false
@@ -1080,11 +1082,16 @@ async function shareStory() {
   poster.classList.remove("loading");
 }
 
-function checkoutPriceCents(styles, size) {
+function selectedFormSizes() {
+  return ALL_SIZES.filter((s) => state.sizes.includes(s));
+}
+
+function checkoutPriceCents(styles, sizes) {
   const list = ALL_STYLES.filter((s) => styles.includes(s));
-  if (!list.length) return 0;
+  const sizeList = ALL_SIZES.filter((s) => (sizes || []).includes(s));
+  if (!list.length || !sizeList.length) return 0;
   const stylesCost = list.length >= 4 ? PRICE.pack4 : PRICE.base + PRICE.extra * (list.length - 1);
-  const sizeCost = size && size !== PRICE.baseSize ? PRICE.sizeExtra : 0;
+  const sizeCost = PRICE.sizeExtra * (sizeList.length - 1);
   return stylesCost + sizeCost;
 }
 
@@ -1096,21 +1103,78 @@ function selectedBuyStyles() {
   return [...document.querySelectorAll('input[name="buyStyle"]:checked')].map((el) => el.value);
 }
 
-function selectedBuySize() {
-  const el = document.querySelector('input[name="buySize"]:checked');
-  return el ? el.value : (state.size || PRICE.baseSize);
+function selectedBuySizes() {
+  const checked = [...document.querySelectorAll('input[name="buySize"]:checked')].map((el) => el.value);
+  const list = ALL_SIZES.filter((s) => checked.includes(s));
+  return list.length ? list : selectedFormSizes();
+}
+
+function syncSizeChipLabels() {
+  const sizes = selectedFormSizes();
+  const included = sizes[0];
+  document.querySelectorAll(".size-btn").forEach((b) => {
+    const on = sizes.includes(b.dataset.size);
+    b.setAttribute("aria-pressed", String(on));
+    const extra = b.querySelector(".chip-extra");
+    if (extra) extra.textContent = on && b.dataset.size === included ? "incluido" : "+1 €";
+  });
+  const sum = document.getElementById("sizeSummary");
+  if (sum) {
+    const names = sizes.map((s) => SIZE_CM[s].label);
+    if (sizes.length === 1) {
+      sum.textContent = `${names[0]} incluido. Marca más tamaños: cada uno suma 1 € y otra lámina.`;
+    } else {
+      sum.textContent = `${sizes.length} láminas (${names.join(", ")}). La primera va incluida; el resto, +1 € cada una.`;
+    }
+  }
+}
+
+function syncCheckoutSizeLabels() {
+  const sizes = selectedBuySizes();
+  const included = sizes[0];
+  document.querySelectorAll("[data-size-check-label]").forEach((el) => {
+    const size = el.getAttribute("data-size-check-label");
+    const label = SIZE_CM[size] ? SIZE_CM[size].label : size;
+    const on = sizes.includes(size);
+    el.textContent = on && size === included ? `${label} · incluido` : `${label} · +1,00 €`;
+  });
 }
 
 function updateCheckoutTotal() {
-  const cents = checkoutPriceCents(selectedBuyStyles(), selectedBuySize());
+  const styles = selectedBuyStyles();
+  const sizes = selectedBuySizes();
+  const cents = checkoutPriceCents(styles, sizes);
   const el = document.getElementById("checkoutTotal");
-  if (el) el.textContent = cents ? formatPrice(cents) : "Elige un estilo";
+  if (el) el.textContent = cents ? formatPrice(cents) : "Elige un estilo y un tamaño";
+  const sum = document.getElementById("checkoutSummary");
+  if (sum) {
+    if (!styles.length || !sizes.length) {
+      sum.textContent = "Elige al menos un estilo y un tamaño.";
+    } else {
+      const pages = styles.length * sizes.length;
+      const styleWord = styles.length === 1 ? "1 estilo" : `${styles.length} estilos`;
+      const sizeWord = sizes.length === 1 ? "1 lámina" : `${sizes.length} láminas`;
+      const pageWord = pages === 1 ? "1 página" : `${pages} páginas`;
+      const names = sizes.map((s) => SIZE_CM[s].label).join(", ");
+      sum.textContent = `${styleWord} · ${sizeWord} (${names}) · ${pageWord}`;
+    }
+  }
+  const sizeSum = document.getElementById("checkoutSizeSummary");
+  if (sizeSum) {
+    if (sizes.length <= 1) {
+      sizeSum.textContent = sizes[0] ? `${SIZE_CM[sizes[0]].label} va incluido.` : "";
+    } else {
+      sizeSum.textContent = `${SIZE_CM[sizes[0]].label} va incluido. Cada tamaño más suma 1,00 € y otra lámina.`;
+    }
+  }
+  syncCheckoutSizeLabels();
 }
 
 function updateFormPrice() {
   const el = document.getElementById("formPrice");
   if (!el) return;
-  el.textContent = formatPrice(checkoutPriceCents([state.style], state.size));
+  el.textContent = formatPrice(checkoutPriceCents([state.style], selectedFormSizes()));
+  syncSizeChipLabels();
 }
 
 function openCheckout() {
@@ -1118,8 +1182,9 @@ function openCheckout() {
   document.querySelectorAll('input[name="buyStyle"]').forEach((el) => {
     el.checked = el.value === state.style;
   });
+  const current = selectedFormSizes();
   document.querySelectorAll('input[name="buySize"]').forEach((el) => {
-    el.checked = el.value === state.size;
+    el.checked = current.includes(el.value);
   });
   document.getElementById("checkoutError").textContent = "";
   updateCheckoutTotal();
@@ -1141,10 +1206,10 @@ async function startCheckout() {
   err.textContent = "";
   const dateInput = document.getElementById("birthdate").value;
   const styles = selectedBuyStyles();
-  const sizeEl = document.querySelector('input[name="buySize"]:checked');
+  const sizes = selectedBuySizes();
   if (!dateInput) { err.textContent = "Elige una fecha."; return; }
   if (!styles.length) { err.textContent = "Elige al menos un estilo."; return; }
-  if (!sizeEl) { err.textContent = "Elige un tamaño."; return; }
+  if (!sizes.length) { err.textContent = "Elige al menos un tamaño."; return; }
   if (!state.city || state.city.lat == null) {
     err.textContent = "Elige una ciudad de la lista.";
     return;
@@ -1159,7 +1224,7 @@ async function startCheckout() {
         name: (document.getElementById("personName").value || "").trim(),
         city: state.city,
         styles,
-        size: sizeEl.value
+        sizes
       })
     });
     const data = await res.json();
@@ -1203,33 +1268,53 @@ function stampWatermark(srcCanvas) {
   return canvas;
 }
 
+async function capturePosterPage() {
+  const poster = document.getElementById("poster");
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  await new Promise((r) => setTimeout(r, 80));
+  return html2canvas(poster, {
+    scale: 3,
+    backgroundColor: posterBackground(),
+    useCORS: true,
+    width: poster.offsetWidth,
+    height: poster.offsetHeight
+  });
+}
+
 async function downloadPDF() {
   const poster = document.getElementById("poster");
-  const size = SIZE_CM[state.size];
+  const sizes = selectedFormSizes();
+  const previous = state.size;
   poster.classList.add("loading");
   const prev = poster.style.transform;
   poster.style.transform = "";
   try {
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    await new Promise((r) => setTimeout(r, 80));
-    const canvas = await html2canvas(poster, {
-      scale: 3,
-      backgroundColor: posterBackground(),
-      useCORS: true,
-      width: poster.offsetWidth,
-      height: poster.offsetHeight
-    });
-    const marked = stampWatermark(canvas);
     const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ orientation: "portrait", unit: "cm", format: [size.w, size.h] });
-    pdf.addImage(marked.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, size.w, size.h);
+    let pdf = null;
+    for (const sizeKey of sizes) {
+      state.size = sizeKey;
+      await generatePoster();
+      poster.style.transform = "";
+      const canvas = await capturePosterPage();
+      const marked = stampWatermark(canvas);
+      const size = SIZE_CM[sizeKey];
+      if (!pdf) {
+        pdf = new jsPDF({ orientation: "portrait", unit: "cm", format: [size.w, size.h] });
+      } else {
+        pdf.addPage([size.w, size.h], "portrait");
+      }
+      pdf.addImage(marked.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, size.w, size.h);
+    }
     const dateInput = document.getElementById("birthdate").value;
     const city = (state.city.display || "ciudad").toLowerCase().replace(/\s+/g, "-");
-    pdf.save(`vista-previa-${dateInput}-${city}-${state.style}-${state.size}.pdf`);
+    const sizeSlug = sizes.join("-");
+    pdf.save(`vista-previa-${dateInput}-${city}-${state.style}-${sizeSlug}.pdf`);
   } catch (error) {
     console.error("PDF generation failed:", error);
     alert("Error al generar la vista previa");
   }
+  state.size = previous;
+  await generatePoster();
   poster.style.transform = prev;
   scalePosterToStage();
   poster.classList.remove("loading");
@@ -1260,6 +1345,7 @@ function applyPrintQuery() {
   };
   state.style = style;
   state.size = size;
+  state.sizes = [size];
   document.documentElement.classList.add(`size-${size}`);
   document.querySelectorAll(".style-btn").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.style === style));
@@ -1326,8 +1412,16 @@ function bindPickers() {
   });
   document.querySelectorAll(".size-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.size = btn.dataset.size;
-      document.querySelectorAll(".size-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const sizeKey = btn.dataset.size;
+      const on = state.sizes.includes(sizeKey);
+      if (on) {
+        if (state.sizes.length === 1) return;
+        state.sizes = ALL_SIZES.filter((s) => s !== sizeKey && state.sizes.includes(s));
+        if (!state.sizes.includes(state.size)) state.size = state.sizes[0];
+      } else {
+        state.sizes = ALL_SIZES.filter((s) => s === sizeKey || state.sizes.includes(s));
+        state.size = sizeKey;
+      }
       updateFormPrice();
       generatePoster();
     });
@@ -1343,13 +1437,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     el.addEventListener("change", updateCheckoutTotal);
   });
   document.querySelectorAll('input[name="buySize"]').forEach((el) => {
-    el.addEventListener("change", updateCheckoutTotal);
+    el.addEventListener("change", (ev) => {
+      const checked = [...document.querySelectorAll('input[name="buySize"]:checked')];
+      if (!checked.length) {
+        ev.target.checked = true;
+      }
+      updateCheckoutTotal();
+    });
   });
   if (!isPrint) {
     if (!SIZE_CM[state.size]) state.size = PRICE.baseSize;
-    document.querySelectorAll(".size-btn").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.size === state.size));
-    });
+    if (!state.sizes.length) state.sizes = [PRICE.baseSize];
+    state.sizes = ALL_SIZES.filter((s) => state.sizes.includes(s));
+    if (!state.sizes.includes(state.size)) state.size = state.sizes[0] || PRICE.baseSize;
     updateFormPrice();
   }
   document.getElementById("checkoutModal")?.addEventListener("click", (ev) => {
