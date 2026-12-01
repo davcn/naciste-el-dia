@@ -335,10 +335,7 @@
         </div>
       </div>
 
-      <div class="actions">
-        <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
-        <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
-        <button type="button" class="btn-download" onclick="downloadPDF()">Vista previa lámina</button>
+      <div class="actions" hidden>
         <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar lámina <span id="formPrice">9,99 €</span></button>
       </div>
       <div class="form-error" id="formError"></div>
@@ -351,6 +348,7 @@
   <div id="stickyCta" class="sticky-cta mode-create" role="region" aria-label="Acción principal">
     <a class="btn-hazte" href="#formulario" id="stickyCreate">Hazte la tuya</a>
     <div class="sticky-buy" hidden>
+      <button class="btn-share" type="button" onclick="shareStory()">Stories</button>
       <button class="btn-download" type="button" onclick="downloadPDF()">Vista previa lámina</button>
       <button class="btn-buy" type="button" onclick="openCheckout()">Comprar lámina <span id="stickyPrice">9,99 €</span></button>
     </div>

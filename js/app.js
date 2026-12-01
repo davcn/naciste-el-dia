@@ -451,6 +451,7 @@ function pickCity(r) {
   document.getElementById("cityInput").value = r.name;
   document.getElementById("cityStatus").textContent = formatPlace(r);
   document.getElementById("citySuggest").hidden = true;
+  schedulePosterRefresh();
 }
 
 async function fetchWeather(dateStr, city) {
@@ -765,15 +766,36 @@ function layoutGrid() {
   grid.style.setProperty("--rows", String(Math.max(lastUsed, 1)));
 }
 
+function isPosterLockedSize() {
+  const root = document.documentElement;
+  return root.classList.contains("print-mode") || root.classList.contains("capturing-poster");
+}
+
+function unscalePosterForCapture() {
+  const poster = document.getElementById("poster");
+  const scaleBox = document.getElementById("posterScale");
+  if (!poster) return;
+  poster.style.transform = "none";
+  if (scaleBox) {
+    scaleBox.style.width = `${poster.offsetWidth}px`;
+    scaleBox.style.height = `${poster.offsetHeight}px`;
+  }
+}
+
+function unscaleClonedPoster(doc) {
+  const poster = doc.getElementById("poster");
+  const scaleBox = doc.getElementById("posterScale");
+  if (!poster) return;
+  poster.style.transform = "none";
+  if (scaleBox) {
+    scaleBox.style.width = `${poster.offsetWidth}px`;
+    scaleBox.style.height = `${poster.offsetHeight}px`;
+  }
+}
+
 function scalePosterToStage() {
-  if (document.documentElement.classList.contains("print-mode")) {
-    const poster = document.getElementById("poster");
-    const scaleBox = document.getElementById("posterScale");
-    poster.style.transform = "";
-    if (scaleBox) {
-      scaleBox.style.width = `${poster.offsetWidth}px`;
-      scaleBox.style.height = `${poster.offsetHeight}px`;
-    }
+  if (isPosterLockedSize()) {
+    unscalePosterForCapture();
     return;
   }
   const stage = document.querySelector(".poster-stage");
@@ -1107,15 +1129,15 @@ async function shareStory() {
   enableTeaserMode();
   await new Promise((r) => setTimeout(r, 120));
   const prev = poster.style.transform;
-  poster.style.transform = "";
+  document.documentElement.classList.add("capturing-poster");
+  unscalePosterForCapture();
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const canvas = await html2canvas(poster, {
       scale: 3,
       backgroundColor: posterBackground(),
       useCORS: true,
-      width: poster.offsetWidth,
-      height: poster.offsetHeight
+      onclone: unscaleClonedPoster
     });
     const storyCanvas = document.createElement("canvas");
     storyCanvas.width = 1080;
@@ -1143,6 +1165,7 @@ async function shareStory() {
     alert("Error al generar la imagen");
     disableTeaserMode();
   }
+  document.documentElement.classList.remove("capturing-poster");
   poster.style.transform = prev;
   scalePosterToStage();
   poster.classList.remove("loading");
@@ -1335,17 +1358,45 @@ function stampWatermark(srcCanvas) {
   return canvas;
 }
 
+function normalizeCaptureCanvas(canvas, cssW, cssH, scale) {
+  const expectedW = Math.round(cssW * scale);
+  const expectedH = Math.round(cssH * scale);
+  if (canvas.width === expectedW && canvas.height === expectedH) return canvas;
+  const out = document.createElement("canvas");
+  out.width = expectedW;
+  out.height = expectedH;
+  const ctx = out.getContext("2d");
+  const ratioX = canvas.width / expectedW;
+  const ratioY = canvas.height / expectedH;
+  if (ratioX >= 1.6 && ratioY >= 1.6 && Math.abs(ratioX - ratioY) < 0.2) {
+    ctx.drawImage(canvas, 0, 0, expectedW, expectedH, 0, 0, expectedW, expectedH);
+    return out;
+  }
+  ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, expectedW, expectedH);
+  return out;
+}
+
 async function capturePosterPage() {
   const poster = document.getElementById("poster");
+  document.documentElement.classList.add("capturing-poster");
+  unscalePosterForCapture();
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   await new Promise((r) => setTimeout(r, 80));
-  return html2canvas(poster, {
-    scale: 3,
-    backgroundColor: posterBackground(),
-    useCORS: true,
-    width: poster.offsetWidth,
-    height: poster.offsetHeight
-  });
+  unscalePosterForCapture();
+  const w = poster.offsetWidth;
+  const h = poster.offsetHeight;
+  const scale = 3;
+  try {
+    const canvas = await html2canvas(poster, {
+      scale,
+      backgroundColor: posterBackground(),
+      useCORS: true,
+      onclone: unscaleClonedPoster
+    });
+    return normalizeCaptureCanvas(canvas, w, h, scale);
+  } finally {
+    document.documentElement.classList.remove("capturing-poster");
+  }
 }
 
 async function downloadPDF() {
@@ -1353,16 +1404,18 @@ async function downloadPDF() {
   const sizes = selectedFormSizes();
   const previous = state.size;
   poster.classList.add("loading");
-  const prev = poster.style.transform;
-  poster.style.transform = "";
+  document.documentElement.classList.add("capturing-poster");
+  unscalePosterForCapture();
   try {
     const { jsPDF } = window.jspdf;
     let pdf = null;
     for (const sizeKey of sizes) {
       state.size = sizeKey;
       await generatePoster();
-      poster.style.transform = "";
+      unscalePosterForCapture();
       const canvas = await capturePosterPage();
+      document.documentElement.classList.add("capturing-poster");
+      unscalePosterForCapture();
       const marked = stampWatermark(canvas);
       const size = SIZE_CM[sizeKey];
       if (!pdf) {
@@ -1380,9 +1433,9 @@ async function downloadPDF() {
     console.error("PDF generation failed:", error);
     alert("Error al generar la vista previa");
   }
+  document.documentElement.classList.remove("capturing-poster");
   state.size = previous;
   await generatePoster();
-  poster.style.transform = prev;
   scalePosterToStage();
   poster.classList.remove("loading");
 }
@@ -1540,6 +1593,15 @@ function syncBirthdateHiddenFromParts() {
   writeBirthdateHidden(y, m, d);
 }
 
+let posterRefreshTimer = null;
+function schedulePosterRefresh() {
+  clearTimeout(posterRefreshTimer);
+  posterRefreshTimer = setTimeout(() => {
+    if (isPosterLockedSize()) return;
+    generatePoster();
+  }, 280);
+}
+
 function setBirthdatePartsFromISO(iso) {
   const fallback = isValidBirthISO(iso) ? iso : "1985-03-15";
   const [y, m, d] = fallback.split("-").map(Number);
@@ -1564,13 +1626,16 @@ function bindBirthdateParts() {
     fillBirthMonthOptions();
     fillBirthDayOptions();
     syncBirthdateHiddenFromParts();
+    schedulePosterRefresh();
   });
   monthSel.addEventListener("change", () => {
     fillBirthDayOptions();
     syncBirthdateHiddenFromParts();
+    schedulePosterRefresh();
   });
   daySel.addEventListener("change", () => {
     syncBirthdateHiddenFromParts();
+    schedulePosterRefresh();
   });
 }
 
@@ -1652,6 +1717,11 @@ function bindPickers() {
 document.addEventListener("DOMContentLoaded", async () => {
   bindCityInput();
   bindPickers();
+  const nameInput = document.getElementById("personName");
+  if (nameInput) {
+    nameInput.addEventListener("input", schedulePosterRefresh);
+    nameInput.addEventListener("change", schedulePosterRefresh);
+  }
   const isPrint = applyPrintQuery();
   initBirthdateParts();
   document.querySelectorAll('input[name="buyStyle"]').forEach((el) => {
