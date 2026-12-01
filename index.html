@@ -25,9 +25,21 @@
         <label class="field">Nombre
           <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name" value="Ana">
         </label>
-        <label class="field">Fecha
-          <input type="date" id="birthdate" min="1920-01-01" max="2026-12-31" value="1985-03-15">
-        </label>
+        <div class="field date-field">
+          <span class="date-field-lab">Fecha de nacimiento</span>
+          <input type="hidden" id="birthdate" value="1985-03-15" autocomplete="bday">
+          <div class="date-parts" role="group" aria-label="Fecha de nacimiento">
+            <label class="date-part">Día
+              <select id="birthDay" aria-label="Día"></select>
+            </label>
+            <label class="date-part date-part-month">Mes
+              <select id="birthMonth" aria-label="Mes"></select>
+            </label>
+            <label class="date-part">Año
+              <select id="birthYear" aria-label="Año"></select>
+            </label>
+          </div>
+        </div>
         <div class="city-wrap">
           <label class="field">Ciudad de nacimiento
             <input type="text" id="cityInput" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche">

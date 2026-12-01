@@ -1360,6 +1360,159 @@ function applyPrintQuery() {
   return true;
 }
 
+
+const DATE_MIN_YEAR = 1900;
+
+function todayLocalParts() {
+  const t = new Date();
+  return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() };
+}
+
+function daysInMonth(year, month) {
+  return new Date(year, month, 0).getDate();
+}
+
+function maxValidDateParts(year, month) {
+  const today = todayLocalParts();
+  let maxMonth = 12;
+  let maxDay = daysInMonth(year, month);
+  if (year > today.y) return { maxMonth: 0, maxDay: 0 };
+  if (year === today.y) {
+    maxMonth = today.m;
+    if (month > today.m) maxDay = 0;
+    else if (month === today.m) maxDay = today.d;
+  }
+  return { maxMonth, maxDay };
+}
+
+function isValidBirthISO(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return false;
+  const [y, m, d] = iso.split("-").map(Number);
+  if (y < DATE_MIN_YEAR) return false;
+  if (m < 1 || m > 12 || d < 1) return false;
+  if (d > daysInMonth(y, m)) return false;
+  const today = todayLocalParts();
+  if (y > today.y) return false;
+  if (y === today.y && m > today.m) return false;
+  if (y === today.y && m === today.m && d > today.d) return false;
+  return true;
+}
+
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+
+function writeBirthdateHidden(y, m, d) {
+  const hidden = document.getElementById("birthdate");
+  if (!hidden) return;
+  if (!y || !m || !d) {
+    hidden.value = "";
+    return;
+  }
+  const iso = `${y}-${pad2(m)}-${pad2(d)}`;
+  hidden.value = isValidBirthISO(iso) ? iso : "";
+}
+
+function fillBirthYearOptions() {
+  const sel = document.getElementById("birthYear");
+  if (!sel) return;
+  const keep = sel.value;
+  const today = todayLocalParts();
+  sel.innerHTML = "";
+  for (let y = today.y; y >= DATE_MIN_YEAR; y--) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = String(y);
+    sel.appendChild(opt);
+  }
+  if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+}
+
+function fillBirthMonthOptions() {
+  const yearSel = document.getElementById("birthYear");
+  const monthSel = document.getElementById("birthMonth");
+  if (!yearSel || !monthSel) return;
+  const year = Number(yearSel.value) || todayLocalParts().y;
+  const keep = Number(monthSel.value);
+  const { maxMonth } = maxValidDateParts(year, 1);
+  monthSel.innerHTML = "";
+  for (let m = 1; m <= maxMonth; m++) {
+    const opt = document.createElement("option");
+    opt.value = String(m);
+    opt.textContent = months[m - 1];
+    monthSel.appendChild(opt);
+  }
+  if (keep && keep <= maxMonth) monthSel.value = String(keep);
+  else if (keep > maxMonth && maxMonth) monthSel.value = String(maxMonth);
+}
+
+function fillBirthDayOptions() {
+  const yearSel = document.getElementById("birthYear");
+  const monthSel = document.getElementById("birthMonth");
+  const daySel = document.getElementById("birthDay");
+  if (!yearSel || !monthSel || !daySel) return;
+  const year = Number(yearSel.value);
+  const month = Number(monthSel.value);
+  const keep = Number(daySel.value);
+  const { maxDay } = maxValidDateParts(year, month);
+  daySel.innerHTML = "";
+  for (let d = 1; d <= maxDay; d++) {
+    const opt = document.createElement("option");
+    opt.value = String(d);
+    opt.textContent = String(d);
+    daySel.appendChild(opt);
+  }
+  if (keep && keep <= maxDay) daySel.value = String(keep);
+  else if (keep > maxDay && maxDay) daySel.value = String(maxDay);
+}
+
+function syncBirthdateHiddenFromParts() {
+  const y = Number(document.getElementById("birthYear")?.value);
+  const m = Number(document.getElementById("birthMonth")?.value);
+  const d = Number(document.getElementById("birthDay")?.value);
+  writeBirthdateHidden(y, m, d);
+}
+
+function setBirthdatePartsFromISO(iso) {
+  const fallback = isValidBirthISO(iso) ? iso : "1985-03-15";
+  const [y, m, d] = fallback.split("-").map(Number);
+  fillBirthYearOptions();
+  const yearSel = document.getElementById("birthYear");
+  if (yearSel) yearSel.value = String(y);
+  fillBirthMonthOptions();
+  const monthSel = document.getElementById("birthMonth");
+  if (monthSel) monthSel.value = String(m);
+  fillBirthDayOptions();
+  const daySel = document.getElementById("birthDay");
+  if (daySel) daySel.value = String(d);
+  syncBirthdateHiddenFromParts();
+}
+
+function bindBirthdateParts() {
+  const yearSel = document.getElementById("birthYear");
+  const monthSel = document.getElementById("birthMonth");
+  const daySel = document.getElementById("birthDay");
+  if (!yearSel || !monthSel || !daySel) return;
+  yearSel.addEventListener("change", () => {
+    fillBirthMonthOptions();
+    fillBirthDayOptions();
+    syncBirthdateHiddenFromParts();
+  });
+  monthSel.addEventListener("change", () => {
+    fillBirthDayOptions();
+    syncBirthdateHiddenFromParts();
+  });
+  daySel.addEventListener("change", () => {
+    syncBirthdateHiddenFromParts();
+  });
+}
+
+function initBirthdateParts() {
+  const hidden = document.getElementById("birthdate");
+  setBirthdatePartsFromISO(hidden ? hidden.value : "1985-03-15");
+  bindBirthdateParts();
+}
+
 /* City autocomplete */
 let geocodeTimer = null;
 function bindCityInput() {
@@ -1433,6 +1586,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   bindCityInput();
   bindPickers();
   const isPrint = applyPrintQuery();
+  initBirthdateParts();
   document.querySelectorAll('input[name="buyStyle"]').forEach((el) => {
     el.addEventListener("change", updateCheckoutTotal);
   });
