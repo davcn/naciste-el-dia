@@ -15,71 +15,81 @@
 </head>
 <body>
   <div class="page">
-    <header class="site-header">
+    <header class="landing" id="inicio">
+      <p class="landing-kicker">Lámina tipográfica</p>
       <h1>El día que naciste</h1>
-      <p>Tu día, en una lámina</p>
+      <p class="landing-lead">Tu día, en una lámina. Un cartel de la España del día en que llegaste al mundo.</p>
+      <a class="btn-hazte" href="#formulario">Hazte la tuya</a>
     </header>
 
-    <section class="controls">
-      <div class="controls-grid">
-        <label class="field">Nombre
-          <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name" value="Ana">
-        </label>
-        <div class="field date-field">
-          <span class="date-field-lab">Fecha de nacimiento</span>
-          <input type="hidden" id="birthdate" value="1985-03-15" autocomplete="bday">
-          <div class="date-parts" role="group" aria-label="Fecha de nacimiento">
-            <label class="date-part">Día
-              <select id="birthDay" aria-label="Día"></select>
-            </label>
-            <label class="date-part date-part-month">Mes
-              <select id="birthMonth" aria-label="Mes"></select>
-            </label>
-            <label class="date-part">Año
-              <select id="birthYear" aria-label="Año"></select>
-            </label>
-          </div>
-        </div>
-        <div class="city-wrap">
-          <label class="field">Ciudad de nacimiento
-            <input type="text" id="cityInput" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche">
-          </label>
-          <ul class="city-suggest" id="citySuggest" hidden></ul>
-          <div class="city-status" id="cityStatus"></div>
-        </div>
+    <section class="examples" aria-label="Ejemplos de láminas">
+      <div class="examples-head">
+        <h2>Así queda</h2>
+        <p>Láminas reales, generadas con este mismo cartel, en distintos estilos.</p>
       </div>
-
-      <div class="pickers">
-        <div class="picker-row" id="stylePicker">
-          <span class="lab">Estilo</span>
-          <div class="chip-row">
-            <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
-            <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
-            <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
-            <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
-          </div>
-        </div>
-        <div class="picker-row" id="sizePicker">
-          <span class="lab">Tamaño</span>
-          <div class="chip-row">
-            <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50 <span class="chip-extra">incluido</span></button>
-            <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18 <span class="chip-extra">+1 €</span></button>
-            <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40 <span class="chip-extra">+1 €</span></button>
-            <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70 <span class="chip-extra">+1 €</span></button>
-          </div>
-          <p class="size-summary" id="sizeSummary">40 × 50 cm incluido. Marca más tamaños: cada uno suma 1 € y otra lámina.</p>
-        </div>
+      <div class="examples-rail">
+        <figure>
+          <img src="img/ejemplos/1945-madrid-lamina.webp" width="720" height="900" alt="Lámina del 8 de mayo de 1945 en Madrid, estilo Lámina" loading="lazy">
+          <figcaption>Lámina · 8 mayo 1945 · Madrid</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/1960-barcelona-editorial.webp" width="720" height="900" alt="Lámina del 15 de junio de 1960 en Barcelona, estilo Editorial" loading="lazy">
+          <figcaption>Editorial · 15 junio 1960 · Barcelona</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/1985-elche-retro.webp" width="720" height="900" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Retro" loading="lazy">
+          <figcaption>Retro · 15 marzo 1985 · Elche</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/2001-madrid-noche.webp" width="720" height="900" alt="Lámina del 15 de septiembre de 2001 en Madrid, estilo Noche" loading="lazy">
+          <figcaption>Noche · 15 septiembre 2001 · Madrid</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/2024-madrid-lamina.webp" width="720" height="900" alt="Lámina del 15 de junio de 2024 en Madrid, estilo Lámina" loading="lazy">
+          <figcaption>Lámina · 15 junio 2024 · Madrid</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/1985-elche-editorial.webp" width="720" height="900" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Editorial" loading="lazy">
+          <figcaption>Editorial · 15 marzo 1985 · Elche</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/1945-madrid-noche.webp" width="720" height="900" alt="Lámina del 8 de mayo de 1945 en Madrid, estilo Noche" loading="lazy">
+          <figcaption>Noche · 8 mayo 1945 · Madrid</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ejemplos/2024-madrid-retro.webp" width="720" height="900" alt="Lámina del 15 de junio de 2024 en Madrid, estilo Retro" loading="lazy">
+          <figcaption>Retro · 15 junio 2024 · Madrid</figcaption>
+        </figure>
       </div>
-
-      <div class="actions">
-        <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
-        <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
-        <button type="button" class="btn-download" onclick="downloadPDF()">Vista previa lámina</button>
-        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar lámina <span id="formPrice">9,99 €</span></button>
-      </div>
-      <div class="form-error" id="formError"></div>
     </section>
 
+    <section class="how" id="como-funciona">
+      <h2>Cómo funciona</h2>
+      <ol class="how-steps">
+        <li>
+          <span class="how-num">01</span>
+          <h3>Pon fecha y ciudad</h3>
+          <p>El día, el mes, el año y el lugar de nacimiento. Con eso se arma tu lámina.</p>
+        </li>
+        <li>
+          <span class="how-num">02</span>
+          <h3>Elige estilo y tamaño</h3>
+          <p>Cuatro estilos. El 40 × 50 cm va incluido; cada tamaño más suma 1 € y otra lámina.</p>
+        </li>
+        <li>
+          <span class="how-num">03</span>
+          <h3>Paga y descarga</h3>
+          <p>Pagas y te llevas el PDF al instante, listo para imprimir, sin marca de agua.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="create-section" id="formulario">
+      <header class="create-head">
+        <h2>Crea la tuya</h2>
+        <p>La lámina se actualiza según lo que eliges. Cuando esté lista, págalo y descarga el PDF.</p>
+      </header>
+      <div class="create-layout">
     <div class="poster-stage">
       <div class="poster-scale" id="posterScale">
         <div class="poster style-lamina size-40x50" id="poster">
@@ -264,7 +274,76 @@
         </div>
       </div>
     </div>
-    <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad; la hora no se imprime. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. La cesta es anual: sello y gasolina son tarifas o medias oficiales; café, pan y cine de años distintos de 1985 van marcados «aprox.» (deflactados con el IPC). No se inventan precios. La edad se fija «en 2026».</p>
+    <section class="controls">
+      <div class="controls-grid">
+        <label class="field">Nombre
+          <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name" value="Ana">
+        </label>
+        <div class="field date-field">
+          <span class="date-field-lab">Fecha de nacimiento</span>
+          <input type="hidden" id="birthdate" value="1985-03-15" autocomplete="bday">
+          <div class="date-parts" role="group" aria-label="Fecha de nacimiento">
+            <label class="date-part">Día
+              <select id="birthDay" aria-label="Día"></select>
+            </label>
+            <label class="date-part date-part-month">Mes
+              <select id="birthMonth" aria-label="Mes"></select>
+            </label>
+            <label class="date-part">Año
+              <select id="birthYear" aria-label="Año"></select>
+            </label>
+          </div>
+        </div>
+        <div class="city-wrap">
+          <label class="field">Ciudad de nacimiento
+            <input type="text" id="cityInput" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche">
+          </label>
+          <ul class="city-suggest" id="citySuggest" hidden></ul>
+          <div class="city-status" id="cityStatus"></div>
+        </div>
+      </div>
+
+      <div class="pickers">
+        <div class="picker-row" id="stylePicker">
+          <span class="lab">Estilo</span>
+          <div class="chip-row">
+            <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
+            <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
+            <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
+            <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
+          </div>
+        </div>
+        <div class="picker-row" id="sizePicker">
+          <span class="lab">Tamaño</span>
+          <div class="chip-row">
+            <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50 <span class="chip-extra">incluido</span></button>
+            <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18 <span class="chip-extra">+1 €</span></button>
+            <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40 <span class="chip-extra">+1 €</span></button>
+            <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70 <span class="chip-extra">+1 €</span></button>
+          </div>
+          <p class="size-summary" id="sizeSummary">40 × 50 cm incluido. Marca más tamaños: cada uno suma 1 € y otra lámina.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-go" id="btnGenerate" onclick="generatePoster()">Generar</button>
+        <button type="button" class="btn-share" onclick="shareStory()">📱 Stories</button>
+        <button type="button" class="btn-download" onclick="downloadPDF()">Vista previa lámina</button>
+        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()">Comprar lámina <span id="formPrice">9,99 €</span></button>
+      </div>
+      <div class="form-error" id="formError"></div>
+    </section>
+      </div>
+      <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad; la hora no se imprime. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. La cesta es anual: sello y gasolina son tarifas o medias oficiales; café, pan y cine de años distintos de 1985 van marcados «aprox.» (deflactados con el IPC). No se inventan precios. La edad se fija «en 2026».</p>
+    </section>
+  </div>
+
+  <div id="stickyCta" class="sticky-cta mode-create" role="region" aria-label="Acción principal">
+    <a class="btn-hazte" href="#formulario" id="stickyCreate">Hazte la tuya</a>
+    <div class="sticky-buy" hidden>
+      <button class="btn-download" type="button" onclick="downloadPDF()">Vista previa lámina</button>
+      <button class="btn-buy" type="button" onclick="openCheckout()">Comprar lámina <span id="stickyPrice">9,99 €</span></button>
+    </div>
   </div>
 
   <script src="js/astro.js"></script>

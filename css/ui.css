@@ -12,7 +12,8 @@ html, body {
   font-family: "Outfit", "Inter", system-ui, sans-serif;
   min-height: 100%;
 }
-body { padding: 24px 16px 64px; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { padding: 24px 16px 120px; }
 .page {
   max-width: 980px;
   margin: 0 auto;
@@ -253,6 +254,9 @@ label.field input:focus {
 .btn-download { background: #c4a15a; color: #161410; }
 .btn-buy { background: #8a1f2b; color: #fff; }
 .actions button:disabled { opacity: 0.5; cursor: wait; }
+/* Comprar y vista previa viven en la barra fija, para no duplicar botones. */
+.actions .btn-download,
+.actions .btn-buy { display: none; }
 .form-error { color: #8a1f2b; font-size: 0.9rem; margin-top: 10px; min-height: 1.2em; }
 
 .poster-stage {
@@ -280,16 +284,25 @@ html.print-mode body {
   background: #fff;
   overflow: hidden;
 }
-html.print-mode .page > :not(.poster-stage),
-html.print-mode .site-header,
+html.print-mode .page > :not(.create-section),
+html.print-mode .landing,
+html.print-mode .examples,
+html.print-mode .how,
+html.print-mode .create-head,
 html.print-mode .controls,
+html.print-mode .note,
+html.print-mode .sticky-cta,
+html.print-mode .site-header,
 html.print-mode .modal-backdrop,
 html.print-mode .form-error {
   display: none !important;
 }
 html.print-mode .page,
+html.print-mode .create-section,
+html.print-mode .create-layout,
 html.print-mode .poster-stage,
 html.print-mode #posterScale {
+  display: block !important;
   margin: 0 !important;
   padding: 0 !important;
   width: auto !important;
@@ -297,6 +310,7 @@ html.print-mode #posterScale {
   max-width: none !important;
   background: transparent !important;
   box-shadow: none !important;
+  border: 0 !important;
 }
 html.print-mode #poster {
   transform: none !important;
@@ -393,3 +407,234 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 }
 .thanks-download[hidden], .thanks-note[hidden] { display: none !important; }
 .thanks-note { margin-top: 1rem; color: #4a453c; font-size: 0.92rem; }
+
+
+/* ——— Landing (estructura propia, en castellano) ——— */
+.landing {
+  text-align: center;
+  padding: 28px 8px 8px;
+  margin-bottom: 28px;
+}
+.landing-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.landing h1 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 6vw, 3.6rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+.landing-lead {
+  margin: 14px auto 22px;
+  max-width: 28rem;
+  color: var(--ui-muted);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.btn-hazte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #161410;
+  color: #f4eee3;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 13px 28px;
+  font: 600 0.95rem/1 "Outfit", sans-serif;
+  letter-spacing: 0.03em;
+  border: 0;
+  cursor: pointer;
+}
+.btn-hazte:hover { opacity: 0.92; }
+
+.examples {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin: 8px -50vw 12px;
+  overflow: hidden;
+}
+.examples-head {
+  max-width: 980px;
+  margin: 0 auto 14px;
+  padding: 0 16px;
+}
+.examples-head h2 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  line-height: 1.1;
+}
+.examples-head p {
+  margin-top: 4px;
+  color: var(--ui-muted);
+  font-size: 0.95rem;
+}
+.examples-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 168px;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  padding: 0 16px 18px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.examples-rail figure {
+  margin: 0;
+  scroll-snap-align: start;
+}
+.examples-rail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #ddd8cf;
+  box-shadow: 0 8px 24px rgba(22,20,16,.12);
+}
+.examples-rail figcaption {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ui-muted);
+}
+@media (min-width: 800px) {
+  .examples-rail {
+    grid-auto-columns: 230px;
+    gap: 14px;
+    padding: 0 max(16px, calc((100vw - 980px) / 2)) 22px;
+  }
+}
+
+.how {
+  margin: 36px 0 80px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.how > h2 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+  text-align: center;
+  margin-bottom: 28px;
+}
+.how-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+.how-steps li {
+  border-top: 1px solid var(--ui-line);
+  padding-top: 16px;
+}
+.how-num {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.how-steps h3 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+.how-steps p {
+  color: var(--ui-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+@media (min-width: 800px) {
+  .how-steps { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+}
+
+.create-section {
+  scroll-margin-top: 16px;
+  padding-top: 8px;
+}
+.create-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.create-head h2 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+}
+.create-head p {
+  margin-top: 6px;
+  color: var(--ui-muted);
+}
+.create-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+.create-layout .poster-stage { padding-bottom: 0; }
+.create-layout .controls { margin-bottom: 0; }
+.create-layout .controls-grid,
+.create-layout .controls-grid.controls-grid {
+  grid-template-columns: 1fr;
+}
+.create-layout .city-wrap { grid-column: auto; }
+@media (min-width: 900px) {
+  .create-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(236, 232, 225, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--ui-line);
+}
+.sticky-cta .btn-hazte { width: min(100%, 28rem); }
+.sticky-buy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 40rem;
+}
+.sticky-buy[hidden] { display: none !important; }
+.sticky-cta.mode-buy #stickyCreate { display: none; }
+.sticky-cta.mode-create .sticky-buy { display: none !important; }
+.sticky-cta .btn-download,
+.sticky-cta .btn-buy {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font: 600 0.92rem/1 "Outfit", sans-serif;
+  flex: 1 1 140px;
+}
+#stickyPrice { font-weight: 700; margin-left: 0.35em; }

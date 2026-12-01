@@ -1171,9 +1171,10 @@ function updateCheckoutTotal() {
 }
 
 function updateFormPrice() {
-  const el = document.getElementById("formPrice");
-  if (!el) return;
-  el.textContent = formatPrice(checkoutPriceCents([state.style], selectedFormSizes()));
+  const text = formatPrice(checkoutPriceCents([state.style], selectedFormSizes()));
+  document.querySelectorAll("#formPrice, #stickyPrice").forEach((el) => {
+    el.textContent = text;
+  });
   syncSizeChipLabels();
 }
 
@@ -1615,8 +1616,41 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!isPrint) {
     document.getElementById("cityStatus").textContent = "Elche, Comunidad Valenciana, España";
   }
+  if (!isPrint) bindLanding();
   if (document.fonts && document.fonts.ready) {
     try { await document.fonts.ready; } catch (e) { /* continue */ }
   }
   await generatePoster();
 });
+
+function goToFormulario(ev) {
+  if (ev) ev.preventDefault();
+  const form = document.getElementById("formulario");
+  if (!form) return;
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (history.replaceState) history.replaceState(null, "", "#formulario");
+  else location.hash = "formulario";
+  const first = document.getElementById("personName") || document.getElementById("birthDay");
+  window.setTimeout(() => first && first.focus({ preventScroll: true }), 450);
+}
+
+function setStickyMode(inForm) {
+  const sticky = document.getElementById("stickyCta");
+  const buy = sticky && sticky.querySelector(".sticky-buy");
+  if (!sticky) return;
+  sticky.classList.toggle("mode-create", !inForm);
+  sticky.classList.toggle("mode-buy", inForm);
+  if (buy) buy.hidden = !inForm;
+}
+
+function bindLanding() {
+  document.querySelectorAll('a[href="#formulario"]').forEach((a) => {
+    a.addEventListener("click", goToFormulario);
+  });
+  const form = document.getElementById("formulario");
+  if (!form) return;
+  const io = new IntersectionObserver((entries) => {
+    setStickyMode(entries[0].isIntersecting);
+  }, { threshold: 0.16, rootMargin: "-8% 0px -28% 0px" });
+  io.observe(form);
+}

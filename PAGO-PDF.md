@@ -32,3 +32,15 @@ La app se niega a usar una clave `sk_live_`.
 ## Webhook
 
 Después de cada despliegue de preview, el endpoint es `https://<deployment>/api/webhook`. Si la URL cambia, hay que actualizar el webhook de test (o fijar `APP_URL` y un alias de rama). No configures un webhook de producción.
+
+
+## Despliegues de preview (para revertir)
+
+Alias estable: `https://naciste-el-dia-pdf-pago-preview.vercel.app` (proyecto `naciste-el-dia-pdf`, solo Preview).
+
+- Vista previa anterior a la landing (rama `pago-pdf-servidor`, commit `813cc4c4`, selector de fecha día/mes/año): `https://naciste-el-dia-fj6lfmn5n-davcns-projects.vercel.app`. Para volver a ella, apuntar el alias a ese deployment.
+- Vista previa anterior al selector de fecha (tamaños acumulativos): `https://naciste-el-dia-m98yrtmzs-davcns-projects.vercel.app`.
+
+## Landing y formulario (rama `landing-formulario`)
+
+Una sola página: portada con botón «Hazte la tuya», tira horizontal fija de láminas de ejemplo (sin autoplay; en el móvil se puede desplazar a mano), tres pasos de «Cómo funciona» y, más abajo, el formulario con previa en vivo. El clic en «Hazte la tuya» no cambia de página: hace scroll hasta `#formulario` y pone el foco en el primer campo. La barra fija muestra «Hazte la tuya» hasta que el formulario entra en vista; entonces pasa a «Comprar lámina» con el precio (y «Vista previa lámina»), para que no se solapen dos barras. La lógica de precio, fecha, estilos, tamaños y PDF de pago no cambia.
