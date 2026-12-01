@@ -534,11 +534,12 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 .landing-title {
   font-family: "Cormorant Garamond", "Playfair Display", serif;
   font-weight: 500;
-  font-size: clamp(2.1rem, 6vw, 3.5rem);
+  font-size: clamp(1.4rem, 7.4vw, 3.5rem);
   letter-spacing: -0.03em;
-  line-height: 0.95;
+  line-height: 1;
   margin: 0 0 10px;
-  max-width: 16ch;
+  max-width: none;
+  white-space: nowrap;
   color: #f4eee3;
 }
 .landing-lead {
