@@ -1,0 +1,576 @@
+{
+  "description": "Canción número 1 y película más taquillera del año de nacimiento, solo con fuentes contrastadas. No se inventa ningún dato. Si un año no tiene entrada, o el título no supera el filtro religioso, la tarjeta se oculta y el grid de la lámina se rellena con las tarjetas de reserva ya existentes, sin huecos.",
+  "criterio_cancion": "Sencillo n.º 1 del Top 100 Canciones anual de Promusicae (ventas físicas y digitales más streaming, cuando aplica). Cobertura actual: 2009–2024, que es el periodo en el que Promusicae publica de forma clara un anual de canciones. No se usa un n.º 1 semanal suelto ni listas de radio como si fueran el más vendido del año. Antes de 2009 no se incluye canción: existen recopilaciones (p. ej. Fernando Salaverri, Sólo éxitos, Fundación Autor-SGAE) pero no se ha transcrito aquí ningún dato que no se haya podido contrastar en una lista anual oficial accesible. Tampoco se rellena con el n.º 1 internacional para no presentar un dato ajeno a España como si faltara fuente española.",
+  "criterio_pelicula": "Película con mayor recaudación en España durante ese año natural (1 de enero a 31 de diciembre), con independencia del año de estreno, según los anuarios y boletines del ICAA / Ministerio de Cultura. La contabilización oficial empieza en 1965; la serie anual ‘durante el año’ se recoge desde 1967. No se incluye 1967 (el n.º 1, «La biblia… en el comienzo», queda fuera por el filtro religioso y no hay un segundo título contrastado en este fichero). No se incluyen 2025 ni 2026: el año en curso o el inmediatamente anterior puede no estar cerrado en el anuario. Esta serie no es la de ‘más taquillera entre las estrenadas ese año (recaudación acumulada a lo largo del tiempo)’.",
+  "filtro_religioso": "Se aplica el mismo filtro de títulos de la app (Dios, Jesús, Ave María, Papa, Biblia, etc.). Si el n.º 1 es religioso, se usa una alternativa documentada en ‘alternativas’ o se oculta la tarjeta.",
+  "years": {
+    "1968": {
+      "pelicula": {
+        "titulo": "Los profesionales",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1968 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1969": {
+      "pelicula": {
+        "titulo": "Helga, el milagro de la vida",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1969 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1970": {
+      "pelicula": {
+        "titulo": "La residencia",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1970 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1971": {
+      "pelicula": {
+        "titulo": "Aeropuerto",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1971 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1972": {
+      "pelicula": {
+        "titulo": "El violinista en el tejado",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1972 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1973": {
+      "pelicula": {
+        "titulo": "Cabaret",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1973 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1974": {
+      "pelicula": {
+        "titulo": "El golpe",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1974 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1975": {
+      "pelicula": {
+        "titulo": "El coloso en llamas",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1975 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1976": {
+      "pelicula": {
+        "titulo": "La naranja mecánica",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1976 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1977": {
+      "pelicula": {
+        "titulo": "Rocky",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1977 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1978": {
+      "pelicula": {
+        "titulo": "Emmanuelle",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1978 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1979": {
+      "pelicula": {
+        "titulo": "Superman, el film",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1979 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1980": {
+      "pelicula": {
+        "titulo": "Kramer contra Kramer",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1980 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1981": {
+      "pelicula": {
+        "titulo": "El crimen de Cuenca",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1981 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1982": {
+      "pelicula": {
+        "titulo": "En el estanque dorado",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1982 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1983": {
+      "pelicula": {
+        "titulo": "E.T., el extraterrestre",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1983 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1984": {
+      "pelicula": {
+        "titulo": "Gremlins",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1984 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1985": {
+      "pelicula": {
+        "titulo": "Rambo. Acorralado, parte II",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1985 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1986": {
+      "pelicula": {
+        "titulo": "Memorias de África",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1986 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1987": {
+      "pelicula": {
+        "titulo": "Platoon",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1987 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1988": {
+      "pelicula": {
+        "titulo": "El último emperador",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1988 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1989": {
+      "pelicula": {
+        "titulo": "Indiana Jones y la última cruzada",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1989 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1990": {
+      "pelicula": {
+        "titulo": "Pretty Woman",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1990 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1991": {
+      "pelicula": {
+        "titulo": "Bailando con lobos",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1991 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1992": {
+      "pelicula": {
+        "titulo": "Instinto básico",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1992 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1993": {
+      "pelicula": {
+        "titulo": "Jurassic Park (Parque Jurásico)",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1993 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1994": {
+      "pelicula": {
+        "titulo": "El rey león",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1994 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1995": {
+      "pelicula": {
+        "titulo": "Pocahontas",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1995 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1996": {
+      "pelicula": {
+        "titulo": "Independence Day",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1996 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1997": {
+      "pelicula": {
+        "titulo": "El mundo perdido: Jurassic Park",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1997 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1998": {
+      "pelicula": {
+        "titulo": "Titanic",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1998 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "1999": {
+      "pelicula": {
+        "titulo": "Star Wars: Episodio I - La amenaza fantasma",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 1999 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2000": {
+      "pelicula": {
+        "titulo": "El sexto sentido",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2000 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2001": {
+      "pelicula": {
+        "titulo": "Los otros",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2001 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2002": {
+      "pelicula": {
+        "titulo": "Spider-Man",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2002 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2003": {
+      "pelicula": {
+        "titulo": "La gran aventura de Mortadelo y Filemón",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2003 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2004": {
+      "pelicula": {
+        "titulo": "Shrek 2",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2004 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2005": {
+      "pelicula": {
+        "titulo": "Star Wars: Episodio III - La venganza de los Sith",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2005 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2006": {
+      "pelicula": {
+        "titulo": "Piratas del Caribe: El cofre del hombre muerto",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2006 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2007": {
+      "pelicula": {
+        "titulo": "El orfanato",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2007 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2008": {
+      "pelicula": {
+        "titulo": "Indiana Jones y el reino de la calavera de cristal",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2008 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2009": {
+      "cancion": {
+        "titulo": "Colgando en tus manos",
+        "artista": "Carlos Baute y Marta Sánchez",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2009. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Up",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2009 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2010": {
+      "cancion": {
+        "titulo": "Waka Waka (Esto es África)",
+        "artista": "Shakira",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2010. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Avatar",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2010 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2011": {
+      "cancion": {
+        "titulo": "On the Floor",
+        "artista": "Jennifer Lopez con Pitbull",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2011. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Torrente 4: Lethal Crisis",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2011 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2012": {
+      "cancion": {
+        "titulo": "Ai se eu te pego",
+        "artista": "Michel Teló",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2012. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Lo imposible",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2012 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2013": {
+      "cancion": {
+        "titulo": "Cero",
+        "artista": "Dani Martín",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2013. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Los Croods",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2013 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2014": {
+      "cancion": {
+        "titulo": "Bailando",
+        "artista": "Enrique Iglesias con Descemer Bueno y Gente de Zona",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2014. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Ocho apellidos vascos",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2014 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2015": {
+      "cancion": {
+        "titulo": "El perdón",
+        "artista": "Nicky Jam con Enrique Iglesias",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2015. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Ocho apellidos catalanes",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2015 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2016": {
+      "cancion": {
+        "titulo": "Duele el corazón",
+        "artista": "Enrique Iglesias",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2016. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Un monstruo viene a verme",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2016 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2017": {
+      "cancion": {
+        "titulo": "Despacito",
+        "artista": "Luis Fonsi con Daddy Yankee",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2017. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "La bella y la bestia",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2017 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2018": {
+      "cancion": {
+        "titulo": "Lo malo",
+        "artista": "Aitana y Ana Guerra",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2018. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Jurassic World: el reino caído",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2018 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2019": {
+      "cancion": {
+        "titulo": "Contando lunares",
+        "artista": "Don Patricio y Cruz Cafuné",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2019. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "El rey león",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2019 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2020": {
+      "cancion": {
+        "titulo": "Tusa",
+        "artista": "Karol G y Nicki Minaj",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2020. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Padre no hay más que uno 2",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2020 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2021": {
+      "cancion": {
+        "titulo": "Todo de ti",
+        "artista": "Rauw Alejandro",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2021. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Spider-Man: No Way Home",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2021 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2022": {
+      "cancion": {
+        "titulo": "Quevedo: BZRP Music Sessions, Vol. 52",
+        "artista": "Bizarrap y Quevedo",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2022. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Avatar: El sentido del agua",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2022 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2023": {
+      "cancion": {
+        "titulo": "Shakira: BZRP Music Sessions, Vol. 53",
+        "artista": "Bizarrap y Shakira",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2023. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Barbie",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2023 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    },
+    "2024": {
+      "cancion": {
+        "titulo": "Si antes te hubiera conocido",
+        "artista": "Karol G",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "Promusicae, Top 100 Canciones anual 2024. https://www.promusicae.es/en/annual-charts/"
+      },
+      "pelicula": {
+        "titulo": "Del revés 2 (Inside Out 2)",
+        "ambito": "es",
+        "aprox": false,
+        "fuente": "ICAA / Ministerio de Cultura, anuario de cine: película con mayor recaudación en España durante 2024 (1 ene–31 dic). Recogido en el anexo de recaudaciones en España, cita ICAA."
+      }
+    }
+  }
+}

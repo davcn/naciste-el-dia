@@ -76,7 +76,8 @@ function isReligiousText(s) {
     "gospel", "hallelujah", "aleluya", "horoscopo", "zodiac", "zodíaco",
     "sagitario", "capricornio", "acuario", "piscis", "aries", "tauro",
     "geminis", "escorpio", "libra", "signo del", "el papa",
-    "juan pablo", "benedicto xvi", "francisco de asis"
+    "juan pablo", "benedicto xvi", "francisco de asis",
+    "biblia", "ave maria", "ave maría", "jesucristo", "dios mio", "dios mío"
   ];
   if (banned.some((w) => t.includes(w))) return true;
   if (/\bpapa\b/.test(t) || /\bpope\b/.test(t) || /\bpapas\b/.test(t)) return true;
@@ -103,7 +104,8 @@ async function loadData() {
     cesta: "cesta",
     news: "news",
     birthdays: "birthdays",
-    milestones: "milestones"
+    milestones: "milestones",
+    cancion_pelicula: "cancion-pelicula-por-anio"
   };
   await Promise.all(Object.entries(files).map(async ([key, file]) => {
     try {
@@ -131,6 +133,7 @@ async function loadData() {
       else if (json.events) DATA.news = json.events;
       else if (json.people) DATA.birthdays = json.people;
       else if (json.items && !json.items.cafe) DATA.milestones = json.items;
+      else if (json.years) DATA.yearHits = json.years;
     } catch (e) {
       console.warn(`Could not load ${file}.json`, e);
     }
@@ -160,6 +163,31 @@ function getMusic(year, month) {
     return { artist: hist.artist, song: hist.song, label: "Sonaba en la radio" };
   }
   return null;
+}
+
+
+function yearHitText(item) {
+  if (!item) return "";
+  return [item.titulo, item.artista].filter(Boolean).join(" ");
+}
+
+function firstCleanYearHit(node) {
+  if (!node) return null;
+  const list = [node, ...(node.alternativas || [])];
+  for (const item of list) {
+    if (!item || !item.titulo) continue;
+    if (isReligiousText(yearHitText(item))) continue;
+    return item;
+  }
+  return null;
+}
+
+function getYearHits(year) {
+  const rec = (DATA.yearHits || {})[String(year)] || {};
+  return {
+    song: firstCleanYearHit(rec.cancion),
+    film: firstCleanYearHit(rec.pelicula)
+  };
 }
 
 function getEntertainment(year) {
@@ -492,6 +520,7 @@ function layoutGrid() {
 
   const coreIds = new Set([
     "skyBox", "cesta", "tileMoon", "tileWeather", "tileMusic", "tileTv", "tileCine",
+    "tileYearSong", "tileYearFilm",
     "tileNews", "tileBorn", "tileOlder", "tileBuying", "tileWar"
   ]);
   // Fallbacks that always (or almost always) exist, used to fill the grid.
@@ -562,6 +591,8 @@ function layoutGrid() {
           document.getElementById("tileTv"),
           document.getElementById("tileCine"),
           news,
+          document.getElementById("tileYearSong"),
+          document.getElementById("tileYearFilm"),
           document.getElementById("tileBuying"),
           document.getElementById("tileBorn"),
           document.getElementById("tileOlder"),
@@ -573,6 +604,8 @@ function layoutGrid() {
             document.getElementById("tileTv"),
             document.getElementById("tileCine"),
             news,
+            document.getElementById("tileYearSong"),
+            document.getElementById("tileYearFilm"),
             document.getElementById("tileBorn"),
             document.getElementById("tileOlder"),
             document.getElementById("tileBuying"),
@@ -585,6 +618,8 @@ function layoutGrid() {
             document.getElementById("tileMusic"),
             document.getElementById("tileTv"),
             document.getElementById("tileCine"),
+            document.getElementById("tileYearSong"),
+            document.getElementById("tileYearFilm"),
             document.getElementById("tileBorn"),
             document.getElementById("tileOlder"),
             document.getElementById("tileBuying"),
@@ -882,6 +917,37 @@ async function generatePoster() {
   } else {
     setHidden(tileTv, true);
     setHidden(tileCine, true);
+  }
+
+
+  const yearHits = getYearHits(year);
+  const tileYearSong = document.getElementById("tileYearSong");
+  if (yearHits.song) {
+    const song = yearHits.song;
+    document.getElementById("yearSongLabel").textContent = song.aprox ? "Canción del año · aprox." : "Canción del año";
+    document.getElementById("yearSongArtist").textContent = song.artista || song.titulo;
+    const titleEl = document.getElementById("yearSongTitle");
+    if (song.artista && song.titulo) {
+      titleEl.textContent = `«${song.titulo.replace(/^["«]|["»]$/g, "")}»`;
+      titleEl.hidden = false;
+    } else {
+      titleEl.textContent = "";
+      titleEl.hidden = true;
+    }
+    setHidden(tileYearSong, false);
+  } else {
+    setHidden(tileYearSong, true);
+  }
+  const tileYearFilm = document.getElementById("tileYearFilm");
+  if (yearHits.film) {
+    document.getElementById("yearFilmLabel").textContent = yearHits.film.aprox ? "La más taquillera · aprox." : "La más taquillera";
+    document.getElementById("yearFilmTitle").textContent = yearHits.film.titulo;
+    const sub = document.getElementById("yearFilmSub");
+    sub.textContent = "ese año en España";
+    sub.hidden = false;
+    setHidden(tileYearFilm, false);
+  } else {
+    setHidden(tileYearFilm, true);
   }
 
   const items = getCesta(year);
