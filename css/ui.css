@@ -438,9 +438,10 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 }
 .site-nav-brand {
   font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-style: italic;
   font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
   line-height: 1;
   margin: 0;
   min-width: 0;
@@ -466,13 +467,17 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 }
 .site-nav-links a:hover { opacity: 1; }
 @media (max-width: 380px) {
-  .site-nav-brand { font-size: 0.95rem; }
+  .site-nav-brand { font-size: 1rem; }
   .site-nav-links { gap: 0.55rem; }
   .site-nav-links a { font-size: 0.72rem; }
 }
 
-#como-funciona, #ejemplos, #formulario, #inicio {
+#como-funciona, #ejemplos, #formulario, #inicio, #opiniones, #estas-fiestas {
   scroll-margin-top: 64px;
+}
+.fiestas .btn-hazte,
+.opinion-card {
+  scroll-margin-bottom: 96px;
 }
 
 /* ——— Héroe con fotografía ——— */
@@ -539,6 +544,46 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   font-size: 1.05rem;
   line-height: 1.45;
 }
+
+.landing-promise {
+  margin: 4px 0 8px;
+  font: 600 1.02rem/1.25 "Outfit", sans-serif;
+  letter-spacing: 0.01em;
+  color: #f4eee3;
+}
+.trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #ebe4d8;
+  opacity: 0.95;
+}
+.trust-line li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.trust-line li::before {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  flex: 0 0 auto;
+}
+.trust-line-ink { color: var(--ui-muted); margin-bottom: 0; }
+.create-promise {
+  margin: 12px 0 6px;
+  font: 600 1rem/1.3 "Outfit", sans-serif;
+  color: var(--ui-ink);
+}
+
 .btn-hazte {
   display: inline-flex;
   align-items: center;
@@ -627,7 +672,7 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 }
 
 .how {
-  margin: 36px 0 80px;
+  margin: 36px 0 48px;
   padding-top: 8px;
   padding-bottom: 8px;
 }
@@ -670,6 +715,95 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 }
 @media (min-width: 800px) {
   .how-steps { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+}
+
+
+/* ——— Opiniones (pueden ser maqueta: ver js/opiniones.js) ——— */
+.opiniones {
+  margin: 8px 0 24px;
+  padding-bottom: 80px;
+}
+.opiniones-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.opiniones-head h2 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+}
+.opiniones-note {
+  margin: 8px auto 0;
+  max-width: 32rem;
+  color: var(--ui-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.opiniones-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 800px) {
+  .opiniones { padding-bottom: 180px; }
+  .opiniones-lista { grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+}
+.opinion-card {
+  background: #fff;
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 8px 24px rgba(22, 20, 16, 0.04);
+}
+.opinion-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+  color: var(--ui-accent);
+}
+.opinion-stars svg { width: 0.95rem; height: 0.95rem; display: block; }
+.opinion-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+.opinion-meta {
+  margin-top: 12px;
+  color: var(--ui-muted);
+  font-size: 0.85rem;
+}
+
+/* ——— Motivo de estas fiestas ——— */
+.fiestas {
+  margin: 8px 0 64px;
+  padding: 32px 22px 40px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #f4ebe3 0%, #e8d8cc 100%);
+  box-shadow: inset 0 0 0 1px rgba(138, 31, 43, 0.12);
+  text-align: center;
+}
+.fiestas-inner { max-width: 34rem; margin: 0 auto; }
+.fiestas-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ui-accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.fiestas h2 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+.fiestas p {
+  color: var(--ui-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 22px;
 }
 
 .create-section {

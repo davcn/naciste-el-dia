@@ -1816,7 +1816,57 @@ function setStickyMode(inForm) {
   if (buy) buy.hidden = !inForm;
 }
 
+function starIcons(n) {
+  const filled = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.7 6.4 7 .6-5.3 4.5 1.6 6.8L12 17.8 6 20.9l1.6-6.8L2.3 9.6l7-.6z"/></svg>';
+  const empty = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2.6l2.7 6.4 7 .6-5.3 4.5 1.6 6.8L12 17.8 6 20.9l1.6-6.8L2.3 9.6l7-.6z"/></svg>';
+  const count = Math.max(0, Math.min(5, Number(n) || 0));
+  let html = "";
+  for (let i = 1; i <= 5; i++) html += i <= count ? filled : empty;
+  return html;
+}
+
+function renderOpiniones() {
+  const section = document.getElementById("opiniones");
+  const list = document.getElementById("opiniones-lista");
+  const note = document.getElementById("opiniones-note");
+  if (!section || !list) return;
+  const items = typeof OPINIONES !== "undefined" && Array.isArray(OPINIONES) ? OPINIONES : [];
+  if (!items.length) {
+    section.hidden = true;
+    return;
+  }
+  const esMaqueta = typeof OPINIONES_DE_EJEMPLO !== "undefined" && OPINIONES_DE_EJEMPLO === true;
+  if (note) {
+    note.hidden = !esMaqueta;
+  }
+  if (esMaqueta) {
+    section.setAttribute("data-opiniones-ejemplo", "true");
+  }
+  list.innerHTML = "";
+  items.forEach((op) => {
+    const art = document.createElement("article");
+    art.className = "opinion-card";
+    if (esMaqueta) art.setAttribute("data-ejemplo", "true");
+    const stars = document.createElement("div");
+    stars.className = "opinion-stars";
+    const n = Math.max(0, Math.min(5, Number(op.estrellas) || 0));
+    stars.setAttribute("aria-label", n === 1 ? "1 estrella" : `${n} estrellas`);
+    stars.innerHTML = starIcons(n);
+    const texto = document.createElement("p");
+    texto.className = "opinion-text";
+    texto.textContent = op.texto || "";
+    const meta = document.createElement("p");
+    meta.className = "opinion-meta";
+    const nombre = op.nombre || "";
+    const ciudad = op.ciudad || "";
+    meta.textContent = [nombre, ciudad].filter(Boolean).join(", ");
+    art.append(stars, texto, meta);
+    list.appendChild(art);
+  });
+}
+
 function bindLanding() {
+  renderOpiniones();
   document.querySelectorAll('a[href="#formulario"]').forEach((a) => {
     a.addEventListener("click", goToFormulario);
   });
