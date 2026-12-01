@@ -11,5 +11,9 @@
     "puppeteer-core": "25.19.0",
     "resend": "^4.8.0",
     "stripe": "^17.7.0"
+  },
+  "scripts": {
+    "decode-ejemplos": "node scripts/decode-ejemplos.mjs",
+    "postinstall": "node scripts/decode-ejemplos.mjs"
   }
 }
