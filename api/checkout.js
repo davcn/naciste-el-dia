@@ -1,5 +1,14 @@
 const Stripe = require("stripe");
-const { uniqueStyles, styleCents, sizeUpsellCents, priceCents, describeOrder, SIZES, SIZE_MM } = require("../lib/pricing");
+const {
+  uniqueStyles,
+  uniqueSizes,
+  extraSizes,
+  styleCents,
+  priceCents,
+  describeOrder,
+  SIZE_MM,
+  SIZE_UPSELL_CENTS
+} = require("../lib/pricing");
 const { appOrigin, requireTestStripeKey } = require("../lib/config");
 
 function bad(res, status, message) {
@@ -20,17 +29,18 @@ module.exports = async function handler(req, res) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return bad(res, 400, "Fecha no válida.");
   const styles = uniqueStyles(body.styles);
   if (!styles.length) return bad(res, 400, "Elige al menos un estilo.");
-  const size = SIZES.includes(body.size) ? body.size : "";
-  if (!size) return bad(res, 400, "Elige un tamaño.");
+  const sizes = uniqueSizes(body.sizes != null ? body.sizes : body.size);
+  if (!sizes.length) return bad(res, 400, "Elige al menos un tamaño.");
   const city = body.city || {};
   const lat = Number(city.lat);
   const lon = Number(city.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
     return bad(res, 400, "Elige una ciudad de la lista.");
   }
+  // El precio lo calcula el servidor. Nunca se usa amount/price del cliente.
   const stylesCost = styleCents(styles);
-  const sizeCost = sizeUpsellCents(size);
-  const cents = priceCents(styles, size);
+  const extras = extraSizes(sizes);
+  const cents = priceCents(styles, sizes);
   const name = String(body.name || "").slice(0, 40);
   const cityName = String(city.name || city.display || "").slice(0, 80);
   const display = String(city.display || city.name || "").slice(0, 80);
@@ -53,23 +63,21 @@ module.exports = async function handler(req, res) {
             unit_amount: stylesCost,
             product_data: {
               name: "Lámina tipográfica en PDF — El día que naciste",
-              description: describeOrder(styles, size)
+              description: describeOrder(styles, sizes)
             }
           }
         },
-        ...(sizeCost
-          ? [{
-              quantity: 1,
-              price_data: {
-                currency: "eur",
-                unit_amount: sizeCost,
-                product_data: {
-                  name: `Tamaño ${SIZE_MM[size].label}`,
-                  description: "Upsell de formato. El 40 × 50 cm va incluido."
-                }
-              }
-            }]
-          : [])
+        ...extras.map((size) => ({
+          quantity: 1,
+          price_data: {
+            currency: "eur",
+            unit_amount: SIZE_UPSELL_CENTS,
+            product_data: {
+              name: `Lámina extra ${SIZE_MM[size].label}`,
+              description: "Una lámina más en este formato. El primer tamaño de la lista va incluido."
+            }
+          }
+        }))
       ],
       metadata: {
         date,
@@ -80,7 +88,8 @@ module.exports = async function handler(req, res) {
         lon: String(lon),
         tz,
         styles: styles.join(","),
-        size,
+        sizes: sizes.join(","),
+        size: sizes[0],
         product: "pdf-digital",
         amount_cents: String(cents)
       }
