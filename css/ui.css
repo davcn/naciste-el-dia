@@ -437,19 +437,22 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   min-width: 0;
 }
 .site-nav-brand {
-  font-family: "Cormorant Garamond", "Playfair Display", serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.12rem;
-  letter-spacing: -0.01em;
-  line-height: 1;
   margin: 0;
   min-width: 0;
-  white-space: nowrap;
+  line-height: 0;
+  flex: 0 1 auto;
 }
 .site-nav-brand a {
-  color: var(--ui-ink);
+  display: flex;
+  align-items: center;
   text-decoration: none;
+  color: inherit;
+}
+.site-nav-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: min(100%, 220px);
 }
 .site-nav-actions {
   flex: 0 0 auto;
@@ -472,7 +475,7 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
 }
 .btn-nav-crear:hover { opacity: 0.92; }
 @media (max-width: 380px) {
-  .site-nav-brand { font-size: 1rem; }
+  .site-nav-logo { height: 36px; }
   .btn-nav-crear { padding: 7px 12px; font-size: 0.76rem; }
 }
 
