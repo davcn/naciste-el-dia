@@ -451,25 +451,29 @@ html.print-mode.size-50x70 { @page { size: 500mm 700mm; margin: 0; } }
   color: var(--ui-ink);
   text-decoration: none;
 }
-.site-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  min-width: 0;
+.site-nav-actions {
+  flex: 0 0 auto;
 }
-.site-nav-links a {
-  color: var(--ui-ink);
+.btn-nav-crear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #8a1f2b;
+  color: #fff;
   text-decoration: none;
-  font: 550 0.78rem/1 "Outfit", sans-serif;
+  font: 600 0.8rem/1 "Outfit", sans-serif;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  opacity: 0.82;
+  cursor: pointer;
 }
-.site-nav-links a:hover { opacity: 1; }
+.btn-nav-crear:hover { opacity: 0.92; }
 @media (max-width: 380px) {
   .site-nav-brand { font-size: 1rem; }
-  .site-nav-links { gap: 0.55rem; }
-  .site-nav-links a { font-size: 0.72rem; }
+  .btn-nav-crear { padding: 7px 12px; font-size: 0.76rem; }
 }
 
 #como-funciona, #ejemplos, #formulario, #inicio, #opiniones, #estas-fiestas {
