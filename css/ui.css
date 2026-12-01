@@ -98,6 +98,58 @@ label.field input:focus {
   outline: 2px solid #c4a15a;
   outline-offset: 1px;
 }
+.date-field { min-width: 0; max-width: 100%; }
+.date-field-lab {
+  display: block;
+}
+.date-parts {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.date-part {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+  font-weight: 600;
+}
+.date-part-month { flex: 1.55 1 0; }
+.date-part select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font: 500 0.92rem/1.2 "Outfit", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  padding: 10px 22px 10px 8px;
+  background: #fbfaf7 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23161410' d='M1.2 1.2 6 6l4.8-4.8' stroke='%23161410' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 8px center;
+  background-size: 10px 7px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: block;
+  text-align: left;
+}
+.date-part select:focus {
+  outline: 2px solid #c4a15a;
+  outline-offset: 1px;
+}
+
 .city-wrap { position: relative; }
 .city-suggest {
   position: absolute;
