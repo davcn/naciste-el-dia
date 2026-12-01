@@ -3,11 +3,11 @@
   "functions": {
     "api/webhook.js": {
       "memory": 1024,
-      "maxDuration": 60
+      "maxDuration": 300
     },
     "api/order.js": {
       "memory": 1024,
-      "maxDuration": 60
+      "maxDuration": 300
     }
   }
 }
