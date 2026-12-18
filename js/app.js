@@ -1,4 +1,986 @@
-[... earlier output omitted: 983 lines, 36695 characters dropped from the start ...]
+const DATA = {
+  salaries: [], los40: [], music_historic: [], population: [], entertainment: [],
+  buying_power: [], tv_shows: [],
+  cesta: null, news: [], birthdays: [], milestones: {}, world_population: []
+};
+
+const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const weekdays = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const SIZE_CM = {
+  "40x50": { w: 40, h: 50, label: "40 × 50 cm" },
+  "13x18": { w: 13, h: 18, label: "13 × 18 cm" },
+  "30x40": { w: 30, h: 40, label: "30 × 40 cm" },
+  "50x70": { w: 50, h: 70, label: "50 × 70 cm" }
+};
+const LONG_MONTHS = new Set(["septiembre", "noviembre", "diciembre"]);
+
+const ALL_STYLES = ["lamina", "editorial", "noche", "retro"];
+const STYLE_NAMES = { lamina: "Lámina", editorial: "Editorial", noche: "Noche", retro: "Retro" };
+const ALL_SIZES = ["40x50", "13x18", "30x40", "50x70"];
+const PRICE = { base: 999, extra: 100, pack4: 1199, sizeExtra: 100, baseSize: "40x50" };
+
+const state = {
+  style: "lamina",
+  size: "40x50",
+  sizes: ["40x50"],
+  city: { name: "Elche", display: "Elche", lat: 38.26218, lon: -0.70107, timezone: "Europe/Madrid", admin: "Comunidad Valenciana", country: "España" },
+  busy: false
+};
+
+/* ——— Recursos bajo demanda ——— */
+
+const LIBS = {
+  html2canvas: "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+  jspdf: "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"
+};
+const scriptPromises = new Map();
+
+function loadScriptOnce(src) {
+  if (!scriptPromises.has(src)) {
+    scriptPromises.set(src, new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = src;
+      el.async = true;
+      el.onload = () => resolve();
+      el.onerror = () => {
+        scriptPromises.delete(src);
+        el.remove();
+        reject(new Error(`No se ha podido cargar ${src}`));
+      };
+      document.head.appendChild(el);
+    }));
+  }
+  return scriptPromises.get(src);
+}
+
+/* Fuentes de cada estilo de lámina: se piden solo al necesitar ese estilo.
+   `faces` son las variantes que usa poster.css, para esperarlas antes de capturar o imprimir. */
+const STYLE_FONTS = {
+  lamina: {
+    css: "family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Outfit:wght@400;500",
+    faces: ['500 20px "Cormorant Garamond"', 'italic 400 20px "Cormorant Garamond"', 'italic 500 20px "Cormorant Garamond"', '400 20px "Outfit"', '500 20px "Outfit"']
+  },
+  editorial: {
+    css: "family=Inter:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:wght@400;700",
+    faces: ['500 20px "Inter"', '600 20px "Inter"', '400 20px "Newsreader"', '500 20px "Newsreader"', 'italic 400 20px "Newsreader"', '400 20px "Playfair Display"', '700 20px "Playfair Display"']
+  },
+  noche: {
+    css: "family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Josefin+Sans:wght@400",
+    faces: ['500 20px "Cormorant Garamond"', 'italic 400 20px "Cormorant Garamond"', 'italic 500 20px "Cormorant Garamond"', '400 20px "Josefin Sans"']
+  },
+  retro: {
+    css: "family=Archivo:wght@500;600;700&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400",
+    faces: ['500 20px "Archivo"', '400 20px "Bebas Neue"', '700 20px "Bebas Neue"', '400 20px "IBM Plex Mono"']
+  }
+};
+const FONT_SAMPLE = "Aáéíóúñ «0123456789» ° × · €";
+const fontPromises = new Map();
+
+function loadStyleFonts(style) {
+  const spec = STYLE_FONTS[style];
+  if (!spec) return Promise.resolve();
+  if (!fontPromises.has(style)) {
+    fontPromises.set(style, new Promise((resolve) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = `https://fonts.googleapis.com/css2?${spec.css}&display=swap`;
+      link.onload = () => {
+        Promise.all(spec.faces.map((f) => document.fonts.load(f, FONT_SAMPLE).catch(() => []))).then(() => resolve());
+      };
+      // Sin fuentes la lámina sale con las de reserva; se podrá reintentar.
+      link.onerror = () => { fontPromises.delete(style); link.remove(); resolve(); };
+      document.head.appendChild(link);
+    }));
+  }
+  return fontPromises.get(style);
+}
+
+async function posterFontsReady() {
+  await loadStyleFonts(state.style);
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+}
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function parseLocalDate(dateStr) {
+  if (!dateStr) return new Date(NaN);
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function isWarPeriod(dateStr) {
+  const date = parseLocalDate(dateStr);
+  return date >= parseLocalDate("1936-07-18") && date <= parseLocalDate("1939-04-01");
+}
+
+function findByDate(arr, dateStr) {
+  const date = parseLocalDate(dateStr);
+  return (arr || []).find((item) => {
+    const start = parseLocalDate(item.start);
+    const end = item.end ? parseLocalDate(item.end) : new Date();
+    return date >= start && date <= end;
+  });
+}
+
+function findByYear(arr, year) {
+  let found = (arr || []).find((item) => item.year === year);
+  if (!found) {
+    const earlier = (arr || []).filter((item) => item.year < year);
+    found = earlier.length ? earlier[earlier.length - 1] : null;
+  }
+  return found;
+}
+
+function normalizeText(s) {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+/* Religious filter: no santoral, pope, signs, or song titles like «Papa Don't Preach».
+   Does not match «papel» / «La Casa de Papel». */
+function isReligiousText(s) {
+  const t = normalizeText(s);
+  if (!t) return false;
+  const banned = [
+    "santoral", "virgen", "jesus", "cristo", "iglesia", "misa", "evangelio",
+    "gospel", "hallelujah", "aleluya", "horoscopo", "zodiac", "zodíaco",
+    "sagitario", "capricornio", "acuario", "piscis", "aries", "tauro",
+    "geminis", "escorpio", "libra", "signo del", "el papa",
+    "juan pablo", "benedicto xvi", "francisco de asis",
+    "biblia", "ave maria", "ave maría", "jesucristo", "dios mio", "dios mío"
+  ];
+  if (banned.some((w) => t.includes(w))) return true;
+  if (/\bpapa\b/.test(t) || /\bpope\b/.test(t) || /\bpapas\b/.test(t)) return true;
+  if (/\bsanto\b/.test(t) || /\bsanta\b/.test(t) || /\bsan [a-z]/.test(t)) return true;
+  if (t.includes("don't preach") || t.includes("dont preach")) return true;
+  return false;
+}
+
+let dataPromise = null;
+function loadData() {
+  if (!dataPromise) dataPromise = fetchData();
+  return dataPromise;
+}
+
+async function fetchData() {
+  const files = {
+    salaries: "salaries",
+    los40: "los40",
+    music_historic: "music_historic",
+    population: "population",
+    entertainment: "entertainment",
+    buying_power: "buying_power",
+    tv_shows: "tv_shows",
+    cesta: "cesta",
+    news: "news",
+    birthdays: "birthdays",
+    milestones: "milestones",
+    cancion_pelicula: "cancion-pelicula-por-anio"
+  };
+  await Promise.all(Object.entries(files).map(async ([key, file]) => {
+    try {
+      const response = await fetch(`data/${file}.json`);
+      const json = await response.json();
+      if (json.salaries) DATA.salaries = json.salaries;
+      else if (json.number_ones) DATA.los40 = json.number_ones;
+      else if (json.songs) DATA.music_historic = json.songs;
+      else if (json.population) {
+        DATA.population = json.population;
+        DATA.world_population = json.world || [];
+      }
+      else if (json.eras) DATA.entertainment = json.eras;
+      else if (json.comparisons) DATA.buying_power = json.comparisons;
+      else if (json.shows_by_era) DATA.tv_shows = json.shows_by_era;
+      else if (json.items && (json.items.cafe || json.items.sello)) DATA.cesta = json;
+      else if (json.events) DATA.news = json.events;
+      else if (json.people) DATA.birthdays = json.people;
+      else if (json.items && !json.items.cafe) DATA.milestones = json.items;
+      else if (json.years) DATA.yearHits = json.years;
+    } catch (e) {
+      console.warn(`Could not load ${file}.json`, e);
+    }
+  }));
+}
+
+function getMusic(year, month) {
+  const los40 = DATA.los40 || [];
+  const candidates = [];
+  const exact = los40.filter((s) => s.year === year && s.month === month);
+  const earlier = los40.filter((s) => s.year === year && s.month <= month);
+  const sameYear = los40.filter((s) => s.year === year);
+  candidates.push(...exact, ...earlier.slice().reverse(), ...sameYear);
+  const historic = DATA.music_historic || [];
+  const histFound = historic.filter((s) => s.year === year)
+    .concat(historic.filter((s) => s.year && s.year <= year).slice(-3))
+    .concat(historic.filter((s) => s.start != null && year >= s.start && year <= s.end));
+  for (const found of candidates) {
+    if (!found) continue;
+    if (isReligiousText(found.artist) || isReligiousText(found.song)) continue;
+    const label = found.month != null ? "Sonaba" : "Sonaba";
+    return { artist: found.artist, song: found.song, label };
+  }
+  for (const hist of histFound) {
+    if (isReligiousText(hist.artist) || isReligiousText(hist.song)) continue;
+    return { artist: hist.artist, song: hist.song, label: "Sonaba en la radio" };
+  }
+  return null;
+}
+
+
+function yearHitText(item) {
+  if (!item) return "";
+  return [item.titulo, item.artista].filter(Boolean).join(" ");
+}
+
+function firstCleanYearHit(node) {
+  if (!node) return null;
+  const list = [node, ...(node.alternativas || [])];
+  for (const item of list) {
+    if (!item || !item.titulo) continue;
+    if (isReligiousText(yearHitText(item))) continue;
+    return item;
+  }
+  return null;
+}
+
+function getYearHits(year) {
+  const rec = (DATA.yearHits || {})[String(year)] || {};
+  return {
+    song: firstCleanYearHit(rec.cancion),
+    film: firstCleanYearHit(rec.pelicula)
+  };
+}
+
+function getEntertainment(year) {
+  const tv = (DATA.tv_shows || []).find((e) => year >= e.start && year <= e.end);
+  if (tv) {
+    const value = tv.primary || (tv.shows && tv.shows[0]);
+    if (value && !isReligiousText(value)) {
+      return { value, label: "En la tele", kind: "tv" };
+    }
+  }
+  const eras = DATA.entertainment || [];
+  const found = eras.find((e) => year >= e.start && year <= e.end);
+  if (!found) return null;
+  const value = found.primary || (found.items && found.items[0]);
+  if (!value || isReligiousText(value)) return null;
+  const label = found.label || "En la tele";
+  const isCine = /\bcine\b/i.test(label) && !/radio/i.test(label);
+  return {
+    value,
+    label,
+    kind: isCine ? "cine" : "tv"
+  };
+}
+
+function formatPts(n, suffix) {
+  const num = Number(n);
+  const exact = Math.abs(num - Math.round(num)) < 1e-9;
+  const opts = exact
+    ? { maximumFractionDigits: 0 }
+    : { minimumFractionDigits: 1, maximumFractionDigits: 2 };
+  const unit = (exact && Math.round(num) === 1) ? "pta" : "pts";
+  const extra = suffix ? `/${suffix}` : "";
+  return `${num.toLocaleString("es-ES", opts)} ${unit}${extra}`;
+}
+
+function formatEur(n) {
+  return `${Number(n).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} €`;
+}
+
+function getCesta(year) {
+  const bag = DATA.cesta;
+  if (!bag || !bag.items) return [];
+  const out = [];
+  for (const key of ["sello", "super", "pan", "cafe", "cine"]) {
+    const item = bag.items[key];
+    if (!item || !item.years) continue;
+    const rec = item.years[String(year)];
+    if (!rec) continue;
+    let text = null;
+    if (rec.pts != null) text = formatPts(rec.pts);
+    else if (rec.eur != null) text = formatEur(rec.eur);
+    if (!text) continue;
+    if (item.unit) text += item.unit;
+    if (rec.approx) text += " aprox.";
+    out.push({
+      key,
+      label: rec.label || item.label,
+      text
+    });
+  }
+  return out;
+}
+
+function dayOfYear(date) {
+  const start = new Date(date.getFullYear(), 0, 1);
+  return Math.floor((date - start) / 86400000) + 1;
+}
+
+function meteorologicalSeason(monthIndex) {
+  if (monthIndex === 11 || monthIndex <= 1) return "invierno";
+  if (monthIndex <= 4) return "primavera";
+  if (monthIndex <= 7) return "verano";
+  return "otoño";
+}
+
+function formatSpainPop(millions) {
+  const n = Number(millions);
+  return `${n.toLocaleString("es-ES", { minimumFractionDigits: n < 10 ? 1 : 1, maximumFractionDigits: 1 })} millones`;
+}
+
+function formatWorldPop(people) {
+  const n = Number(people);
+  if (n >= 1e9) {
+    const mil = n / 1e9;
+    return `${mil.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} mil millones`;
+  }
+  return `${(n / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 0 })} millones`;
+}
+
+function getSpainPopulation(year) {
+  const rec = (DATA.population || []).find((p) => p.year === year);
+  if (!rec || rec.millions == null) return null;
+  return { text: formatSpainPop(rec.millions), year };
+}
+
+function getWorldPopulation(year) {
+  if (year < 1950) return null;
+  const rec = (DATA.world_population || []).find((p) => p.year === year);
+  if (!rec || rec.people == null) return null;
+  return { text: formatWorldPop(rec.people), year };
+}
+
+function getSalary(year) {
+  const arr = DATA.salaries || [];
+  const exact = arr.find((s) => s.year === year);
+  const rec = exact || findByYear(arr, year);
+  if (!rec) return null;
+  let text = null;
+  if (rec.eur_monthly != null) text = `${Number(rec.eur_monthly).toLocaleString("es-ES")} €/mes`;
+  else if (rec.pts_monthly != null) text = formatPts(rec.pts_monthly, "mes");
+  else if (rec.eur_annual != null) text = `${Number(rec.eur_annual).toLocaleString("es-ES")} €/año`;
+  if (!text) return null;
+  const bits = [];
+  if (rec.year !== year) bits.push(`dato de ${rec.year}`);
+  if (rec.estimated || rec.year !== year) bits.push("aprox.");
+  return { text, sub: bits.join(", "), year: rec.year };
+}
+
+function getNews(dateStr) {
+  const date = parseLocalDate(dateStr);
+  const year = date.getFullYear();
+  const events = (DATA.news || []).filter((e) => {
+    if (!e.date || !e.text || isReligiousText(e.text)) return false;
+    const d = parseLocalDate(e.date);
+    return d.getFullYear() === year && d <= date;
+  });
+  if (!events.length) return null;
+  events.sort((a, b) => parseLocalDate(b.date) - parseLocalDate(a.date));
+  const ev = events[0];
+  const evDate = parseLocalDate(ev.date);
+  const days = Math.round((date - evDate) / 86400000);
+  let when = "Ese año";
+  if (days <= 7) when = "Esa semana";
+  else if (evDate.getMonth() === date.getMonth()) when = "Ese mes";
+  return { when, text: ev.text };
+}
+
+function getBornOn(month, day) {
+  const people = (DATA.birthdays || []).filter((p) => p.month === month && p.day === day && !isReligiousText(p.name));
+  if (!people.length) return null;
+  const names = [...new Set(people.map((p) => p.name))];
+  return names.slice(0, 3).join(" · ");
+}
+
+function getOlderThan(birthDate) {
+  const birthYear = parseLocalDate(birthDate).getFullYear();
+  const items = DATA.milestones || {};
+  const years = Object.keys(items).map(Number).sort((a, b) => a - b);
+  for (const y of years) {
+    if (y > birthYear && items[y] && !isReligiousText(items[y])) return items[y];
+  }
+  return null;
+}
+
+function getBuyingPower(year, style) {
+  if (style !== "noche") return null;
+  const bp = (DATA.buying_power || []).find((b) => year >= b.start && year <= b.end);
+  if (!bp) return null;
+  const bits = [bp.with_1_eur, bp.with_100_eur, bp.with_1000_eur].filter(Boolean);
+  if (!bits.length) return null;
+  const short = bits.map((s) => s.replace(/^Un /i, "").replace(/^Una /i, ""));
+  return short.join(" · ");
+}
+
+function decadeBadge(year) {
+  if (year >= 1980 && year <= 1989) return "Edición 80s · Movida";
+  if (year >= 2020) return "Edición 2020s";
+  if (year >= 2000) return `Edición ${year.toString().slice(0, 3)}0s`;
+  if (year >= 1920) return `Edición ${year.toString().slice(2, 3)}0s`;
+  return "Edición especial";
+}
+
+function weatherBlurb({ tmax, tmin, precip, sunshineHours }) {
+  const dry = precip < 0.2;
+  const wet = precip >= 5;
+  const chilly = tmin <= 7 && tmax <= 18;
+  const hot = tmax >= 28;
+  const sunny = sunshineHours != null ? sunshineHours >= 7 : false;
+  if (wet) return "Lluvioso";
+  if (!dry && precip > 0.2) {
+    if (chilly) return "Fresco, con algo de lluvia";
+    return "Algo de lluvia";
+  }
+  if (sunny && chilly) return "Fresco y soleado";
+  if (sunny && hot) return "Caluroso y soleado";
+  if (sunny) return "Soleado";
+  if (dry && chilly) return "Fresco y seco";
+  if (dry && hot) return "Caluroso";
+  if (dry) return "Seco";
+  return "Variable";
+}
+
+function buildIntro({ weather, moon, music, tmin }) {
+  const bits = [];
+  if (weather) {
+    if (weather.blurb === "Fresco y soleado" && tmin <= 7) {
+      bits.push("Amaneció frío y el día fue seco y soleado.");
+    } else if (weather.blurb === "Soleado" || (weather.sunshineHours || 0) >= 7 && weather.precip < 0.2) {
+      bits.push("El día fue seco y soleado.");
+    } else if ((weather.precip || 0) >= 5) {
+      bits.push("Fue un día de lluvia.");
+    } else if (weather.blurb) {
+      bits.push(`El día fue ${weather.blurb.toLowerCase()}.`);
+    }
+  }
+  if (moon) bits.push(`En el cielo, una luna ${moon.phase.toLowerCase()}.`);
+  if (music) bits.push(`Sonaba ${music.artist}.`);
+  return bits.join(" ");
+}
+
+function setHidden(el, hide) {
+  if (!el) return;
+  el.hidden = !!hide;
+}
+
+function fillAll(selector, text) {
+  document.querySelectorAll(selector).forEach((el) => {
+    el.textContent = text == null ? "" : text;
+  });
+}
+
+async function geocode(name) {
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=6&language=es&format=json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("geocode");
+  const json = await res.json();
+  return json.results || [];
+}
+
+function formatPlace(r) {
+  const bits = [r.name];
+  if (r.admin1 && r.admin1 !== r.name) bits.push(r.admin1);
+  if (r.country) bits.push(r.country);
+  return bits.join(", ");
+}
+
+const weatherCache = new Map();
+async function getWeather(dateStr, city) {
+  const key = `${dateStr}|${city.lat}|${city.lon}`;
+  if (weatherCache.has(key)) return weatherCache.get(key);
+  let weather = null;
+  try {
+    weather = await fetchWeather(dateStr, city);
+  } catch (e) {
+    weather = null;
+  }
+  if (weather) weatherCache.set(key, weather);
+  return weather;
+}
+
+async function fetchWeather(dateStr, city) {
+  const date = parseLocalDate(dateStr);
+  if (date < parseLocalDate("1940-01-01")) return null;
+  const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${city.lat}&longitude=${city.lon}`
+    + `&start_date=${dateStr}&end_date=${dateStr}`
+    + `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration,weather_code`
+    + `&timezone=${encodeURIComponent(city.timezone)}`;
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const json = await res.json();
+  const d = json.daily;
+  if (!d || !d.temperature_2m_max || d.temperature_2m_max[0] == null) return null;
+  const tmax = d.temperature_2m_max[0];
+  const tmin = d.temperature_2m_min[0];
+  const precip = d.precipitation_sum ? d.precipitation_sum[0] : 0;
+  const sunSec = d.sunshine_duration ? d.sunshine_duration[0] : null;
+  const sunshineHours = sunSec != null ? sunSec / 3600 : null;
+  const blurb = weatherBlurb({ tmax, tmin, precip, sunshineHours });
+  return { tmax, tmin, precip, sunshineHours, blurb };
+}
+
+/* Rejilla de 12 columnas. Cada fila lleva 1, 2, 3 o 4 casillas que se reparten el ancho,
+   así que nunca queda un hueco aunque falte algún dato. */
+function layoutGrid() {
+  const style = state.style;
+  const grid = document.getElementById("grid");
+  const byId = (id) => document.getElementById(id);
+  const visible = (el) => el && !el.hidden && getComputedStyle(el).display !== "none";
+
+  [...grid.children].forEach((el) => {
+    el.style.gridRow = "";
+    el.style.gridColumn = "";
+    el.classList.remove("is-wide");
+    delete el.dataset.tone;
+  });
+
+  // Casillas de relleno: se esconden todas y se destapan solo las necesarias.
+  const spare = [
+    "tilePopES", "tilePopWorld", "tileSalary", "tileWeatherDetail",
+    "tileWeekday", "tileDayNum", "tileSeason"
+  ].map(byId).filter((el) => el.dataset.ready === "1");
+  spare.forEach((el) => setHidden(el, true));
+
+  const rows = [];
+  const place = (el, row, col, cols, rowSpan = 1) => {
+    el.style.gridRow = `${row} / span ${rowSpan}`;
+    el.style.gridColumn = `${col} / span ${cols}`;
+  };
+  const placeRow = (els, row, col = 1, width = 12) => {
+    const span = width / els.length;
+    els.forEach((el, i) => place(el, row, col + i * span, span));
+  };
+
+  const pool = [
+    ...(style === "retro" ? [] : ["tileMoon", "tileWeather", "tileMusic", "tileTv", "tileCine"]),
+    "tileYearSong", "tileYearFilm", "tileBorn", "tileOlder", "tileWar"
+  ].map(byId).filter(visible);
+  const take = (n) => {
+    while (pool.length < n && spare.length) {
+      const el = spare.shift();
+      setHidden(el, false);
+      pool.push(el);
+    }
+    return pool.splice(0, n);
+  };
+
+  const sky = byId("skyBox");
+  const news = byId("tileNews");
+  const buying = byId("tileBuying");
+  const cesta = byId("cesta");
+  const full = "minmax(0, 1fr)";
+  const band = "minmax(0, 0.72fr)";
+
+  if (style === "retro") {
+    placeRow([grid.querySelector(".daybox"), grid.querySelector(".moybox")], rows.push(full));
+    let row = rows.push(full);
+    const namebox = grid.querySelector(".namebox");
+    // Sin dato del tiempo (antes de 1940), otra casilla ocupa su sitio.
+    const side = [byId("tileMoon"), visible(byId("tileWeather")) ? byId("tileWeather") : take(1)[0]].filter(Boolean);
+    place(namebox, row, 1, 6);
+    placeRow(side, row, 7, 6);
+    const music = byId("tileMusic");
+    if (visible(music)) place(music, rows.push(band), 1, 12);
+    row = rows.push(full);
+    rows.push(full);
+    place(sky, row, 7, 6, 2);
+    const screen = [byId("tileTv"), byId("tileCine")].filter(visible);
+    placeRow(screen.length ? screen : take(2), row, 1, 6);
+    placeRow(visible(news) ? [news] : take(2), row + 1, 1, 6);
+    const last = take(4);
+    if (last.length) placeRow(last, rows.push(full));
+    grid.querySelectorAll(".tile").forEach((el) => {
+      if (["tileMoon", "tileWeather", "tileMusic", "tileTv", "tileCine", "tileNews"].includes(el.id)) return;
+      if (el.closest(".cesta") || !el.id) return;
+      const col = parseInt(el.style.gridColumn, 10);
+      el.dataset.tone = String(Math.floor((col - 1) / 3) % 4);
+    });
+  } else {
+    if (style === "noche") {
+      placeRow(take(4), rows.push(full));
+    } else {
+      const row = rows.push(full);
+      rows.push(full);
+      const left = style === "editorial";
+      place(sky, row, left ? 1 : 7, 6, 2);
+      placeRow(take(2), row, left ? 7 : 1, 6);
+      placeRow(take(2), row + 1, left ? 7 : 1, 6);
+    }
+    const bands = [news, buying].filter(visible);
+    const second = take(4);
+    if (second.length) {
+      placeRow(second, rows.push(second.length === 1 ? band : full));
+      if (second.length === 1) second[0].classList.add("is-wide");
+    }
+    if (bands.length) {
+      placeRow(bands, rows.push(bands.length === 1 ? band : full));
+      if (bands.length === 1 && bands[0] === news) news.classList.add("is-wide");
+    }
+  }
+  if (visible(cesta)) place(cesta, rows.push(full), 1, 12);
+  grid.style.setProperty("--row-tpl", rows.join(" "));
+}
+
+function isPosterLockedSize() {
+  const root = document.documentElement;
+  return root.classList.contains("print-mode") || root.classList.contains("capturing-poster");
+}
+
+function unscalePosterForCapture() {
+  const poster = document.getElementById("poster");
+  const scaleBox = document.getElementById("posterScale");
+  if (!poster) return;
+  poster.style.transform = "none";
+  if (scaleBox) {
+    scaleBox.style.width = `${poster.offsetWidth}px`;
+    scaleBox.style.height = `${poster.offsetHeight}px`;
+  }
+}
+
+function unscaleClonedPoster(doc) {
+  const poster = doc.getElementById("poster");
+  const scaleBox = doc.getElementById("posterScale");
+  if (!poster) return;
+  // La copia que se captura va nítida: sin el velo de «cargando» ni transiciones.
+  poster.classList.remove("loading");
+  poster.style.transition = "none";
+  poster.style.opacity = "1";
+  poster.style.transform = "none";
+  if (scaleBox) {
+    scaleBox.style.width = `${poster.offsetWidth}px`;
+    scaleBox.style.height = `${poster.offsetHeight}px`;
+  }
+}
+
+function scalePosterToStage() {
+  if (isPosterLockedSize()) {
+    unscalePosterForCapture();
+    return;
+  }
+  const stage = document.querySelector(".poster-stage");
+  const scaleBox = document.getElementById("posterScale");
+  const poster = document.getElementById("poster");
+  const w = poster.offsetWidth;
+  const h = poster.offsetHeight;
+  const pad = getComputedStyle(stage);
+  const avail = Math.max(240, stage.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight));
+  const s = Math.min(1, avail / w);
+  scaleBox.style.width = `${w * s}px`;
+  scaleBox.style.height = `${h * s}px`;
+  poster.style.transformOrigin = "top left";
+  poster.style.transform = s === 1 ? "" : `scale(${s})`;
+}
+
+function nightInstant(dateStr, city) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return Astro.zonedTimeToUtc(y, m, d, 22, 0, city.timezone || "Europe/Madrid");
+}
+
+let posterRun = 0;
+async function generatePoster() {
+  const run = ++posterRun;
+  const err = document.getElementById("formError");
+  err.textContent = "";
+  await loadData();
+  if (run !== posterRun) return;
+
+  const dateInput = document.getElementById("birthdate").value;
+  if (!dateInput) {
+    err.textContent = "Elige una fecha.";
+    return;
+  }
+  const date = parseLocalDate(dateInput);
+  if (Number.isNaN(date.getTime())) {
+    err.textContent = "La fecha no es válida.";
+    return;
+  }
+  if (!state.city || state.city.lat == null) {
+    err.textContent = "Elige una ciudad de la lista.";
+    return;
+  }
+
+  const day = date.getDate();
+  const month = date.getMonth();
+  const year = date.getFullYear();
+  const rawName = (document.getElementById("personName").value || "").trim();
+  const cityName = state.city.display || state.city.name;
+  const moy = months[month];
+  const weekday = weekdays[date.getDay()];
+  const size = SIZE_CM[state.size];
+  const fonts = posterFontsReady();
+
+  // El tiempo se pide antes de tocar la lámina: si entretanto cambian los datos, esta pasada se descarta.
+  const weather = await getWeather(dateInput, state.city);
+  if (run !== posterRun) return;
+
+  const poster = document.getElementById("poster");
+  poster.classList.remove("style-editorial", "style-lamina", "style-noche", "style-retro");
+  poster.classList.add(`style-${state.style}`);
+  poster.classList.remove("size-40x50", "size-13x18", "size-30x40", "size-50x70");
+  poster.classList.add(`size-${state.size}`);
+
+  fillAll("[data-day]", String(day));
+  fillAll("[data-moy]", moy);
+  fillAll("[data-year]", String(year));
+  fillAll("[data-name]", rawName);
+  document.querySelectorAll("[data-name]").forEach((el) => {
+    const wrap = el.closest("div");
+    if (el.parentElement && el.parentElement.querySelector("label") && !rawName) {
+      el.parentElement.style.display = "none";
+    } else if (el.parentElement && el.parentElement.querySelector("label")) {
+      el.parentElement.style.display = "";
+    }
+  });
+  fillAll("[data-city]", cityName);
+  fillAll("[data-weekday]", weekday);
+  fillAll("[data-size-label]", size.label);
+
+  document.querySelectorAll("[data-moy]").forEach((el) => {
+    el.classList.toggle("long", LONG_MONTHS.has(moy));
+  });
+  document.getElementById("nocheMonthline").classList.toggle("long", LONG_MONTHS.has(moy));
+  document.getElementById("retroMoybox").classList.toggle("long", LONG_MONTHS.has(moy));
+  document.getElementById("retroBadge").textContent = decadeBadge(year);
+
+  const night = nightInstant(dateInput, state.city);
+  const moon = Astro.moonAt(night);
+  document.getElementById("moonPhase").textContent = moon.phase;
+  document.getElementById("moonPercent").textContent = `${moon.percent}%`;
+  document.getElementById("heroMoon").innerHTML = Astro.moonSVG({ id: "moon-hero", fraction: moon.fraction, waxing: moon.waxing, className: "ico" });
+  document.getElementById("tileMoonIcon").innerHTML = Astro.moonSVG({ id: "moon-tile", fraction: moon.fraction, waxing: moon.waxing, className: "ico" });
+  document.getElementById("tileSunIcon").innerHTML = Astro.sunSVG({ className: "ico" });
+  setHidden(document.getElementById("tileMoon"), false);
+
+  const skyMode = "cover";
+  const skyTarget = state.style === "noche"
+    ? document.getElementById("skyNoche")
+    : document.getElementById("skyGrid");
+  Astro.renderSky(skyTarget, {
+    lat: state.city.lat,
+    lon: state.city.lon,
+    date: night,
+    fillMode: skyMode
+  });
+  setHidden(document.getElementById("skyBox"), state.style === "noche");
+
+  const tileWeather = document.getElementById("tileWeather");
+  if (weather) {
+    const tmax = Math.round(weather.tmax);
+    const tmin = Math.round(weather.tmin);
+    document.getElementById("weatherTemp").textContent = `${tmax}° / ${tmin}°`;
+    document.getElementById("weatherBlurb").textContent = weather.blurb;
+    setHidden(tileWeather, false);
+  } else {
+    setHidden(tileWeather, true);
+  }
+
+  const music = getMusic(year, month + 1);
+  const tileMusic = document.getElementById("tileMusic");
+  if (music) {
+    document.getElementById("songArtist").textContent = music.artist;
+    document.getElementById("songTitle").textContent = `«${music.song.replace(/^["«]|["»]$/g, "")}»`;
+    document.getElementById("songLabel").textContent = state.style === "retro" ? "Sonaba en todas partes" : (music.label || "Sonaba");
+    setHidden(tileMusic, false);
+  } else {
+    setHidden(tileMusic, true);
+  }
+
+  const ent = getEntertainment(year);
+  const tileTv = document.getElementById("tileTv");
+  const tileCine = document.getElementById("tileCine");
+  if (ent && ent.kind === "cine") {
+    setHidden(tileTv, true);
+    document.getElementById("cineValue").textContent = ent.value;
+    setHidden(tileCine, false);
+  } else if (ent) {
+    document.getElementById("tvLabel").textContent = ent.label || "En la tele";
+    document.getElementById("tvValue").textContent = ent.value;
+    setHidden(tileTv, false);
+    setHidden(tileCine, true);
+  } else {
+    setHidden(tileTv, true);
+    setHidden(tileCine, true);
+  }
+
+
+  const yearHits = getYearHits(year);
+  const tileYearSong = document.getElementById("tileYearSong");
+  if (yearHits.song) {
+    const song = yearHits.song;
+    document.getElementById("yearSongLabel").textContent = song.aprox ? "Canción del año · aprox." : "Canción del año";
+    document.getElementById("yearSongArtist").textContent = song.artista || song.titulo;
+    const titleEl = document.getElementById("yearSongTitle");
+    if (song.artista && song.titulo) {
+      titleEl.textContent = `«${song.titulo.replace(/^["«]|["»]$/g, "")}»`;
+      titleEl.hidden = false;
+    } else {
+      titleEl.textContent = "";
+      titleEl.hidden = true;
+    }
+    setHidden(tileYearSong, false);
+  } else {
+    setHidden(tileYearSong, true);
+  }
+  const tileYearFilm = document.getElementById("tileYearFilm");
+  if (yearHits.film) {
+    document.getElementById("yearFilmLabel").textContent = yearHits.film.aprox ? "La más taquillera · aprox." : "La más taquillera";
+    document.getElementById("yearFilmTitle").textContent = yearHits.film.titulo;
+    const sub = document.getElementById("yearFilmSub");
+    sub.textContent = "ese año en España";
+    sub.hidden = false;
+    setHidden(tileYearFilm, false);
+  } else {
+    setHidden(tileYearFilm, true);
+  }
+
+  const items = getCesta(year);
+  const cesta = document.getElementById("cesta");
+  const cestaTiles = [...cesta.querySelectorAll(".tile")];
+  cestaTiles.forEach((tile) => setHidden(tile, true));
+  items.forEach((it) => {
+    const tile = cesta.querySelector(`[data-cesta="${it.key}"]`);
+    if (!tile) return;
+    tile.querySelector("label").textContent = it.label;
+    tile.querySelector("b").textContent = it.text;
+    setHidden(tile, false);
+  });
+  cesta.style.setProperty("--n", String(Math.max(items.length, 1)));
+  setHidden(cesta, items.length === 0);
+
+  const news = getNews(dateInput);
+  const tileNews = document.getElementById("tileNews");
+  if (news) {
+    document.getElementById("newsLabel").textContent = `Noticia · ${news.when}`;
+    document.getElementById("newsValue").textContent = news.text;
+    setHidden(tileNews, false);
+  } else setHidden(tileNews, true);
+
+  const born = getBornOn(month + 1, day);
+  const tileBorn = document.getElementById("tileBorn");
+  if (born) {
+    document.getElementById("bornLabel").textContent = `También nacieron un ${day} de ${moy}`;
+    document.getElementById("bornValue").textContent = born;
+    setHidden(tileBorn, false);
+  } else setHidden(tileBorn, true);
+
+  const older = getOlderThan(dateInput);
+  const tileOlder = document.getElementById("tileOlder");
+  if (older) {
+    document.getElementById("olderThan").textContent = older;
+    setHidden(tileOlder, false);
+  } else setHidden(tileOlder, true);
+
+  const buying = getBuyingPower(year, state.style);
+  const tileBuying = document.getElementById("tileBuying");
+  if (buying) {
+    document.getElementById("buyingValue").textContent = buying;
+    setHidden(tileBuying, false);
+  } else setHidden(tileBuying, true);
+
+  setHidden(document.getElementById("tileWar"), !isWarPeriod(dateInput));
+
+  function ready(id, on) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.dataset.ready = on ? "1" : "0";
+    // Hidden for now; layoutGrid reveals the ones needed to fill the grid.
+    setHidden(el, true);
+  }
+
+  const popES = getSpainPopulation(year);
+  if (popES) {
+    document.getElementById("popESValue").textContent = popES.text;
+    ready("tilePopES", true);
+  } else ready("tilePopES", false);
+
+  const popW = getWorldPopulation(year);
+  if (popW) {
+    document.getElementById("popWorldValue").textContent = popW.text;
+    ready("tilePopWorld", true);
+  } else ready("tilePopWorld", false);
+
+  const salary = getSalary(year);
+  if (salary) {
+    document.getElementById("salaryValue").textContent = salary.text;
+    const sub = document.getElementById("salarySub");
+    sub.textContent = salary.sub || "";
+    sub.hidden = !salary.sub;
+    ready("tileSalary", true);
+  } else ready("tileSalary", false);
+
+  document.getElementById("weekdayValue").textContent = weekday;
+  ready("tileWeekday", true);
+
+  const doy = dayOfYear(date);
+  document.getElementById("dayNumValue").textContent = String(doy);
+  ready("tileDayNum", true);
+
+  document.getElementById("seasonValue").textContent = meteorologicalSeason(month);
+  ready("tileSeason", true);
+
+  if (weather) {
+    const bits = [];
+    if (weather.sunshineHours != null) {
+      bits.push(`${weather.sunshineHours.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h de sol`);
+    }
+    if (weather.precip != null) {
+      bits.push(`${Number(weather.precip).toLocaleString("es-ES", { maximumFractionDigits: 1 })} mm`);
+    }
+    if (bits.length) {
+      document.getElementById("weatherDetailValue").textContent = bits.join(" · ");
+      ready("tileWeatherDetail", true);
+    } else ready("tileWeatherDetail", false);
+  } else ready("tileWeatherDetail", false);
+
+  const intro = document.getElementById("intro");
+  const introText = buildIntro({ weather, moon, music, tmin: weather ? weather.tmin : null });
+  intro.textContent = introText;
+  setHidden(intro, !introText || state.style !== "lamina");
+
+  layoutGrid();
+  scalePosterToStage();
+  updatePosterCaption();
+  await fonts;
+  if (run !== posterRun) return;
+  // Segunda pasada, ya con las fuentes del estilo.
+  await nextFrame();
+  layoutGrid();
+  scalePosterToStage();
+  await nextFrame();
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  if (document.documentElement.classList.contains("print-mode")) {
+    document.documentElement.dataset.posterReady = "1";
+  }
+}
+
+function nextFrame() {
+  // El temporizador cubre las pestañas en segundo plano, donde requestAnimationFrame no avanza.
+  return new Promise((resolve) => {
+    const t = setTimeout(resolve, 120);
+    requestAnimationFrame(() => { clearTimeout(t); resolve(); });
+  });
+}
+
+function updatePosterCaption() {
+  const el = document.getElementById("posterCaption");
+  if (!el) return;
+  el.textContent = `${STYLE_NAMES[state.style]} · ${SIZE_CM[state.size].label}`;
+}
+
+function posterBackground() {
+  const map = { editorial: "#ffffff", lamina: "#f4eee3", noche: "#0c0a07", retro: "#f3e6cc" };
+  return map[state.style] || "#ffffff";
+}
+
+
+async function canvasToJpegBlob(canvas, quality) {
+  const blob = await new Promise((resolve) => {
+    if (canvas.toBlob) canvas.toBlob(resolve, "image/jpeg", quality);
+    else resolve(null);
   });
   if (blob) return blob;
   const res = await fetch(canvas.toDataURL("image/jpeg", quality));
@@ -998,3 +1980,4 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1500 });
   else setTimeout(start, 200);
 });
+
