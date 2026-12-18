@@ -1,4 +1,16 @@
 /* El día que naciste · Galería de lámina */
+
+/* Respaldos locales estrechados: mientras llega Instrument Serif, el titular debe ocupar
+   las mismas líneas que con ella; si «en una lámina.» parte, el formulario salta (CLS). */
+@font-face { font-family: "Serif Fallback Georgia"; font-style: normal; font-weight: 400; size-adjust: 76%; src: local("Georgia"), local("Gelasio"), local("Gelasio Regular"); }
+@font-face { font-family: "Serif Fallback Georgia"; font-style: italic; font-weight: 400; size-adjust: 76%; src: local("Georgia Italic"), local("Georgia-Italic"), local("Gelasio Italic"); }
+@font-face { font-family: "Serif Fallback Times"; font-style: normal; font-weight: 400; size-adjust: 86%; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos"); }
+@font-face { font-family: "Serif Fallback Times"; font-style: italic; font-weight: 400; size-adjust: 86%; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic"); }
+@font-face { font-family: "Serif Fallback Noto"; font-style: normal; font-weight: 400; size-adjust: 69%; src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif-Regular"); }
+@font-face { font-family: "Serif Fallback Noto"; font-style: italic; font-weight: 400; size-adjust: 69%; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); }
+@font-face { font-family: "Serif Fallback DejaVu"; font-style: normal; font-weight: 400; size-adjust: 67%; src: local("DejaVu Serif"), local("DejaVuSerif"); }
+@font-face { font-family: "Serif Fallback DejaVu"; font-style: italic; font-weight: 400; size-adjust: 67%; src: local("DejaVu Serif Italic"), local("DejaVuSerif-Italic"); }
+
 :root {
   --bone: #F7F3EC;
   --ink: #1D1A16;
@@ -12,7 +24,7 @@
   --line: rgba(29, 26, 22, .13);
   --line-strong: rgba(29, 26, 22, .5);
   --error: #9B2C1F;
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --serif: "Instrument Serif", "Serif Fallback Georgia", "Serif Fallback Times", "Serif Fallback Noto", "Serif Fallback DejaVu", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.22, .8, .3, 1);
   --gutter: clamp(20px, 5vw, 72px);
