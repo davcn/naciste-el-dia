@@ -9,7 +9,7 @@ const {
   SIZE_MM,
   SIZE_UPSELL_CENTS
 } = require("../lib/pricing");
-const { appOrigin, requireTestStripeKey } = require("../lib/config");
+const { appOrigin, requireStripeKey } = require("../lib/config");
 
 function bad(res, status, message) {
   res.status(status).json({ error: message });
@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") return bad(res, 405, "Método no permitido.");
   let key;
   try {
-    key = requireTestStripeKey();
+    key = requireStripeKey();
   } catch (err) {
     return bad(res, 503, err.message);
   }
@@ -36,6 +36,9 @@ module.exports = async function handler(req, res) {
   const lon = Number(city.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
     return bad(res, 400, "Elige una ciudad de la lista.");
+  }
+  if (body.legalAccepted !== true) {
+    return bad(res, 400, "Para continuar, acepta las condiciones de venta y la política de privacidad.");
   }
   // El precio lo calcula el servidor. Nunca se usa amount/price del cliente.
   const stylesCost = styleCents(styles);
@@ -54,7 +57,7 @@ module.exports = async function handler(req, res) {
       payment_method_types: ["card"],
       locale: "es",
       success_url: `${origin}/gracias.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/`,
+      cancel_url: `${origin}/?pago=cancelado`,
       line_items: [
         {
           quantity: 1,
@@ -91,12 +94,14 @@ module.exports = async function handler(req, res) {
         sizes: sizes.join(","),
         size: sizes[0],
         product: "pdf-digital",
-        amount_cents: String(cents)
+        amount_cents: String(cents),
+        // Constancia de la aceptación de condiciones y de la renuncia al desistimiento (art. 103.m TRLGDCU).
+        legal_accepted_at: new Date().toISOString()
       }
     });
     res.status(200).json({ url: session.url, id: session.id, amount: cents });
   } catch (err) {
     console.error("checkout", err);
-    bad(res, 500, "No se ha podido abrir el pago de prueba.");
+    bad(res, 500, "No se ha podido abrir el pago. Inténtalo de nuevo en unos minutos.");
   }
 };

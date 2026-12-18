@@ -3,142 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>El día que naciste</title>
+  <title>El día que naciste · Lámina personalizada en PDF lista para imprimir</title>
+  <meta name="description" content="Regala el día en que nació: el cielo de esa noche, el tiempo en su ciudad, canciones y precios en pesetas. PDF listo para imprimir desde 9,99 €.">
+  <link rel="canonical" href="https://eldiaquenaciste.es/">
+  <meta name="theme-color" content="#F7F3EC">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="El día que naciste">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://eldiaquenaciste.es/">
+  <meta property="og:title" content="El día que naciste · Lámina personalizada en PDF">
+  <meta property="og:description" content="Regala el día en que nació: el cielo de esa noche, el tiempo en su ciudad, canciones y precios en pesetas. PDF listo para imprimir desde 9,99 €.">
+  <meta property="og:image" content="https://eldiaquenaciste.es/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lámina enmarcada del 15 de marzo de 1985 en Elche">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="El día que naciste · Lámina personalizada en PDF">
+  <meta name="twitter:description" content="Regala el día en que nació: el cielo de esa noche, el tiempo en su ciudad, canciones y precios en pesetas. PDF listo para imprimir desde 9,99 €.">
+  <meta name="twitter:image" content="https://eldiaquenaciste.es/img/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/hero-lamina.webp" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@500;600;700&family=Josefin+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ui.css">
   <link rel="stylesheet" href="css/poster.css">
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="js/astro.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="site-nav-inner">
-      <h1 class="site-nav-brand">
-        <a href="#inicio">
-          <img class="site-nav-logo" src="assets/logo-el-dia-que-naciste.svg" width="94" height="40" alt="El día que naciste">
-        </a>
-      </h1>
-      <nav class="site-nav-actions" aria-label="Acción principal">
-        <a class="btn-nav-crear" href="#formulario">Hazte la tuya</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="brand" href="#inicio" aria-label="El día que naciste, inicio">El día <em>que naciste</em></a>
+    <nav class="site-nav-links" aria-label="Principal">
+      <a href="#ejemplos">Así queda</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#estilos">Estilos</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="#formulario" data-cta>Hazte la tuya</a>
+  </div>
+</header>
 
-  <section class="landing" id="inicio">
-    <div class="landing-media">
-      <picture>
-        <source media="(max-width: 700px)" srcset="img/hero-salon-movil.webp" type="image/webp" width="900" height="1200">
-        <img class="landing-photo" src="img/hero-salon.webp" width="1600" height="900" alt="Una persona, de espaldas, contempla en la pared una lámina tipográfica enmarcada de El día que naciste.">
-      </picture>
+<main id="contenido">
+  <section class="hero-b" id="inicio">
+    <div class="hero-copy">
+      <p class="kicker">Lámina personalizada</p>
+      <h1>Tu día, <span>en una <em>lámina.</em></span></h1>
+      <p class="hero-lead">Un cartel del día en que llegaste al mundo, con <strong>el cielo de esa noche, el tiempo en tu ciudad, canciones y precios en pesetas</strong>.</p>
+
+      <form class="quick" id="heroForm" novalidate aria-label="Crea tu lámina">
+        <div class="quick-bar">
+          <div class="quick-field quick-name">
+            <label for="heroName">Nombre</label>
+            <input type="text" id="heroName" placeholder="Opcional" maxlength="40" autocomplete="off" value="Ana">
+          </div>
+          <fieldset class="quick-field quick-date">
+            <legend>Fecha</legend>
+            <div class="date-parts">
+              <select id="heroDay" aria-label="Día de nacimiento"><option>15</option></select>
+              <select class="date-month" id="heroMonth" aria-label="Mes de nacimiento"><option>marzo</option></select>
+              <select id="heroYear" aria-label="Año de nacimiento"><option>1985</option></select>
+            </div>
+          </fieldset>
+          <div class="quick-field quick-city">
+            <label for="heroCity">Ciudad</label>
+            <div class="city-wrap">
+              <input type="text" id="heroCity" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="heroCitySuggest" aria-describedby="heroCityStatus">
+              <ul class="city-suggest" id="heroCitySuggest" role="listbox" aria-label="Ciudades encontradas" hidden></ul>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="heroSubmit" data-cta>Crear mi lámina</button>
+        </div>
+        <p class="city-status" id="heroCityStatus" role="status"></p>
+      </form>
+
+      <p class="hero-price"><strong>Desde 9,99 €</strong> · PDF listo para imprimir · Resultado al instante</p>
+      <p class="hero-secure">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Pago seguro con Stripe
+      </p>
     </div>
-    <div class="landing-copy">
-      <p class="landing-title">Tu día, en una lámina.</p>
-      <p class="landing-lead">Un cartel del día en que llegaste al mundo.</p>
-      <p class="landing-promise">Lámina personalizada</p>
-      <ul class="trust-line">
-        <li>Resultado al instante</li>
-        <li>Pago seguro con Stripe</li>
-      </ul>
-      <a class="btn-hazte" href="#formulario">Hazte la tuya</a>
+
+    <div class="hero-wall">
+      <p class="hero-caption">Elche · 15 de marzo de 1985</p>
+      <div class="frame">
+        <div class="mat">
+          <img id="heroPoster" src="img/hero-lamina.webp" width="880" height="1100" fetchpriority="high" alt="Lámina de ejemplo en estilo Lámina: Elche · 15 de marzo de 1985">
+        </div>
+      </div>
+      <div class="style-strip" role="group" aria-label="Elige el estilo de la lámina">
+        <button type="button" data-style="lamina" aria-pressed="true">
+          <img src="img/thumb-lamina.webp" width="144" height="180" alt="">
+          Lámina
+        </button>
+        <button type="button" data-style="editorial" aria-pressed="false">
+          <img src="img/thumb-editorial.webp" width="144" height="180" alt="">
+          Editorial
+        </button>
+        <button type="button" data-style="noche" aria-pressed="false">
+          <img src="img/thumb-noche.webp" width="144" height="180" alt="">
+          Noche
+        </button>
+        <button type="button" data-style="retro" aria-pressed="false">
+          <img src="img/thumb-retro.webp" width="144" height="180" alt="">
+          Retro
+        </button>
+      </div>
     </div>
   </section>
 
-  <div class="page">
-    <section class="examples" id="ejemplos" aria-label="Ejemplos de láminas">
-      <div class="examples-head">
-        <h2>Así queda</h2>
-        <p>Láminas reales, generadas con este mismo cartel, en distintos estilos.</p>
-      </div>
-      <div class="examples-rail">
+  <section class="examples" id="ejemplos" aria-labelledby="ejemplosTitle">
+    <div class="section-head">
+      <h2 id="ejemplosTitle">Así queda</h2>
+      <p>Láminas reales de fechas y ciudades distintas, hechas con este mismo creador.</p>
+    </div>
+    <div class="examples-rail" tabindex="0" role="region" aria-label="Galería de ejemplos, se desplaza en horizontal">
         <figure>
-          <img src="img/ejemplos/1945-madrid-lamina.webp" width="720" height="900" alt="Lámina del 8 de mayo de 1945 en Madrid, estilo Lámina" loading="lazy">
+          <img src="img/ejemplos/1945-madrid-lamina.webp" width="720" height="900" alt="Lámina del 8 de mayo de 1945 en Madrid, estilo Lámina" loading="lazy" decoding="async">
           <figcaption>Lámina · 8 mayo 1945 · Madrid</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/1960-barcelona-editorial.webp" width="720" height="900" alt="Lámina del 15 de junio de 1960 en Barcelona, estilo Editorial" loading="lazy">
+          <img src="img/ejemplos/1960-barcelona-editorial.webp" width="720" height="900" alt="Lámina del 15 de junio de 1960 en Barcelona, estilo Editorial" loading="lazy" decoding="async">
           <figcaption>Editorial · 15 junio 1960 · Barcelona</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/1985-elche-retro.webp" width="720" height="900" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Retro" loading="lazy">
+          <img src="img/ejemplos/1985-elche-retro.webp" width="720" height="900" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Retro" loading="lazy" decoding="async">
           <figcaption>Retro · 15 marzo 1985 · Elche</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/2001-madrid-noche.webp" width="720" height="900" alt="Lámina del 15 de septiembre de 2001 en Madrid, estilo Noche" loading="lazy">
+          <img src="img/ejemplos/2001-madrid-noche.webp" width="720" height="900" alt="Lámina del 15 de septiembre de 2001 en Madrid, estilo Noche" loading="lazy" decoding="async">
           <figcaption>Noche · 15 septiembre 2001 · Madrid</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/2024-madrid-lamina.webp" width="720" height="900" alt="Lámina del 15 de junio de 2024 en Madrid, estilo Lámina" loading="lazy">
+          <img src="img/ejemplos/2024-madrid-lamina.webp" width="720" height="900" alt="Lámina del 15 de junio de 2024 en Madrid, estilo Lámina" loading="lazy" decoding="async">
           <figcaption>Lámina · 15 junio 2024 · Madrid</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/1985-elche-editorial.webp" width="720" height="900" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Editorial" loading="lazy">
+          <img src="img/ejemplos/1985-elche-editorial.webp" width="720" height="900" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Editorial" loading="lazy" decoding="async">
           <figcaption>Editorial · 15 marzo 1985 · Elche</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/1945-madrid-noche.webp" width="720" height="900" alt="Lámina del 8 de mayo de 1945 en Madrid, estilo Noche" loading="lazy">
+          <img src="img/ejemplos/1945-madrid-noche.webp" width="720" height="900" alt="Lámina del 8 de mayo de 1945 en Madrid, estilo Noche" loading="lazy" decoding="async">
           <figcaption>Noche · 8 mayo 1945 · Madrid</figcaption>
         </figure>
         <figure>
-          <img src="img/ejemplos/2024-madrid-retro.webp" width="720" height="900" alt="Lámina del 15 de junio de 2024 en Madrid, estilo Retro" loading="lazy">
+          <img src="img/ejemplos/2024-madrid-retro.webp" width="720" height="900" alt="Lámina del 15 de junio de 2024 en Madrid, estilo Retro" loading="lazy" decoding="async">
           <figcaption>Retro · 15 junio 2024 · Madrid</figcaption>
         </figure>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="how" id="como-funciona">
-      <h2>Cómo funciona</h2>
-      <ol class="how-steps">
-        <li>
-          <span class="how-num">01</span>
-          <h3>Pon fecha y ciudad</h3>
-          <p>El día, el mes, el año y el lugar de nacimiento. Con eso se arma tu lámina.</p>
-        </li>
-        <li>
-          <span class="how-num">02</span>
-          <h3>Elige estilo y tamaño</h3>
-          <p>Cuatro estilos. El 40 × 50 cm va incluido; cada tamaño más suma 1 € y otra lámina.</p>
-        </li>
-        <li>
-          <span class="how-num">03</span>
-          <h3>Paga y descarga</h3>
-          <p>Pagas y te llevas el PDF al instante, listo para imprimir, sin marca de agua.</p>
-        </li>
-      </ol>
-    </section>
+  <section class="how" id="como-funciona" aria-labelledby="comoTitle">
+    <h2 id="comoTitle">Cómo funciona</h2>
+    <ol class="how-steps">
+      <li>
+        <h3>Pon fecha y ciudad</h3>
+        <p>Con el día y el lugar de nacimiento se calculan el cielo, la luna y el tiempo, y se buscan la música, la tele y los precios de entonces.</p>
+      </li>
+      <li>
+        <h3>Elige estilo y tamaño</h3>
+        <p>Cuatro estilos y cuatro tamaños. Ves tu lámina cambiar en pantalla y solo pagas cuando te gusta.</p>
+      </li>
+      <li>
+        <h3>Paga y descarga</h3>
+        <p>Recibes el PDF al instante, sin marca de agua, para imprimirlo en casa o en cualquier copistería.</p>
+      </li>
+    </ol>
+  </section>
 
-    <section class="opiniones" id="opiniones" aria-labelledby="opiniones-title">
-      <div class="opiniones-head">
-        <h2 id="opiniones-title">Opiniones</h2>
-        <p class="opiniones-note" id="opiniones-note" hidden>Ejemplos de maqueta para ver el diseño. No son reseñas de clientes.</p>
-      </div>
-      <div class="opiniones-lista" id="opiniones-lista"></div>
-    </section>
+  <section class="styles" id="estilos" aria-labelledby="estilosTitle">
+    <div class="section-head">
+      <h2 id="estilosTitle">Un mismo día, cuatro estilos</h2>
+      <p>Un estilo va incluido en los 9,99 €. Añade otro por 1 € o llévate los cuatro por 11,99 €.</p>
+    </div>
+    <div class="styles-grid">
+      <article>
+        <img src="img/hero-lamina.webp" width="880" height="1100" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Lámina" loading="lazy" decoding="async">
+        <h3>Lámina</h3>
+        <p>Crema y dorado, con la luna junto al día. El más sereno.</p>
+        <a href="#formulario" data-pick-style="lamina">Probar Lámina</a>
+      </article>
+      <article>
+        <img src="img/hero-editorial.webp" width="880" height="1100" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Editorial" loading="lazy" decoding="async">
+        <h3>Editorial</h3>
+        <p>Blanco y negro de portada de periódico, con un toque rojo.</p>
+        <a href="#formulario" data-pick-style="editorial">Probar Editorial</a>
+      </article>
+      <article>
+        <img src="img/hero-noche.webp" width="880" height="1100" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Noche" loading="lazy" decoding="async">
+        <h3>Noche</h3>
+        <p>El mapa del cielo a todo lo ancho, sobre fondo negro.</p>
+        <a href="#formulario" data-pick-style="noche">Probar Noche</a>
+      </article>
+      <article>
+        <img src="img/hero-retro.webp" width="880" height="1100" alt="Lámina del 15 de marzo de 1985 en Elche, estilo Retro" loading="lazy" decoding="async">
+        <h3>Retro</h3>
+        <p>Bloques de color y letra grande, como un cartel de época.</p>
+        <a href="#formulario" data-pick-style="retro">Probar Retro</a>
+      </article>
+    </div>
+  </section>
 
-    <section class="fiestas" id="estas-fiestas">
-      <div class="fiestas-inner">
-        <p class="fiestas-kicker">Estas fiestas</p>
-        <h2>El regalo que se hace en un momento</h2>
-        <p>Una lámina personalizada del día en que alguien llegó al mundo. Sin envíos ni esperas: el PDF llega al instante, listo para imprimir y enmarcar. El detalle de última hora que parece pensado desde hace tiempo.</p>
-        <a class="btn-hazte" href="#formulario">Hazte la tuya</a>
-      </div>
-    </section>
+  <section class="fiestas" id="estas-fiestas" aria-labelledby="fiestasTitle">
+    <div>
+      <h2 id="fiestasTitle">Un regalo que llega <em>a tiempo</em></h2>
+      <p>Estas fiestas, regala el día en que alguien llegó al mundo. Sin envíos ni esperas: descargas el PDF al momento, lo imprimes y lo enmarcas.</p>
+    </div>
+    <a class="btn btn-light" href="#formulario" data-cta>Crear su lámina</a>
+  </section>
 
-    <section class="create-section" id="formulario">
-      <header class="create-head">
-        <h2>Crea la tuya</h2>
-        <p>La lámina se actualiza según lo que eliges. Cuando esté lista, págalo y descarga el PDF.</p>
-        <p class="create-promise">Lámina personalizada</p>
-        <ul class="trust-line trust-line-ink">
-          <li>Resultado al instante</li>
-          <li>Pago seguro con Stripe</li>
-        </ul>
-      </header>
-      <div class="create-layout">
-    <div class="poster-stage">
-      <div class="poster-scale" id="posterScale">
+  <section class="create-section" id="formulario" aria-labelledby="creatorTitle">
+    <header class="section-head">
+      <h2 id="creatorTitle" tabindex="-1">Crea la tuya</h2>
+      <p>La lámina se actualiza con cada cambio. Cuando te guste, págala y descarga el PDF.</p>
+      <p class="creator-notice" id="creatorNotice" role="status"></p>
+    </header>
+    <div class="create-layout">
+      <div class="poster-col">
+        <div class="poster-stage">
+          <div class="poster-scale" id="posterScale">
         <div class="poster style-lamina size-40x50" id="poster">
           <div class="stripe show-retro"></div>
           <div class="inner">
@@ -280,11 +364,6 @@
                 <label>Poder adquisitivo</label>
                 <b id="buyingValue"></b>
               </div>
-              <div class="tile age-tile" id="tileAge">
-                <label id="ageLabel">En 2026</label>
-                <b id="ageValue"></b>
-                <span class="sub" id="ageSub">desde aquel día</span>
-              </div>
               <div class="tile" id="tilePopES">
                 <label>Población de España</label>
                 <b id="popESValue"></b>
@@ -329,133 +408,164 @@
           </div>
           <div class="stripe show-retro"></div>
         </div>
+          </div>
+        </div>
+        <div class="poster-tools">
+          <span id="posterCaption">Lámina · 40 × 50 cm</span>
+          <button type="button" class="btn btn-quiet" id="btnZoom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.6-4.6M11 8v6M8 11h6"/></svg>
+            Ampliar lámina
+          </button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="personName">Nombre</label>
+          <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="off" value="Ana">
+        </div>
+        <fieldset class="field">
+          <legend>Fecha de nacimiento</legend>
+          <input type="hidden" id="birthdate" value="1985-03-15">
+          <div class="date-parts">
+              <select id="birthDay" aria-label="Día de nacimiento"><option>15</option></select>
+              <select class="date-month" id="birthMonth" aria-label="Mes de nacimiento"><option>marzo</option></select>
+              <select id="birthYear" aria-label="Año de nacimiento"><option>1985</option></select>
+            </div>
+        </fieldset>
+        <div class="field">
+          <label for="cityInput">Ciudad de nacimiento</label>
+          <div class="city-wrap">
+              <input type="text" id="cityInput" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="citySuggest" aria-describedby="cityStatus">
+              <ul class="city-suggest" id="citySuggest" role="listbox" aria-label="Ciudades encontradas" hidden></ul>
+          </div>
+          <p class="city-status" id="cityStatus" role="status"></p>
+        </div>
+
+        <div class="field" id="stylePicker" role="group" aria-labelledby="styleLabel">
+          <span class="field-label" id="styleLabel">Estilo</span>
+          <div class="style-row">
+            <button type="button" class="style-btn" data-style="lamina" aria-pressed="true"><img src="img/thumb-lamina.webp" width="144" height="180" alt="" loading="lazy">Lámina</button>
+            <button type="button" class="style-btn" data-style="editorial" aria-pressed="false"><img src="img/thumb-editorial.webp" width="144" height="180" alt="" loading="lazy">Editorial</button>
+            <button type="button" class="style-btn" data-style="noche" aria-pressed="false"><img src="img/thumb-noche.webp" width="144" height="180" alt="" loading="lazy">Noche</button>
+            <button type="button" class="style-btn" data-style="retro" aria-pressed="false"><img src="img/thumb-retro.webp" width="144" height="180" alt="" loading="lazy">Retro</button>
+          </div>
+        </div>
+
+        <fieldset class="field" id="sizePicker">
+          <legend>Tamaños en cm <span>(puedes marcar varios)</span></legend>
+          <div class="size-row">
+            <label class="size-opt"><input type="checkbox" name="formSize" value="40x50" checked><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="size-name">40 × 50</span><span class="size-extra">Incluido</span></label>
+            <label class="size-opt"><input type="checkbox" name="formSize" value="13x18"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="size-name">13 × 18</span><span class="size-extra">+1 €</span></label>
+            <label class="size-opt"><input type="checkbox" name="formSize" value="30x40"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="size-name">30 × 40</span><span class="size-extra">+1 €</span></label>
+            <label class="size-opt"><input type="checkbox" name="formSize" value="50x70"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="size-name">50 × 70</span><span class="size-extra">+1 €</span></label>
+          </div>
+          <p class="size-hint" id="sizeHint" role="status"></p>
+        </fieldset>
+
+        <div class="order-summary" id="sizeSummary" aria-live="polite">
+          <div>
+            <strong id="sizeSummaryCount">1 lámina</strong>
+            <span id="sizeSummaryDetail">40 × 50 cm incluido</span>
+          </div>
+          <strong class="order-total" id="sizeSummaryTotal">9,99 €</strong>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
       </div>
     </div>
-    <section class="controls">
-      <div class="controls-grid">
-        <label class="field">Nombre
-          <input type="text" id="personName" placeholder="Opcional" maxlength="40" autocomplete="name" value="Ana">
-        </label>
-        <div class="field date-field">
-          <span class="date-field-lab">Fecha de nacimiento</span>
-          <input type="hidden" id="birthdate" value="1985-03-15" autocomplete="bday">
-          <div class="date-parts" role="group" aria-label="Fecha de nacimiento">
-            <label class="date-part">Día
-              <select id="birthDay" aria-label="Día"></select>
-            </label>
-            <label class="date-part date-part-month">Mes
-              <select id="birthMonth" aria-label="Mes"></select>
-            </label>
-            <label class="date-part">Año
-              <select id="birthYear" aria-label="Año"></select>
-            </label>
-          </div>
-        </div>
-        <div class="city-wrap">
-          <label class="field">Ciudad de nacimiento
-            <input type="text" id="cityInput" placeholder="Escribe una ciudad" maxlength="80" autocomplete="off" value="Elche">
-          </label>
-          <ul class="city-suggest" id="citySuggest" hidden></ul>
-          <div class="city-status" id="cityStatus"></div>
-        </div>
-      </div>
+    <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. Los precios son anuales: sello y gasolina son tarifas o medias oficiales; café, pan y cine de años distintos de 1985 van marcados «aprox.» (deflactados con el IPC). Desde 2002 aparecen en euros.</p>
+  </section>
+</main>
 
-      <div class="pickers">
-        <div class="picker-row" id="stylePicker">
-          <span class="lab">Estilo</span>
-          <div class="chip-row">
-            <button type="button" class="style-btn lamina" data-style="lamina" aria-pressed="true">Lámina</button>
-            <button type="button" class="style-btn editorial" data-style="editorial" aria-pressed="false">Editorial</button>
-            <button type="button" class="style-btn noche" data-style="noche" aria-pressed="false">Noche</button>
-            <button type="button" class="style-btn retro" data-style="retro" aria-pressed="false">Retro</button>
-          </div>
-        </div>
-        <div class="picker-row" id="sizePicker">
-          <span class="lab">Tamaño</span>
-          <div class="chip-row">
-            <button type="button" class="size-btn" data-size="40x50" aria-pressed="true">40 × 50 <span class="chip-extra">incluido</span></button>
-            <button type="button" class="size-btn" data-size="13x18" aria-pressed="false">13 × 18 <span class="chip-extra">+1 €</span></button>
-            <button type="button" class="size-btn" data-size="30x40" aria-pressed="false">30 × 40 <span class="chip-extra">+1 €</span></button>
-            <button type="button" class="size-btn" data-size="50x70" aria-pressed="false">50 × 70 <span class="chip-extra">+1 €</span></button>
-          </div>
-          <p class="size-summary" id="sizeSummary">40 × 50 cm incluido. Marca más tamaños: cada uno suma 1 € y otra lámina.</p>
-        </div>
-      </div>
-
-      <div class="actions" hidden>
-        <button type="button" class="btn-buy" id="btnBuy" onclick="openCheckout()" aria-label="Comprar lámina">Comprar <span id="formPrice">9,99 €</span></button>
-      </div>
-      <div class="form-error" id="formError"></div>
-    </section>
-      </div>
-      <p class="note">La luna y el cielo se calculan a las 22:00 de esa noche en tu ciudad; la hora no se imprime. El tiempo histórico procede de reanálisis (Open-Meteo), disponible desde 1940. La cesta es anual: sello y gasolina son tarifas o medias oficiales; café, pan y cine de años distintos de 1985 van marcados «aprox.» (deflactados con el IPC). No se inventan precios. La edad se fija «en 2026».</p>
-    </section>
-  </div>
-
-  <div id="stickyCta" class="sticky-cta mode-create" role="region" aria-label="Acción principal">
-    <a class="btn-hazte" href="#formulario" id="stickyCreate">Hazte la tuya</a>
-    <div class="sticky-buy" hidden>
-      <button class="btn-share" type="button" onclick="shareStory()" aria-label="Compartir">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-          <polyline points="16 6 12 2 8 6"/>
-          <line x1="12" y1="2" x2="12" y2="15"/>
-        </svg>
-        Compartir
-      </button>
-      <button class="btn-download" type="button" onclick="downloadPDF()" aria-label="Vista previa de la lámina">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        Vista previa
-      </button>
-      <button class="btn-buy" type="button" onclick="openCheckout()" aria-label="Comprar lámina">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="8" cy="21" r="1"/>
-          <circle cx="19" cy="21" r="1"/>
-          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-        </svg>
-        Comprar <span id="stickyPrice">9,99 €</span>
-      </button>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#inicio" aria-label="El día que naciste, inicio">El día <em>que naciste</em></a>
+      <p>Láminas personalizadas en PDF, listas para imprimir.</p>
+    </div>
+    <nav aria-label="Información legal">
+      <ul>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Política de privacidad</a></li>
+        <li><a href="condiciones.html">Condiciones de venta y desistimiento</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <a href="aviso-legal.html#contacto">Contacto</a>
+      <p><mark class="todo">[COMPLETAR: Email de contacto]</mark></p>
     </div>
   </div>
+</footer>
 
-  <script src="js/opiniones.js"></script>
-  <script src="js/astro.js"></script>
-  <script src="js/app.js"></script>
+<div id="stickyCta" class="sticky-cta" role="region" aria-label="Acciones de la lámina">
+  <p class="action-status" id="actionStatus" role="status"></p>
+  <a class="btn btn-primary" href="#formulario" id="stickyCreate" hidden>Hazte la tuya</a>
+  <div class="sticky-buy" hidden>
+    <button class="btn btn-quiet" type="button" id="btnShare">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+      Compartir
+    </button>
+    <button class="btn btn-quiet" type="button" id="btnPreview">Vista previa</button>
+    <button class="btn btn-primary" type="button" id="btnBuy">Comprar <span id="stickyPrice">9,99 €</span></button>
+  </div>
+</div>
 
-  <div class="modal-backdrop" id="checkoutModal" hidden>
-    <div class="modal" role="dialog" aria-labelledby="checkoutTitle" aria-modal="true">
-      <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Cerrar">×</button>
-      <h2 id="checkoutTitle">Comprar la lámina en PDF</h2>
-      <p class="modal-lead">PDF digital, sin marca de agua, listo para imprimir. El pago de esta vista previa es en modo test de Stripe.</p>
+<dialog class="modal" id="checkoutModal" aria-labelledby="checkoutTitle">
+  <div class="modal-body">
+    <button type="button" class="modal-close" data-close aria-label="Cerrar">×</button>
+    <h2 id="checkoutTitle" tabindex="-1" data-autofocus>Tu lámina en PDF</h2>
+    <p class="modal-lead">PDF digital en alta resolución, sin marca de agua, listo para imprimir. Pago seguro con Stripe.</p>
 
-      <fieldset class="modal-field">
-        <legend>Estilos</legend>
-        <p class="modal-hint">El estilo que estás viendo va incluido. Cada estilo extra suma 1,00 €. El pack de los 4 queda en 11,99 €.</p>
+    <fieldset class="modal-field">
+      <legend>Estilos</legend>
+      <p class="modal-hint">El primero va incluido. Cada estilo más suma 1,00 €; los cuatro, 11,99 €.</p>
+      <div class="chk-grid">
         <label class="chk"><input type="checkbox" name="buyStyle" value="lamina"> Lámina</label>
         <label class="chk"><input type="checkbox" name="buyStyle" value="editorial"> Editorial</label>
         <label class="chk"><input type="checkbox" name="buyStyle" value="noche"> Noche</label>
         <label class="chk"><input type="checkbox" name="buyStyle" value="retro"> Retro</label>
-        <button type="button" class="btn-pack" onclick="selectPack()">Pack 4 estilos · 11,99 €</button>
-      </fieldset>
+      </div>
+      <button type="button" class="btn-link" id="btnPack">Elegir los 4 estilos por 11,99 €</button>
+    </fieldset>
 
-      <fieldset class="modal-field">
-        <legend>Tamaños</legend>
-        <p class="modal-hint">Puedes marcar varios. El primero de la lista (40 × 50, 13 × 18, 30 × 40, 50 × 70) va incluido; cada tamaño más suma 1,00 € y te entrega otra lámina en ese formato.</p>
-        <label class="chk"><input type="checkbox" name="buySize" value="40x50"> <span data-size-check-label="40x50">40 × 50 cm · incluido</span></label>
-        <label class="chk"><input type="checkbox" name="buySize" value="13x18"> <span data-size-check-label="13x18">13 × 18 cm · +1,00 €</span></label>
-        <label class="chk"><input type="checkbox" name="buySize" value="30x40"> <span data-size-check-label="30x40">30 × 40 cm · +1,00 €</span></label>
-        <label class="chk"><input type="checkbox" name="buySize" value="50x70"> <span data-size-check-label="50x70">50 × 70 cm · +1,00 €</span></label>
-        <p class="modal-hint" id="checkoutSizeSummary"></p>
-      </fieldset>
+    <fieldset class="modal-field">
+      <legend>Tamaños en cm</legend>
+      <p class="modal-hint" id="checkoutSizeSummary"></p>
+      <div class="chk-grid">
+        <label class="chk"><input type="checkbox" name="buySize" value="40x50"> <span data-size-check-label="40x50">40 × 50</span></label>
+        <label class="chk"><input type="checkbox" name="buySize" value="13x18"> <span data-size-check-label="13x18">13 × 18</span></label>
+        <label class="chk"><input type="checkbox" name="buySize" value="30x40"> <span data-size-check-label="30x40">30 × 40</span></label>
+        <label class="chk"><input type="checkbox" name="buySize" value="50x70"> <span data-size-check-label="50x70">50 × 70</span></label>
+      </div>
+    </fieldset>
 
-      <div class="modal-total" id="checkoutTotal">9,99 €</div>
+    <div class="modal-total-row">
       <p class="checkout-summary" id="checkoutSummary">1 estilo · 1 lámina</p>
-      <p class="modal-error" id="checkoutError"></p>
-      <button type="button" class="btn-buy btn-checkout" id="btnCheckout" onclick="startCheckout()">Ir al pago de prueba</button>
+      <strong class="modal-total" id="checkoutTotal">9,99 €</strong>
     </div>
+
+    <div class="legal-check">
+      <input type="checkbox" id="acceptLegal" required aria-describedby="legalError">
+      <label for="acceptLegal">Acepto las <a href="condiciones.html" target="_blank" rel="noopener">Condiciones de venta</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Pido que el PDF personalizado se me entregue de inmediato y sé que, al hacerlo, <a href="condiciones.html#desistimiento" target="_blank" rel="noopener">pierdo el derecho de desistimiento</a>.</label>
+      <p class="modal-error" id="legalError" role="alert"></p>
+    </div>
+    <p class="modal-error" id="checkoutError" role="alert"></p>
+    <button type="button" class="btn btn-primary btn-checkout" id="btnCheckout">Continuar al pago</button>
   </div>
+</dialog>
+
+<dialog class="zoom" id="zoomModal" aria-label="Lámina ampliada">
+  <div class="zoom-bar">
+    <div class="zoom-controls">
+      <button type="button" class="btn btn-quiet" id="zoomOut" aria-label="Alejar">−</button>
+      <span id="zoomLevel" aria-live="polite">100 %</span>
+      <button type="button" class="btn btn-quiet" id="zoomIn" aria-label="Acercar">+</button>
+    </div>
+    <button type="button" class="btn btn-primary" data-close data-autofocus>Cerrar</button>
+  </div>
+  <div class="zoom-view" id="zoomView" tabindex="0" role="region" aria-label="Lámina, se desplaza en todas direcciones">
+    <div class="zoom-sheet" id="zoomSheet"></div>
+  </div>
+</dialog>
 </body>
 </html>

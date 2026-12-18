@@ -3,7 +3,6 @@
   --w: 800px;
   --h: 1000px;
   --mm: calc(var(--w) / 400);
-  --rows: 4;
   width: var(--w);
   height: var(--h);
   margin: 0 auto;
@@ -11,6 +10,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  line-height: normal; /* aislada de la tipografía de la web */
 }
 .poster.size-40x50 { --w: 800px; --h: 1000px; }
 .poster.size-13x18 { --w: 780px; --h: 1080px; }
@@ -49,9 +49,9 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: repeat(var(--rows, 4), minmax(0, 1fr));
-  grid-auto-flow: dense;
+  /* 12 columnas: cada fila se reparte en 1, 2, 3 o 4 casillas iguales y nunca deja huecos (layoutGrid). */
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: var(--row-tpl, repeat(5, minmax(0, 1fr)));
 }
 .poster .tile,
 .poster .skybox,
@@ -65,6 +65,9 @@
 .poster .skybox[hidden],
 .poster .cesta[hidden],
 .poster [hidden] { display: none !important; }
+
+.poster .ico-tile .txt > * { display: block; }
+.poster .news b, .poster #tileBuying b { text-wrap: balance; }
 
 .poster .cesta {
   grid-column: 1 / -1;
@@ -470,7 +473,7 @@
 .style-noche .dateblock .monthline.long { font-size: calc(var(--mm) * 6.8); }
 .style-noche .grid {
   gap: calc(var(--mm) * 2.5);
-  flex: 1.15;
+  flex: 1.3;
 }
 .style-noche .cesta { gap: calc(var(--mm) * 2.5); }
 .style-noche .tile {
@@ -580,7 +583,8 @@
 .style-retro .tile b {
   font-family: "Bebas Neue", sans-serif;
   font-size: min(22cqw, 36cqh);
-  line-height: 0.88;
+  line-height: 0.95;
+  margin-top: 0.06em;
   display: block;
   letter-spacing: 0.01em;
 }
@@ -591,14 +595,13 @@
 }
 .style-retro .tile.ico-tile { align-items: flex-start; gap: 4%; }
 .style-retro .tile.ico-tile .txt { min-width: 0; width: 100%; }
-.style-retro .ico { width: min(24cqw, 28cqh); height: min(24cqw, 28cqh); flex: none; }
+.style-retro .ico { width: min(24cqw, 26cqh); height: min(24cqw, 26cqh); display: block; flex: none; }
 .style-retro .daybox {
   background: #ee3e80;
   color: #f3e6cc;
-  justify-content: flex-end;
-  padding: 5% 7%;
+  justify-content: center;
 }
-.style-retro .daybox b { font-size: min(55cqw, 72cqh); line-height: 0.8; }
+.style-retro .daybox b { font-size: min(55cqw, 82cqh); line-height: 0.86; margin-top: 0.02em; }
 .style-retro .moybox { background: #00a3a1; color: #111; }
 .style-retro .moybox b { font-size: min(20cqw, 32cqh); }
 .style-retro .moybox .sub { font-size: min(26cqw, 40cqh); }
@@ -620,8 +623,8 @@
   text-align: center;
 }
 .style-retro .music label { color: #f4d35e; }
-.style-retro .music b { font-size: min(14cqw, 42cqh); }
-.style-retro .music .sub { font-size: min(11cqw, 32cqh); }
+.style-retro .music b { font-size: min(14cqw, 46cqh); }
+.style-retro .music .sub { font-size: min(11cqw, 30cqh); }
 .style-retro .skybox {
   background: #111;
   color: #f3e6cc;
@@ -659,22 +662,6 @@
   flex: none;
 }
 
-/* Teaser / Stories locked tiles */
-.tile.locked b,
-.tile.locked .sub,
-.cesta.locked .price b { filter: blur(8px); }
-.tile.locked, .cesta.locked { position: relative; }
-.tile.locked::after,
-.cesta.locked::after {
-  content: "🔒";
-  position: absolute;
-  right: 8%;
-  top: 8%;
-  font-size: calc(var(--mm) * 5);
-  z-index: 1;
-}
-
-
 /* Sky caption overlaid so the chart can fill the box without cropping N/S. */
 .skybox { position: relative; }
 .skybox .cap {
@@ -690,46 +677,45 @@
 .style-noche #tileBuying b,
 .style-noche .tile.news b { overflow-wrap: anywhere; }
 
-/* Retro leftover «eres más viejo que» becomes a dense full-width bar, not a sparse cream strip. */
-.style-retro #tileOlder {
-  background: #111;
-  color: #f4d35e;
-  text-align: center;
-  align-items: center;
+/* ---------- Casilla a todo el ancho (normalmente la noticia) ----------
+   Franja centrada que cierra la composición; su fila es algo más baja que las demás. */
+.poster .tile.is-wide { align-items: center; text-align: center; padding: 1.5% 6%; }
+.poster .tile.is-wide label { font-size: calc(var(--mm) * 5.2); }
+.poster .tile.is-wide b {
+  font-size: min(4.6cqw, 34cqh);
+  line-height: 1.1;
+  margin-top: 0.12em;
+  text-wrap: balance;
 }
-.style-retro #tileOlder label { color: #f4d35e; }
-.style-retro #tileOlder b {
-  color: #f3e6cc;
-  font-size: min(16cqw, 48cqh);
-}
+.style-retro .tile.is-wide b { font-size: min(6cqw, 42cqh); }
+.style-noche .tile.is-wide b { font-size: min(4.6cqw, 38cqh); }
 
-/* Age tile: a real colour block so it never sits as bare cream, and type that fits without overlap. */
-.style-retro #tileAge {
-  background: #111;
-  color: #f4d35e;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  min-width: 0;
-  gap: 2%;
-}
-.style-retro #tileAge label {
-  color: #f4d35e;
-  flex: none;
-}
-.style-retro #tileAge b {
-  color: #f3e6cc;
-  font-size: min(22cqw, 34cqh);
-  line-height: 0.85;
-  overflow: hidden;
-}
-.style-retro #tileAge .sub {
-  color: #f4d35e;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: min(8cqw, 11cqh);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.15;
-  overflow: hidden;
-}
+/* El padding en % depende del ancho: en las casillas anchas y bajas se fija en mm para no comerse el alto. */
+.style-retro .daybox,
+.style-retro .moybox,
+.style-retro .namebox,
+.style-retro .tv,
+.style-retro .ci,
+.style-retro .news { padding: calc(var(--mm) * 4) calc(var(--mm) * 7); }
+.style-retro .music { padding: calc(var(--mm) * 2) calc(var(--mm) * 7); }
+.style-retro .ico-tile { padding: calc(var(--mm) * 3) calc(var(--mm) * 6); }
+.style-noche .tile { padding: calc(var(--mm) * 2.5) calc(var(--mm) * 5); }
+
+/* Noche: filas más bajas, así que el icono va al lado del texto y no encima. */
+.style-noche .tile.ico-tile { flex-direction: row; justify-content: flex-start; align-items: center; gap: 7%; }
+.style-noche .tile.ico-tile .ico { width: min(22cqw, 46cqh); height: min(22cqw, 46cqh); display: block; }
+.style-noche .tile.ico-tile b { font-size: min(15cqw, 28cqh); }
+.style-noche .news b,
+.style-noche #tileBuying b { font-size: min(7cqw, 26cqh); }
+
+/* Títulos de película: pueden ocupar tres líneas. */
+.style-noche #tileYearFilm b { font-size: min(13cqw, 22cqh); }
+.style-retro #tileYearFilm b { font-size: min(17cqw, 27cqh); }
+.style-retro #tileYearFilm .sub { font-size: min(11cqw, 17cqh); }
+
+/* Retro: las casillas sin color propio toman uno de la paleta según su puesto en la fila. */
+.style-retro .tile[data-tone="0"] { background: #f4d35e; color: #111; }
+.style-retro .tile[data-tone="1"] { background: #111; color: #f3e6cc; }
+.style-retro .tile[data-tone="1"] label { color: #f4d35e; }
+.style-retro .tile[data-tone="2"] { background: #00a3a1; color: #111; }
+.style-retro .tile[data-tone="3"] { background: #ee3e80; color: #111; }

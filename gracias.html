@@ -3,18 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gracias — El día que naciste</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gracias por tu compra · El día que naciste</title>
+  <meta name="theme-color" content="#F7F3EC">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ui.css">
 </head>
-<body>
-  <main class="thanks-page">
+<body class="doc-body">
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="brand" href="./" aria-label="El día que naciste, inicio">El día <em>que naciste</em></a>
+  </div>
+</header>
+<main class="thanks-page">
     <h1>Gracias por tu compra</h1>
-    <p class="thanks-status" id="thanksStatus">Estamos preparando tu PDF, sin marca de agua…</p>
-    <a class="thanks-download" id="thanksDownload" hidden href="#">Descargar PDF</a>
+    <p class="thanks-status" id="thanksStatus" role="status">Estamos preparando tu PDF, sin marca de agua…</p>
+    <a class="btn btn-primary thanks-download" id="thanksDownload" hidden href="#">Descargar PDF</a>
     <p class="thanks-note" id="thanksNote" hidden></p>
-    <p><a href="./">Volver a la lámina</a></p>
-  </main>
+    <p class="thanks-back"><a href="./">Crear otra lámina</a></p>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="El día que naciste, inicio">El día <em>que naciste</em></a>
+      <p>Láminas personalizadas en PDF, listas para imprimir.</p>
+    </div>
+    <nav aria-label="Información legal">
+      <ul>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Política de privacidad</a></li>
+        <li><a href="condiciones.html">Condiciones de venta y desistimiento</a></li>
+      </ul>
+    </nav>
+    <div class="footer-contact">
+      <a href="aviso-legal.html#contacto">Contacto</a>
+      <p><mark class="todo">[COMPLETAR: Email de contacto]</mark></p>
+    </div>
+  </div>
+</footer>
   <script>
     const statusEl = document.getElementById("thanksStatus");
     const linkEl = document.getElementById("thanksDownload");
@@ -24,15 +53,16 @@
 
     async function poll(attempt) {
       if (!sessionId) {
-        statusEl.textContent = "No hemos encontrado la sesión de pago. Si acabas de pagar, vuelve desde el enlace de Stripe.";
+        statusEl.textContent = "No hemos encontrado la sesión de pago. Si acabas de pagar, vuelve a abrir el enlace de confirmación.";
         return;
       }
       try {
         const res = await fetch(`/api/order?session_id=${encodeURIComponent(sessionId)}`);
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (res.status === 202 || data.status === "preparing") {
           statusEl.textContent = data.message || "Estamos generando tu PDF. En unos segundos estará listo.";
           if (attempt < 40) setTimeout(() => poll(attempt + 1), 3000);
+          else statusEl.textContent = "Está tardando más de lo normal. Tu pago está registrado: recarga esta página en unos minutos.";
           return;
         }
         if (!res.ok) {

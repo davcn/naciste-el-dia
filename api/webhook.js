@@ -1,5 +1,5 @@
 const Stripe = require("stripe");
-const { requireTestStripeKey } = require("../lib/config");
+const { requireStripeKey } = require("../lib/config");
 const { fulfillSession } = require("../lib/render");
 
 const runtimeConfig = { api: { bodyParser: false } };
@@ -17,12 +17,13 @@ async function handler(req, res) {
   }
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) {
-    res.status(503).json({ error: "Falta STRIPE_WEBHOOK_SECRET." });
+    console.error("config: falta STRIPE_WEBHOOK_SECRET");
+    res.status(503).json({ error: "Servicio no disponible." });
     return;
   }
   let key;
   try {
-    key = requireTestStripeKey();
+    key = requireStripeKey();
   } catch (err) {
     res.status(503).json({ error: err.message });
     return;
@@ -35,7 +36,8 @@ async function handler(req, res) {
   try {
     event = stripe.webhooks.constructEvent(payload, sig, secret);
   } catch (err) {
-    res.status(400).json({ error: `Firma no válida: ${err.message}` });
+    console.error("webhook signature", err.message);
+    res.status(400).json({ error: "Firma no válida." });
     return;
   }
 

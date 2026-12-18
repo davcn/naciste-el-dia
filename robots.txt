@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*?print=
+
+Sitemap: https://eldiaquenaciste.es/sitemap.xml

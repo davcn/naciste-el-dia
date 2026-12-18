@@ -1,6 +1,6 @@
 const Stripe = require("stripe");
 const { get } = require("@vercel/blob");
-const { requireTestStripeKey, isPaid, appOrigin } = require("../lib/config");
+const { requireStripeKey, isCheckoutSessionId, isPaid, appOrigin } = require("../lib/config");
 const { fulfillSession } = require("../lib/render");
 const { sign, metaPath, DEFAULT_TTL_SEC } = require("../lib/token");
 
@@ -11,24 +11,25 @@ function bad(res, status, message, extra = {}) {
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") return bad(res, 405, "Método no permitido.");
   const sessionId = String(req.query.session_id || "");
-  if (!sessionId.startsWith("cs_test_")) {
-    return bad(res, 400, "Sesión no válida (solo pagos de prueba).");
+  if (!isCheckoutSessionId(sessionId)) {
+    return bad(res, 400, "No reconocemos este enlace de pedido. Vuelve a abrirlo desde la confirmación del pago.");
   }
   let key;
   try {
-    key = requireTestStripeKey();
+    key = requireStripeKey();
   } catch (err) {
-    return bad(res, 503, err.message);
+    return bad(res, 503, "Ahora mismo no podemos consultar tu pedido. Prueba de nuevo en unos minutos.");
   }
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
-    return bad(res, 503, "Falta BLOB_READ_WRITE_TOKEN.");
+    console.error("config: falta BLOB_READ_WRITE_TOKEN");
+    return bad(res, 503, "Ahora mismo no podemos preparar tu PDF. Tu pago está registrado: prueba de nuevo en unos minutos.");
   }
 
   try {
     const stripe = new Stripe(key);
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     if (!isPaid(session)) {
-      return bad(res, 402, "El pago aún no está completado.", { status: session.payment_status });
+      return bad(res, 402, "El pago aún no está completado.", { status: "unpaid" });
     }
 
     async function readMeta() {
@@ -66,13 +67,13 @@ module.exports = async function handler(req, res) {
     const token = sign(sessionId, DEFAULT_TTL_SEC);
     const origin = appOrigin(req);
     const downloadUrl = `${origin}/api/download?token=${encodeURIComponent(token)}`;
-    const emailNote = !process.env.RESEND_API_KEY
-      ? "El correo no se envía porque no hay RESEND_API_KEY en este entorno."
-      : (meta && meta.emailStatus && !meta.emailStatus.sent
-        ? `El correo no se ha enviado: ${meta.emailStatus.reason}.`
-        : (meta && meta.emailStatus && meta.emailStatus.sent
-          ? "También te hemos enviado el enlace por correo."
-          : null));
+    const emailSent = !!(meta.emailStatus && meta.emailStatus.sent);
+    if (!emailSent) {
+      console.warn("order email not sent", sessionId, (meta.emailStatus && meta.emailStatus.reason) || "unknown");
+    }
+    const emailNote = emailSent
+      ? "También te hemos enviado el enlace por correo."
+      : "Descarga y guarda el PDF ahora. Si lo necesitas más tarde, vuelve a abrir esta misma página.";
 
     res.status(200).json({
       status: "ready",
@@ -84,6 +85,6 @@ module.exports = async function handler(req, res) {
     });
   } catch (err) {
     console.error("order", err);
-    bad(res, 500, "No se ha podido consultar el pedido.");
+    bad(res, 500, "No se ha podido consultar el pedido. Prueba de nuevo en unos minutos.");
   }
 };
